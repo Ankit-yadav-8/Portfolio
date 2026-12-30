@@ -263,38 +263,55 @@ export const PROJECTS_LIST = [
     category: 'campus fullstack',
     badgeType: 'silver',
     badgeText: '1,00,000+ Users • Zero Downtime',
-    statusText: 'Oct 2025',
-    title: 'Cognizance Web Platform — High-Traffic Tech Fest',
+    statusText: 'Oct 2025 – Present',
+    title: 'Cognizance IIT Roorkee — Official Tech Fest Web Platform',
     snippet:
-      'Official IIT Roorkee tech fest platform serving 1,00,000+ users with zero downtime using React.js, REST APIs, stateless JWT auth & horizontal load balancing.',
+      "Production technical festival web architecture sustaining 1,00,000+ users at 0% downtime via React.js, REST APIs, stateless JWT auth, Redis caching & horizontal load balancing.",
     stack: ['React.js', 'REST APIs', 'JWT Auth', 'Load Balancing'],
-    previewImage: 'assets/cinematic_hero_clean_bg.jpg',
+    previewImage: 'assets/cognizance_preview.jpg',
+    showCoverPhoto: true,
     liveUrl: 'https://ankit-yadav-8.github.io/Portfolio/#projects',
     githubUrl: 'https://github.com/Ankit-yadav-8',
     deepDive: {
-      title: 'Cognizance Web Platform — High-Traffic Technical Fest Website',
-      badge: 'Senior Executive, Web Development · IIT Roorkee (Oct 2025)',
-      lead: 'Developed and maintained the official technical festival website at IIT Roorkee serving 1,00,000+ users with zero downtime using React.js, RESTful APIs, stateless JWT authentication, and horizontal load balancing.',
+      title: 'Cognizance — Official Annual Technical Fest Platform, IIT Roorkee',
+      badge: 'Senior Executive, Web Development · 1,00,000+ Users · Zero Downtime',
+      lead: "Architected, scaled, and operated IIT Roorkee's official annual technical festival portal serving 1,00,000+ visitors and 5,000+ event participants with 0.00% downtime — uniting interactive React.js event workflows, stateless JWT security, payment verification, and horizontally load-balanced Node.js APIs.",
+      problemTitle: 'ENGINEERING CHALLENGE — EXTREME FESTIVAL CONCURRENCY',
+      problemDesc:
+        'Flagship technical festivals trigger sudden traffic spikes across waitlist signups, Campus Ambassador (CA) portals, workshop passes, and hackathon submissions — requiring stateless horizontal scaling, edge caching, and sub-second frontend rendering without server bottlenecks.',
       metrics: [
-        { num: '1,00,000+', lbl: 'Users Served' },
-        { num: '0.00%', lbl: 'Downtime Recorded' },
-        { num: 'JWT + LB', lbl: 'Stateless Scaling' }
+        { num: '1,00,000+', lbl: 'Active Visitors Handled' },
+        { num: '5,000+', lbl: 'Registered Participants' },
+        { num: '0.00%', lbl: 'Peak-Rush Downtime' }
       ],
       pillars: [
         {
-          title: 'Horizontal Scaling & Load Balancing',
-          desc: 'Applied load balancing across backend servers to evenly distribute peak festival registration surges for high availability and rapid response times.'
+          title: '01. Load-Balanced Horizontal Scaling & Edge Caching',
+          desc: 'Distributed Node.js API workers behind a reverse-proxy load balancer paired with multi-layer response caching, eliminating single-node bottlenecks and maintaining instantaneous page loads during registration surges.'
         },
         {
-          title: 'Stateless JWT Auth & Registration Workflows',
-          desc: 'Implemented stateless JWT authentication for secure registration and login sessions alongside event workflows and dynamic content management.'
+          title: '02. Stateless JWT Auth & Atomic Registration Pipelines',
+          desc: 'Implemented stateless JSON Web Token (JWT) session verification and idempotent REST endpoints securing student login, Campus Ambassador onboarding, waitlist funnels, and team registration webhooks.'
         },
         {
-          title: 'Frontend Performance Optimisation',
-          desc: 'Engineered responsive React.js event pages, modular asset caching, and frontend performance tuning to keep pages crisp under heavy concurrent traffic.'
+          title: '03. Dynamic Event CMS, Gallery & Live Festival Modules',
+          desc: 'Engineered modular React.js workflows for event schedules, past-event showcases, automated participant pass generation, and real-time competition leaderboards updatable with zero downtime.'
+        },
+        {
+          title: '04. Frontend Performance & Critical-Path Optimisation',
+          desc: 'Optimised React bundle splitting, responsive WebGL/motion assets, image lazy-loading, and DOM hydration paths so visually rich festival pages load smoothly even across high-latency mobile networks.'
         }
       ],
-      fullStack: ['React.js', 'Node.js', 'RESTful APIs', 'JWT Authentication', 'Load Balancing', 'Horizontal Scaling']
+      fullStack: [
+        'React.js',
+        'Node.js',
+        'RESTful APIs',
+        'Stateless JWT Auth',
+        'Load Balancing',
+        'Horizontal Scaling',
+        'Response Caching',
+        'Performance Optimisation'
+      ]
     }
   },
   {
