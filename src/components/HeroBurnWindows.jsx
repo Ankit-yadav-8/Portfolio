@@ -330,7 +330,7 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
         <div className="hero-series-topbar">
           <div className="cinematic-status-chip">
             <span className="status-pulse-dot" />
-            <span>SEASON 02 • IIT ROORKEE • 2ND YEAR • AVAILABLE FOR OPPORTUNITIES</span>
+            <span>IIT ROORKEE • FULL-STACK &amp; AI DEVELOPER • FOUNDER &amp; CEO</span>
           </div>
           <div className="hero-window-counter">
             <span className="hw-tag">WINDOW</span>
@@ -395,11 +395,11 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
 
                       <div className="cinematic-roles-block">
                         <h2 className="cinematic-student-sub">
-                          Electrical Engineering Student at{' '}
-                          <span className="highlight-burgundy">IIT Roorkee</span>
+                          Indian Institute of Technology (<span className="highlight-burgundy">IIT) Roorkee</span>
                         </h2>
                         <div className="cinematic-role-headline">
-                          Full-Stack Developer <span className="role-pipe">|</span> Founder &amp; CTO at{' '}
+                          Full-Stack Developer <span className="role-pipe">|</span> AI Analytics{' '}
+                          <span className="role-pipe">|</span> Founder &amp; CEO at{' '}
                           <span className="highlight-silver">Campus Point</span>
                         </div>
                       </div>
@@ -432,12 +432,12 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
                           <span className="tech-panel-label">Core Cast • Tech Stack</span>
                         </div>
                         <div className="tech-chips-track">
-                          <div className="tech-chip">React</div>
-                          <div className="tech-chip">Three.js</div>
+                          <div className="tech-chip">React.js</div>
                           <div className="tech-chip">Node.js</div>
-                          <div className="tech-chip">JS ES6+</div>
-                          <div className="tech-chip">C++</div>
+                          <div className="tech-chip">MongoDB</div>
                           <div className="tech-chip">Python</div>
+                          <div className="tech-chip">C++</div>
+                          <div className="tech-chip">WebRTC / AI</div>
                         </div>
                       </div>
                     </div>

@@ -7,11 +7,12 @@
 export const PROFILE = {
   name: 'ANKIT KUMAR',
   displayName: 'Ankit Kumar',
-  role: 'Full-Stack Developer & Founder, IIT Roorkee',
-  tagline: 'Building scalable products, engineering innovative systems, and creating technology that makes an impact.',
+  role: 'Full-Stack Developer | AI-Driven Analytics | Founder & CEO',
+  tagline:
+    'Full-stack engineer & founder shipping MERN web platforms serving 1,00,000+ users, REST APIs, real-time analytics dashboards & applied computer vision.',
   photo: 'assets/ankit_portrait_cutout.png',
   seriesTag: 'SEASON 02 • ORIGINAL SERIES',
-  location: 'IIT Roorkee • B.Tech Electrical Engineering'
+  location: 'Indian Institute of Technology (IIT) Roorkee • B.Tech EE'
 };
 
 export const NAV_SECTIONS = [
@@ -31,12 +32,12 @@ export const HERO_WINDOWS = [
     id: 0,
     tabIndex: '01',
     tabName: 'Pilot • Ankit',
-    episodeKicker: 'EPISODE 00 • PILOT PREMIERE',
+    episodeKicker: 'EPISODE 00 • FULL-STACK & AI DEVELOPER',
     title: 'Ankit Kumar',
-    subtitle: 'Electrical Engineering Student at IIT Roorkee',
-    roleLine: 'Full-Stack Developer | Founder & CTO at Campus Point',
+    subtitle: 'Indian Institute of Technology (IIT) Roorkee',
+    roleLine: 'Full-Stack Developer | AI-Driven Analytics | Founder & CEO, Campus Point',
     description:
-      'Building scalable products, engineering innovative systems, and creating technology that makes an impact — presented as an interactive 3D web series.'
+      'Full-stack engineer & founder shipping production MERN web platforms serving 1,00,000+ users, REST APIs, real-time analytics dashboards, and applied AI / computer-vision systems. 1st Place, SOCIOTHON 2026 (200+ teams).'
   },
   {
     id: 1,
@@ -69,26 +70,26 @@ export const HERO_WINDOWS = [
   {
     id: 2,
     tabIndex: '03',
-    tabName: 'Socithon #1',
-    episodeKicker: 'EPISODE 02 • NATIONAL HACKATHON CHAMPION',
-    titlePrefix: 'Socithon ',
+    tabName: 'EcoLoop #1',
+    episodeKicker: 'EPISODE 02 • 1ST PLACE SOCIOTHON 2026 (200+ TEAMS)',
+    titlePrefix: 'EcoLoop (LoopIIT) ',
     titleHighlight: '1st Position',
     description:
-      'Secured First Position nationwide at IIT Roorkee NSS × ElevenLabs × OSEN × Craftora Socithon 2026 by engineering an AI Voice-guided E-Waste Circular Economy Platform.',
+      'Secured 1st Place among 200+ teams at SOCIOTHON 2026 (NSS, IIT Roorkee) with a 4-role circular waste recovery ecosystem (Volunteer → Collector → Admin → Recycler), WebRTC + Canvas Computer Vision & EPR compliance.',
     metrics: [
-      { value: '#1', label: 'Grand Winner' },
-      { value: 'AI Voice', label: 'ElevenLabs API' },
-      { value: '100%', label: 'Demo Execution' }
+      { value: '#1 / 200+', label: 'SOCIOTHON 2026' },
+      { value: '4-Role Loop', label: 'MERN Ecosystem' },
+      { value: 'WebRTC CV', label: 'Live Waste Vision' }
     ],
-    previewHeader: 'IITR NSS × ELEVENLABS',
-    previewYear: 'WINNER 2026',
-    previewTitle: 'Eco-Loop Circular Reverse Logistics',
+    previewHeader: 'THE CIRCULAR JOURNEY • NSS IITR',
+    previewYear: 'OCTOBER 2026',
+    previewTitle: 'From Waste to a Better Planet',
     previewBullets: [
-      'Multilingual conversational AI scrap classification',
-      'Dynamic pickup routing to verified government recyclers',
-      'Tokenized green carbon credits incentivization ledger'
+      '4 Modules: Volunteer Handover → Collector → Admin → Recycling Co.',
+      'Client-side Computer Vision (WebRTC + HTML5 Canvas) feature extraction',
+      'B2B recycling material trading workflows & EPR compliance'
     ],
-    previewStack: ['Node.js', 'ElevenLabs', 'Reverse Logistics', 'REST'],
+    previewStack: ['React.js', 'Node.js', 'MongoDB', 'WebRTC', 'Canvas CV'],
     projectKey: 'ewaste',
     ctaLabel: '▶ Open Book Volume 01',
     secondaryHref: '#achievements',
@@ -97,26 +98,26 @@ export const HERO_WINDOWS = [
   {
     id: 3,
     tabIndex: '04',
-    tabName: '50K & AIR 4846',
-    episodeKicker: 'EPISODE 03 • HIGH-CONCURRENCY & IITR EXCELLENCE',
-    titlePrefix: '50,000+ Users ',
+    tabName: '1L+ & AIR 4846',
+    episodeKicker: 'EPISODE 03 • HIGH-SCALE SYSTEMS & IITR IMPACT',
+    titlePrefix: '1,00,000+ Users ',
     titleHighlight: 'Zero Downtime',
     description:
-      "Orchestrated web operations for Asia's 2nd largest tech fest (Cognizance, IIT Roorkee), secured JEE Advanced AIR 4846, and serve 484 hostel residents as Wellness Secretary.",
+      'Engineered Cognizance IIT Roorkee web platform for 1,00,000+ users using stateless JWT & load balancing, built Hostel Wellness & Appetizer systems, and earned JEE Advanced AIR 4846.',
     metrics: [
-      { value: '50,000+', label: 'Fest Traffic' },
+      { value: '1,00,000+', label: 'Cognizance Traffic' },
       { value: 'AIR 4846', label: 'JEE Adv 2024' },
-      { value: '97.6%', label: 'Class 12th' }
+      { value: '484 Residents', label: 'Wellness Portal' }
     ],
-    previewHeader: 'SYSTEM RELIABILITY',
+    previewHeader: 'PRODUCTION SCALABILITY',
     previewYear: 'IIT ROORKEE',
-    previewTitle: 'Cognizance • Think India • Hostel Welfare',
+    previewTitle: 'Cognizance • 24KMedia • Appetizer',
     previewBullets: [
-      '50,000+ concurrent attendees & 5,000+ national participants',
-      'Think India Club Web Manager & Faculty Citation',
-      'Ravindra Bhawan Wellness Secretary for 484 residents'
+      'Stateless JWT & Load Balancing sustaining 1,00,000+ festival users',
+      'Appetizer Smart Mess Rebate platform & 484-resident Wellness Portal',
+      '24KMedia real-time creator analytics pipelines & AI KPI modules'
     ],
-    previewStack: ['High Concurrency', 'Caching', 'CMS', 'Leadership'],
+    previewStack: ['Load Balancing', 'JWT Auth', 'Data Pipelines', 'MERN'],
     projectKey: 'cognizance',
     ctaLabel: '▶ Open Book Volume 03',
     secondaryHref: '#experience',
@@ -132,39 +133,54 @@ export const PROJECTS_LIST = [
     shortSpine: '01',
     category: 'winner fullstack',
     badgeType: 'burgundy',
-    badgeText: '🥇 1st Place Socithon Winner',
-    statusText: 'Production',
-    title: 'E-Waste Management Platform & Eco-Loop',
+    badgeText: '🥇 1st Place SOCIOTHON 2026',
+    statusText: '200+ Teams Winner',
+    title: 'EcoLoop (LoopIIT) — Digital Waste Recovery & Circular Recycling',
     snippet:
-      'Circular economy digital platform integrating ElevenLabs AI voice, dynamic pickup routing, and carbon-offset green credits.',
-    stack: ['Node.js', 'Express', 'ElevenLabs API', 'REST'],
-    previewImage: 'assets/cinematic_hero_concept.jpg',
+      '4-role circular waste ecosystem (Volunteer → Collector → Admin → Recycler) with WebRTC + HTML5 Canvas computer vision, MERN REST APIs & B2B EPR compliance.',
+    stack: ['React.js', 'Node.js', 'MongoDB', 'WebRTC CV'],
+    previewImage: 'assets/ecoloop_circular_preview.jpg',
+    showCoverPhoto: true,
     liveUrl: 'https://ankit-yadav-8.github.io/Portfolio/#projects',
     githubUrl: 'https://github.com/Ankit-yadav-8',
     deepDive: {
-      title: 'Socithon — E-Waste Management & Circular Economy Platform',
-      badge: '🥇 1st Position Grand Winner • National Socithon 2026',
-      lead: 'End-to-end circular economy digital platform integrating ElevenLabs conversational AI voice, dynamic pickup routing, and carbon-offset rewards to systematically solve urban electronic waste disposal.',
+      title: 'EcoLoop (LoopIIT) — Digital Waste Recovery & Recycling Platform',
+      badge: '🥇 1st Place, SOCIOTHON 2026 (200+ Teams) • NSS, IIT Roorkee',
+      lead: 'From Waste to a Better Planet — Built a full-stack multirole MERN platform (Volunteer, Collector, Admin, Recycling Company) with REST APIs, a client-side WebRTC + HTML5 Canvas computer-vision waste classifier, and a B2B EPR-compliant recycling marketplace.',
+      problemTitle: 'THE CIRCULAR JOURNEY — 4-STAGE LIFECYCLE',
+      problemDesc:
+        'Stage 1 (Volunteer): Collects & submits segregated waste details with unique ID to earn rewards → Stage 2 (Collector): Verifies waste type & weight and notifies volunteers → Stage 3 (Admin): Reviews, verifies & transfers approved loads → Stage 4 (Recycling Company): Converts approved waste into reusable products & triggers confirmed rewards.',
       metrics: [
-        { num: '#1 Winner', lbl: 'National Hackathon' },
-        { num: 'ElevenLabs', lbl: 'AI Voice Partner' },
-        { num: '100% Zero-Loss', lbl: 'Traceability Flow' }
+        { num: '#1 / 200+', lbl: 'SOCIOTHON 2026 Winner' },
+        { num: '4 Modules', lbl: 'Volunteer · Collector · Admin · Recycler' },
+        { num: 'WebRTC CV', lbl: 'Real-Time Vision Pipeline' }
       ],
       pillars: [
         {
-          title: 'ElevenLabs AI Multilingual Voice Guidance',
-          desc: 'Integrated ElevenLabs conversational voice agents allowing citizens from any linguistic background to voice-describe broken electronics and receive immediate classification, hazard ratings, and disposal procedures.'
+          title: '01. Multirole MERN Ecosystem (Volunteer · Collector · Admin · Recycler)',
+          desc: 'Architected 4 role-specific dashboards using React.js, Node.js, Express.js, and MongoDB covering Waste Handover, Data Verification, Transfer Approval, and Impact Confirmation.'
         },
         {
-          title: 'Algorithmic Reverse Logistics',
-          desc: 'Clustering algorithms group nearby disposal requests to optimize municipal pickup paths, routing items directly to verified government recyclers and authorized dismantlers.'
+          title: '02. Client-Side Computer Vision Pipeline (WebRTC + Canvas)',
+          desc: 'Engineered real-time camera capture and image feature extraction via WebRTC and HTML5 Canvas directly in the browser to classify and verify waste categories at handover.'
         },
         {
-          title: 'Tokenized Green Credits & Incentivization',
-          desc: 'Gamified reward ledger calculating verified kilograms recycled into redeemable carbon credits, discounts on sustainable electronics, and certificates.'
+          title: '03. B2B Recycling Model & EPR Compliance Workflows',
+          desc: 'Designed end-to-end REST APIs and database schemas linking waste generators, verified collectors, and industrial recyclers via compliant material trading and reward credits.'
         }
       ],
-      fullStack: ['Node.js', 'Express.js', 'ElevenLabs API', 'Web Audio API', 'Reverse Logistics', 'REST APIs', 'Sustainability']
+      fullStack: [
+        'React.js',
+        'Node.js',
+        'Express.js',
+        'MongoDB',
+        'WebRTC',
+        'HTML5 Canvas',
+        'Computer Vision',
+        'RESTful APIs',
+        'Role-Based Architecture',
+        'EPR Compliance'
+      ]
     }
   },
   {
@@ -244,41 +260,41 @@ export const PROJECTS_LIST = [
     domId: 'project-cognizance',
     volNum: 'VOL. 03',
     shortSpine: '03',
-    category: 'campus',
+    category: 'campus fullstack',
     badgeType: 'silver',
-    badgeText: '50,000+ Concurrent Visitors',
-    statusText: 'Zero Downtime',
-    title: 'Cognizance Official Festival Web Platform',
+    badgeText: '1,00,000+ Users • Zero Downtime',
+    statusText: 'Oct 2025',
+    title: 'Cognizance Web Platform — High-Traffic Tech Fest',
     snippet:
-      "High-concurrency architecture serving 50,000+ attendees for Asia's 2nd largest tech festival with zero downtime.",
-    stack: ['Web Ops', 'Caching', 'Payment Routing', 'Node.js'],
+      'Official IIT Roorkee tech fest platform serving 1,00,000+ users with zero downtime using React.js, REST APIs, stateless JWT auth & horizontal load balancing.',
+    stack: ['React.js', 'REST APIs', 'JWT Auth', 'Load Balancing'],
     previewImage: 'assets/cinematic_hero_clean_bg.jpg',
     liveUrl: 'https://ankit-yadav-8.github.io/Portfolio/#projects',
     githubUrl: 'https://github.com/Ankit-yadav-8',
     deepDive: {
-      title: 'Cognizance Official Festival Web Platform',
-      badge: '50,000+ Concurrent Visitors • Zero Downtime',
-      lead: "Mission-critical web infrastructure built for Asia's 2nd largest technical festival at IIT Roorkee, handling heavy surges of registrations, workshop enrollments, and payment routing.",
+      title: 'Cognizance Web Platform — High-Traffic Technical Fest Website',
+      badge: 'Senior Executive, Web Development · IIT Roorkee (Oct 2025)',
+      lead: 'Developed and maintained the official technical festival website at IIT Roorkee serving 1,00,000+ users with zero downtime using React.js, RESTful APIs, stateless JWT authentication, and horizontal load balancing.',
       metrics: [
-        { num: '50,000+', lbl: 'Users Handled' },
-        { num: '5,000+', lbl: 'Participants Managed' },
-        { num: '0.00%', lbl: 'Downtime Recorded' }
+        { num: '1,00,000+', lbl: 'Users Served' },
+        { num: '0.00%', lbl: 'Downtime Recorded' },
+        { num: 'JWT + LB', lbl: 'Stateless Scaling' }
       ],
       pillars: [
         {
-          title: 'High Concurrency Architecture',
-          desc: 'Distributed Node.js microservices with Redis caching layers ensuring instantaneous page loads and zero server crashes during peak registration rush.'
+          title: 'Horizontal Scaling & Load Balancing',
+          desc: 'Applied load balancing across backend servers to evenly distribute peak festival registration surges for high availability and rapid response times.'
         },
         {
-          title: 'Secure Payment & Registration Pipelines',
-          desc: 'Bulletproof payment webhook verification, automated participant ticket generation, and team registration management for 5,000+ participants.'
+          title: 'Stateless JWT Auth & Registration Workflows',
+          desc: 'Implemented stateless JWT authentication for secure registration and login sessions alongside event workflows and dynamic content management.'
         },
         {
-          title: 'Live Event Roster & Scoreboards',
-          desc: 'Low-latency updates for hackathons, guest lectures, robotics competitions, and esports matches.'
+          title: 'Frontend Performance Optimisation',
+          desc: 'Engineered responsive React.js event pages, modular asset caching, and frontend performance tuning to keep pages crisp under heavy concurrent traffic.'
         }
       ],
-      fullStack: ['Web Architecture', 'High Concurrency', 'Node.js', 'Payment Routing', 'Caching', 'Scalability']
+      fullStack: ['React.js', 'Node.js', 'RESTful APIs', 'JWT Authentication', 'Load Balancing', 'Horizontal Scaling']
     }
   },
   {
@@ -330,39 +346,39 @@ export const PROJECTS_LIST = [
     shortSpine: '05',
     category: 'fullstack',
     badgeType: 'silver',
-    badgeText: 'CTO & Web/AI Analytics',
-    statusText: 'Enterprise',
-    title: '24KMedia — Creator Intelligence Engine',
+    badgeText: 'AI & Data Pipelines • Jun 2026',
+    statusText: 'Self-Initiated',
+    title: '24KMedia — Creator Marketing & Analytics Platform',
     snippet:
-      'AI-driven performance analytics engine optimizing campaign workflows, ingestion pipelines, and ROI forecasting.',
-    stack: ['AI Analytics', 'Pipelines', 'Node.js', 'REST APIs'],
+      'End-to-end creator marketing & campaign analytics platform uniting multi-source data pipelines, live ROI dashboards & AI optimisation insights.',
+    stack: ['AI Modules', 'Data Pipelines', 'Dashboards', 'MERN'],
     previewImage: 'assets/cinematic_hero_concept.jpg',
     liveUrl: 'https://ankit-yadav-8.github.io/Portfolio/#projects',
     githubUrl: 'https://github.com/Ankit-yadav-8',
     deepDive: {
-      title: '24KMedia — Creator Intelligence & Performance Engine',
-      badge: 'CTO & Web/AI Analytics Infrastructure',
-      lead: 'Technical infrastructure and AI-driven performance analytics engine for 24KMedia, optimizing campaign workflows, ROI forecasting, and analytics for creators.',
+      title: '24KMedia — Creator Marketing & Campaign Analytics Platform',
+      badge: 'Self-Initiated Project • Jun 2026 – Present',
+      lead: 'Built the end-to-end platform to manage creators, run brand campaigns, and report real-time results — owning architecture, roadmap, data pipelines, KPI dashboards, and AI insight modules.',
       metrics: [
-        { num: 'Real-Time', lbl: 'Data Ingestion' },
-        { num: 'AI Insights', lbl: 'Predictive Models' },
-        { num: 'Enterprise', lbl: 'Grade Dashboards' }
+        { num: 'Unified Layer', lbl: 'Data Pipelines' },
+        { num: 'Real-Time', lbl: 'ROI & KPI Dashboards' },
+        { num: 'Applied AI', lbl: 'Optimisation Insights' }
       ],
       pillars: [
         {
-          title: 'Multi-Platform Data Ingestion',
-          desc: 'Automated data connectors polling social metrics, engagement velocity, and retention trends across multiple digital channels.'
+          title: 'Ingestion & Normalisation Data Pipelines',
+          desc: 'Designed automated data pipelines to ingest, clean, and normalise creator and campaign telemetry (engagement, reach, conversions) into one analytics layer.'
         },
         {
-          title: 'AI Campaign ROI Forecasting',
-          desc: 'Predictive modules correlating audience demographics with brand niches to maximize advertiser return-on-ad-spend.'
+          title: 'Real-Time Creator & ROI Dashboards',
+          desc: 'Built live dashboards tracking creator performance, campaign ROI, and brand KPIs so brands and operations teams can decide faster during live campaigns.'
         },
         {
-          title: 'Real-Time Creator Dashboards',
-          desc: 'Clean, customizable data visualizers providing talent managers and creators with live insights.'
+          title: 'AI Optimisation & Recommendation Modules',
+          desc: 'Developing AI modules generating automated insights and recommendations on which creators and content formats maximise brand outcomes and creator earnings.'
         }
       ],
-      fullStack: ['AI Analytics', 'Data Pipelines', 'Node.js', 'REST APIs', 'Predictive Modeling']
+      fullStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Data Pipelines', 'AI Analytics', 'KPI Dashboards']
     }
   },
   {
@@ -372,129 +388,129 @@ export const PROJECTS_LIST = [
     shortSpine: '06',
     category: 'campus fullstack',
     badgeType: 'burgundy',
-    badgeText: 'Chief Developer • IITR',
-    statusText: 'Campus Deployed',
-    title: 'Appetizer App — Campus Food Discovery',
+    badgeText: 'Chief Developer • Hostel Council',
+    statusText: 'Dec 2025 – Jul 2026',
+    title: 'Appetizer — Smart Mess Rebate & Meal Management',
     snippet:
-      'Official campus food discovery and canteen management platform for IIT Roorkee with live stock sync and auth.',
-    stack: ['Mobile-First', 'Node.js', 'Auth', 'Campus Tech'],
+      'Digitised IIT Roorkee hostel mess rebate platform replacing manual paperwork with automated opt-out validation, approval pipelines & role-based access.',
+    stack: ['React.js', 'Node.js', 'Role-Based Auth', 'Workflows'],
     previewImage: 'assets/room_concept.jpg',
     liveUrl: 'https://ankit-yadav-8.github.io/Portfolio/#projects',
     githubUrl: 'https://github.com/Ankit-yadav-8',
     deepDive: {
-      title: 'Appetizer App — Campus Food Discovery Platform',
-      badge: 'Chief Developer • Deployed at IIT Roorkee',
-      lead: 'Official food discovery and canteen management platform architected for IIT Roorkee students and staff with real-time menu updates, vendor sync, and authentication.',
+      title: 'Appetizer — Smart Mess Rebate & Meal Management System',
+      badge: 'Chief Developer · Hostel Council, IIT Roorkee (Dec 2025 – Jul 2026)',
+      lead: 'Led end-to-end development from requirements to deployment to replace paper-based mess refund processes across IIT Roorkee with digital meal opt-out, eligibility validation, and multi-stage approval pipelines.',
       metrics: [
-        { num: 'Campus Deployed', lbl: 'IIT Roorkee' },
-        { num: '<1.2s', lbl: 'Page Load' },
-        { num: '100%', lbl: 'Mobile Optimized' }
+        { num: 'End-to-End', lbl: 'Paperless Rebates' },
+        { num: 'Role-Based', lbl: 'Student + Admin Flow' },
+        { num: 'Real-Time', lbl: 'Approval Tracking' }
       ],
       pillars: [
         {
-          title: 'Live Menu & Inventory Sync',
-          desc: 'Instant sync of daily canteen menus, out-of-stock indicators, and meal-hour schedules across multiple campus eateries.'
+          title: 'Automated Meal Opt-Out & Eligibility Engine',
+          desc: 'Implemented instant meal opt-out submissions, automated rebate eligibility checks, and digital application generation without manual ledger delays.'
         },
         {
-          title: 'Campus Authentication',
-          desc: 'Lightweight login flow verified against campus student credentials for seamless order placement.'
+          title: 'Multi-Stage Tracking & Approval Pipelines',
+          desc: 'Built transparent status tracking from initial student request submission through hostel administration audit and final rebate approval.'
         },
         {
-          title: 'Mobile-First Performance',
-          desc: 'Ultra-lightweight frontend assets designed for lightning-fast loads even on congested campus Wi-Fi networks.'
+          title: 'Role-Based Access & Coordination',
+          desc: 'Streamlined workflows between students, mess managers, and hostel administration using structured role-based permissions and audit clarity.'
         }
       ],
-      fullStack: ['Mobile-First', 'Node.js', 'Auth Pipelines', 'Campus Tech', 'REST APIs']
+      fullStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Role-Based Architecture', 'RESTful APIs']
     }
   }
 ];
 
 export const EXPERIENCE_ROLES = [
   {
-    role: 'Founder & CTO',
-    period: '2026',
+    role: 'Founder & CEO',
+    period: 'Sep 2026 — Present',
     dotClass: 'burgundy',
-    org: 'Campus Point',
+    org: 'Campus Point (campuspoint.in)',
     bullets: [
       {
-        lead: 'Platform Leadership:',
-        text: 'Founded Campus Point and took end-to-end ownership of technical roadmap, engineering architecture, and engineering team direction.'
+        lead: 'Startup & Growth Ownership:',
+        text: 'Founded and scaled a JEE mentorship & test portal startup from idea to launch — onboarding 100+ mentors, enrolling 500+ students, generating Rs. 2,00,000+ organic revenue (zero paid marketing), and ranking #1 on Google (200K+ impressions).'
       },
       {
-        lead: 'Full-Stack Development:',
-        text: 'Built scalable platform with college profiles, JEE rank-predictor algorithms, interactive counselling guides, and real-time admission notifications.'
+        lead: 'MERN + JWT Architecture:',
+        text: 'Architected full-stack React.js, Node.js, Express.js, and MongoDB platform with secure JWT authentication powering mentor-student matching, mock test analytics, and counselling workflows.'
+      }
+    ]
+  },
+  {
+    role: 'Wellness Secretary',
+    period: 'Sep 2026 — Present',
+    dotClass: 'silver',
+    org: 'Ravindra Bhawan, IIT Roorkee',
+    bullets: [
+      {
+        lead: 'First-Ever Wellness Portal:',
+        text: "Designed and launched the hostel's first responsive, user-centric web platform digitising resident welfare services for 484 hostel residents."
+      },
+      {
+        lead: 'Resident Support & Engagement:',
+        text: 'Addressed student concerns through structured issue tracking, feedback collection, engagement activities, and administration coordination.'
+      }
+    ]
+  },
+  {
+    role: 'Chief Developer',
+    period: 'Dec 2025 — Jul 2026',
+    dotClass: 'burgundy',
+    org: 'Hostel Council, IIT Roorkee (Appetizer)',
+    bullets: [
+      {
+        lead: 'Smart Mess Rebate System:',
+        text: 'Led end-to-end development of the Appetizer platform to digitise hostel mess rebate management, meal opt-outs, and eligibility validation.'
+      },
+      {
+        lead: 'Role-Based Digital Workflows:',
+        text: 'Built transparent application tracking from submission through administration approval, eliminating paper-based refund bottlenecks.'
+      }
+    ]
+  },
+  {
+    role: 'Senior Executive, Web Development',
+    period: 'Oct 2025 — Present',
+    dotClass: 'silver',
+    org: 'Cognizance, IIT Roorkee',
+    bullets: [
+      {
+        lead: '1,00,000+ User Scale:',
+        text: "Contributed to architecture, development, and day-to-day upkeep of Cognizance's high-traffic technical festival platform serving 1,00,000+ users with zero downtime."
+      },
+      {
+        lead: 'Reliability & Security:',
+        text: 'Implemented stateless JWT session handling, responsive React.js UI performance optimisation, and horizontal load balancing across peak traffic.'
       }
     ]
   },
   {
     role: 'Web Development Manager',
     period: 'Aug 2025 — Current',
-    dotClass: 'silver',
+    dotClass: 'burgundy',
     org: 'Think India Club, IIT Roorkee',
     bullets: [
       {
-        lead: 'Dynamic Functionality:',
-        text: 'Developed real-time event updates, interactive registration portals, and structured content management modules for campus initiatives.'
-      },
-      {
-        lead: 'Collaboration & Mentorship:',
-        text: 'Collaborated with design and editorial teams to align digital assets with club vision while mentoring junior web developers.'
+        lead: 'Dynamic Event CMS:',
+        text: 'Developed real-time event updates, interactive registration pipelines, and content management workflows for campus initiatives while mentoring developers.'
       }
     ]
   },
   {
-    role: 'Senior Executive (Web Operations)',
-    period: 'Aug 2026 — Current',
-    dotClass: 'burgundy',
-    org: 'Cognizance, IIT Roorkee',
-    bullets: [
-      {
-        lead: 'Event Management:',
-        text: 'Coordinated logistics for over 5,000+ internal and external student participants during Cognizance, IIT Roorkee.'
-      },
-      {
-        lead: 'Web Operations:',
-        text: 'Led strategic planning and structural layout for official festival web infrastructure handling 50,000+ users with zero downtime.'
-      }
-    ]
-  },
-  {
-    role: 'Wellness Secretary',
-    period: 'Oct 2026 — Current',
+    role: 'NSS Innovator & Project Lead',
+    period: 'Oct 2026',
     dotClass: 'silver',
-    org: 'Ravindra Bhawan, IIT Roorkee',
+    org: 'NSS, IIT Roorkee (SOCIOTHON 1st Place)',
     bullets: [
       {
-        lead: 'Resident Welfare:',
-        text: 'Led wellness and mental health initiatives for 484 hostel residents, fostering a supportive environment and promptly addressing resident concerns.'
-      },
-      {
-        lead: 'Event Logistics:',
-        text: 'Planned and executed hostel community events coordinating logistics and maximizing resident engagement.'
-      }
-    ]
-  },
-  {
-    role: 'Executive Member',
-    period: 'Sep 2026 — Current',
-    dotClass: 'silver',
-    org: 'SMP Club, IIT Roorkee',
-    bullets: [
-      {
-        lead: '',
-        text: 'Contributed to the planning, strategic outreach, and seamless execution of club activities and mentorship sessions as an executive member.'
-      }
-    ]
-  },
-  {
-    role: 'NSS Member',
-    period: 'Jul 2026 — Current',
-    dotClass: 'burgundy',
-    org: 'National Service Scheme (NSS), IIT Roorkee',
-    bullets: [
-      {
-        lead: '',
-        text: 'Participated in social volunteering, rural outreach, and sustainability campaigns. Co-engineered the 1st-prize-winning E-Waste Socithon initiative.'
+        lead: 'EcoLoop (LoopIIT):',
+        text: 'Secured 1st Place among 200+ teams by engineering a 4-role waste recovery MERN platform with WebRTC + Canvas computer vision and B2B EPR compliance.'
       }
     ]
   }
@@ -503,84 +519,84 @@ export const EXPERIENCE_ROLES = [
 export const SKILLS_CATEGORIES = [
   {
     icon: '⚡',
-    title: 'Languages',
+    title: 'Languages & Core CS',
     items: [
       {
-        name: 'JavaScript (ES6+)',
-        desc: 'Modern asynchronous programming, event-driven paradigms, DOM architecture, and full-stack runtime mechanics.'
+        name: 'C++, Python & JavaScript (ES6+)',
+        desc: 'Production MERN JavaScript, high-efficiency C++ algorithmic problem solving, and Python automation & AI data workflows.'
       },
       {
-        name: 'C++',
-        desc: 'Object-oriented programming, data structures & algorithms, memory efficiency, pointers, and problem solving.'
+        name: 'SQL, HTML5 & CSS3',
+        desc: 'Relational querying alongside semantic HTML5, HTML5 Canvas graphics pipelines, and responsive CSS3 UI architecture.'
       },
       {
-        name: 'Python',
-        desc: 'Backend utility scripts, data pipelines, automation workflows, and rapid algorithmic prototyping.'
-      }
-    ]
-  },
-  {
-    icon: '🛠️',
-    title: 'Backend',
-    items: [
-      {
-        name: 'Node.js',
-        desc: 'Asynchronous event loops, microservices, and high-concurrency architectures serving 50,000+ users with zero downtime.'
-      },
-      {
-        name: 'Express.js',
-        desc: 'Modular REST routing, middleware pipelines, request validation, error-handling architectures, and API gateways.'
-      },
-      {
-        name: 'REST APIs',
-        desc: 'Contract-first API development, JSON serialization, JWT authentication, rate limiting, and third-party integrations.'
+        name: 'DSA, OOP & DBMS',
+        desc: 'Strong foundation in Data Structures & Algorithms, Object-Oriented Programming, and database schema modelling.'
       }
     ]
   },
   {
     icon: '🎨',
-    title: 'Frontend',
+    title: 'Frontend & Real-Time',
     items: [
       {
         name: 'React.js',
-        desc: 'Component hierarchies, hooks, reactive state management, Three.js WebGL integration, and responsive client interfaces.'
+        desc: 'Modular component design, hooks, state management, interactive dashboards, and Three.js / WebGL interfaces.'
       },
       {
-        name: 'HTML5 & CSS3',
-        desc: 'Semantic markup, Flexbox & CSS Grid layouts, 3D glassmorphism transforms, and mobile-first responsiveness.'
+        name: 'WebRTC & HTML5 Canvas',
+        desc: 'Real-time live video/image capture and client-side frame processing built for applied computer-vision features.'
       },
       {
-        name: 'EJS',
-        desc: 'Dynamic server-side template rendering, view partials, and data-driven page composition for web portals.'
+        name: 'Performance & Responsive UI',
+        desc: 'Frontend performance optimisation, clean mobile-first interfaces, and smooth UX under 1,00,000+ user loads.'
+      }
+    ]
+  },
+  {
+    icon: '🛠️',
+    title: 'Backend, APIs & DBs',
+    items: [
+      {
+        name: 'Node.js, Express.js & REST APIs',
+        desc: 'Scalable RESTful API design, role-based access architecture, validation middleware, and API testing with Postman.'
+      },
+      {
+        name: 'JWT Auth & Load Balancing',
+        desc: 'Stateless JWT authentication, horizontal scaling strategies, and high-availability traffic distribution.'
+      },
+      {
+        name: 'MongoDB, MySQL & PostgreSQL',
+        desc: 'NoSQL schema design in MongoDB and relational data modelling & optimised queries in MySQL and PostgreSQL.'
       }
     ]
   },
   {
     icon: '🧠',
-    title: 'Tools & Methods',
+    title: 'AI, Data & Growth',
     items: [
       {
-        name: 'Postman',
-        desc: 'Automated endpoint validation, environment variable management, API testing suites, and contract verification.'
+        name: 'Computer Vision & Image Proc.',
+        desc: 'Real-time waste image capture, visual feature extraction pipelines, and client-side AI evaluation workflows.'
       },
       {
-        name: 'Data Structures & Algorithms',
-        desc: 'Time and space complexity optimization, graph algorithms, dynamic programming, and scalable problem solving.'
+        name: 'Data Pipelines & KPI Dashboards',
+        desc: 'Ingesting, cleaning, and normalising campaign/user metrics into live ROI and performance analytics dashboards.'
       },
       {
-        name: 'Git & Linux',
-        desc: 'Version control workflows, collaborative branching, CI/CD hygiene, pull requests, and terminal environments.'
+        name: 'SEO, Product & Operations',
+        desc: 'Organic SEO scaling (#1 Google ranking, 200K+ impressions), user acquisition, product strategy & team leadership.'
       }
     ]
   }
 ];
 
 export const CORE_STRENGTHS = [
-  '⚡ Full-Stack Development',
-  '🧩 Data Structures & Algorithms',
-  '💡 Complex Problem Solving',
-  '👥 Engineering Team Leadership',
-  '🚀 Product Thinking'
+  '⚡ Full-Stack MERN (1,00,000+ Users)',
+  '🧠 Applied AI & Computer Vision',
+  '📊 Data Pipelines & KPI Dashboards',
+  '📈 #1 Google SEO & Product Ownership',
+  '👥 IITR Tech & Hostel Leadership'
 ];
 
 export const RESUME_DATA = {

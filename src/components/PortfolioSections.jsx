@@ -28,47 +28,48 @@ export function AchievementsSection() {
         <div className="spotlight-badge-row">
           <div className="award-chip-burgundy">
             <span className="award-emoji">🥇</span>
-            <span>1ST POSITION • GRAND WINNER</span>
+            <span>1ST PLACE • 200+ PARTICIPATING TEAMS</span>
           </div>
           <div className="award-partners-list">
-            <span>IIT Roorkee NSS</span>
-            <span>ElevenLabs</span>
-            <span>OSEN</span>
-            <span>Craftora</span>
+            <span>NSS, IIT Roorkee</span>
+            <span>EcoLoop (LoopIIT)</span>
+            <span>WebRTC Vision</span>
+            <span>EPR Circular</span>
           </div>
         </div>
 
         <div className="spotlight-content-layout">
           <div className="spotlight-left">
             <h3 className="spotlight-title">
-              Socithon — E-Waste Management Smart Portal &amp; Circular Economy
+              EcoLoop (LoopIIT) — Digital Waste Recovery &amp; Circular Recycling Platform
             </h3>
             <p className="spotlight-lead">
-              Secured <strong>First Position</strong> in the premier national hackathon Socithon organized by{' '}
-              <strong>IIT Roorkee NSS</strong> in partnership with global conversational AI pioneer{' '}
-              <strong>ElevenLabs</strong>, <strong>OSEN</strong>, and <strong>Craftora</strong>.
+              Secured <strong>1st Place at SOCIOTHON 2026 (NSS, IIT Roorkee)</strong> among <strong>200+
+              participating teams</strong> by building a full-stack multirole MERN platform (Volunteer, Collector,
+              Admin, Recycling Company) recognised for technical innovation and sustainable impact.
             </p>
 
             <div className="spotlight-feature-bullets">
               <div className="feature-bullet">
                 <span className="fb-icon">♻️</span>
                 <div className="fb-text">
-                  <strong>Circular Reverse Logistics:</strong> Built routing algorithms connecting consumers with
-                  certified drop-off collection hubs and government recyclers for systematic e-waste recovery.
+                  <strong>4-Stage Circular Journey:</strong> Connects Volunteers (waste handover &amp; rewards),
+                  Collectors (type/weight verification), Admins (audit &amp; transfer), and Recycling Companies in one
+                  end-to-end loop.
                 </div>
               </div>
               <div className="feature-bullet">
-                <span className="fb-icon">🎙️</span>
+                <span className="fb-icon">📷</span>
                 <div className="fb-text">
-                  <strong>ElevenLabs AI Voice Integration:</strong> Integrated accessible multilingual conversational
-                  voice guidance to educate and navigate citizens through safe electronic scrap disposal.
+                  <strong>Client-Side Computer Vision Pipeline:</strong> Engineered live camera waste capture and visual
+                  feature extraction using <strong>WebRTC and HTML5 Canvas</strong>.
                 </div>
               </div>
               <div className="feature-bullet">
-                <span className="fb-icon">🎯</span>
+                <span className="fb-icon">🏭</span>
                 <div className="fb-text">
-                  <strong>Tokenized Green Credits:</strong> Created an incentivization ledger where consumers earn
-                  redeemable carbon-offset credits for every verified kilogram of e-waste recycled.
+                  <strong>B2B Recycling &amp; EPR Compliance:</strong> Designed RESTful APIs and material-trading
+                  workflows linking waste generators, collectors, and industrial recyclers.
                 </div>
               </div>
             </div>
@@ -77,17 +78,17 @@ export function AchievementsSection() {
           <div className="spotlight-right">
             <div className="podium-rank-card">
               <div className="podium-number">#1</div>
-              <div className="podium-title">Overall Winner</div>
-              <div className="podium-sub">National Socithon 2026</div>
+              <div className="podium-title">1st of 200+ Teams</div>
+              <div className="podium-sub">SOCIOTHON 2026 • NSS IITR</div>
             </div>
             <div className="podium-mini-stats">
               <div className="pms-card">
-                <span className="pms-num">100%</span>
-                <span className="pms-lbl">Demo Score</span>
+                <span className="pms-num">4 Roles</span>
+                <span className="pms-lbl">Circular Loop</span>
               </div>
               <div className="pms-card">
-                <span className="pms-num">IITR NSS</span>
-                <span className="pms-lbl">Organizer</span>
+                <span className="pms-num">WebRTC CV</span>
+                <span className="pms-lbl">Vision Engine</span>
               </div>
             </div>
           </div>
@@ -268,23 +269,23 @@ export function AboutSection() {
       <div className="about-grid-layout">
         <div className="about-left-col">
           <div className="about-story-card">
-            <h3>Engineering Scalable Tech with Purpose</h3>
+            <h3>Full-Stack Engineering, Applied AI &amp; Founder Ownership</h3>
             <p>
-              I’m <strong>Ankit</strong>, a B.Tech student in <strong>Electrical Engineering at IIT Roorkee</strong> and
-              the founder of <strong>Campus Point</strong>, a platform that helps students with college profiles, JEE
-              rank prediction, counselling and live admission alerts.
+              I’m <strong>Ankit Kumar</strong>, a student at <strong>IIT Roorkee</strong> and a full-stack engineer who
+              builds and ships production web platforms on the <strong>MERN stack</strong> — including systems serving{' '}
+              <strong>1,00,000+ users with zero downtime</strong> using stateless JWT authentication and load balancing.
             </p>
             <p>
-              Alongside it, I build and lead web projects for <strong>Think India Club</strong> and{' '}
-              <strong>Cognizance</strong>, where one of my platforms served{' '}
-              <strong>50,000+ users with zero downtime</strong>. I enjoy Node.js backends, React + Three.js 3D
-              interfaces and leading teams.
+              As <strong>Founder &amp; CEO of Campus Point</strong>, I onboarded <strong>100+ IITian mentors</strong>,
+              enrolled <strong>500+ students</strong>, generated <strong>Rs. 2,00,000+</strong> in organic revenue with
+              zero paid ads, and ranked <strong>#1 on Google (200K+ impressions)</strong> while building India&apos;s
+              best structured JEE test portal and college predictor.
             </p>
             <p>
-              I also care deeply about the community around me, which is why I serve as a hostel{' '}
-              <strong>Wellness Secretary (484 residents)</strong> and an <strong>NSS volunteer</strong> at IIT Roorkee.
-              Recently secured <strong>1st Position at Socithon 2026</strong> (IIT Roorkee NSS × ElevenLabs × OSEN ×
-              Craftora) for an AI-guided e-waste circular platform.
+              Beyond startups, I serve as <strong>Wellness Secretary</strong> at Ravindra Bhawan (launching the hostel&apos;s
+              first Wellness Portal for <strong>484 residents</strong>), led the <strong>Appetizer</strong> Mess Rebate
+              system as Hostel Council Chief Developer, and won <strong>1st Place at SOCIOTHON 2026 (200+ teams)</strong>{' '}
+              for <strong>EcoLoop (LoopIIT)</strong>. Seeking SDE, Full-Stack &amp; AI/ML roles.
             </p>
           </div>
 
@@ -623,7 +624,7 @@ export function ContactSection({ onReplayOpening }) {
 
       <div className="contact-grid-duo">
         <div className="contact-cards-col">
-          <a href="mailto:ankityadav08022008@gmail.com" className="direct-link-card">
+          <a href="mailto:ankit_k1@ee.iitr.ac.in" className="direct-link-card">
             <div className="dlc-icon">
               <svg viewBox="0 0 24 24">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -631,8 +632,8 @@ export function ContactSection({ onReplayOpening }) {
               </svg>
             </div>
             <div className="dlc-info">
-              <span className="dlc-lbl">Email Address</span>
-              <span className="dlc-val">ankityadav08022008@gmail.com</span>
+              <span className="dlc-lbl">Institute Email (IIT Roorkee)</span>
+              <span className="dlc-val">ankit_k1@ee.iitr.ac.in</span>
             </div>
             <svg className="dlc-arrow" viewBox="0 0 20 20">
               <path d="M5 10h10M11 6l4 4-4 4" />
