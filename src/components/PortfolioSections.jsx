@@ -173,7 +173,7 @@ export function ExperienceSection() {
   );
 }
 
-function TiltSkillCard({ cat }) {
+function TiltSkillCard({ cat, index = 0 }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const handleMove = (e) => {
@@ -186,6 +186,7 @@ function TiltSkillCard({ cat }) {
   return (
     <div
       className="skill-card"
+      onMouseEnter={() => audioEngine.playSkillShimmer(index)}
       onMouseMove={handleMove}
       onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
       style={{
@@ -228,8 +229,8 @@ export function SkillsSection() {
       </div>
 
       <div className="skills-grid-quad">
-        {SKILLS_CATEGORIES.map((cat) => (
-          <TiltSkillCard key={cat.title} cat={cat} />
+        {SKILLS_CATEGORIES.map((cat, idx) => (
+          <TiltSkillCard key={cat.title} cat={cat} index={idx} />
         ))}
       </div>
 
@@ -873,7 +874,7 @@ export function ResumeSection({ onOpenModal }) {
           download={RESUME_DATA.pdfFilename}
           className="btn-primary-glow"
           id="downloadResumePdfBtn"
-          onClick={() => audioEngine.playClick()}
+          onClick={() => audioEngine.playSuccessChime()}
         >
           <span>⬇ Download Resume PDF</span>
         </a>
@@ -937,7 +938,7 @@ export function ResumeModal({ isOpen, onClose }) {
               download={RESUME_DATA.pdfFilename}
               className="btn-primary-glow btn-sm"
               id="modalDownloadPdfBtn"
-              onClick={() => audioEngine.playClick()}
+              onClick={() => audioEngine.playSuccessChime()}
             >
               ⬇ Download PDF
             </a>

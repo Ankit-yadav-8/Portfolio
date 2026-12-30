@@ -544,7 +544,10 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
               aria-label={`Window ${idx + 1}: ${win.tabName}`}
               title={win.tabName}
               className={`hero-mid-dot ${activeIdx === idx ? 'active' : ''}`}
-              onClick={() => triggerBurnTransition(idx)}
+              onClick={() => {
+                audioEngine.playDotSwitch();
+                triggerBurnTransition(idx);
+              }}
             />
           ))}
         </div>

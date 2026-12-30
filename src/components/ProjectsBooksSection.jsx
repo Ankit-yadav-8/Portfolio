@@ -58,7 +58,7 @@ export default function ProjectsBooksSection({ onOpenProject, isLightweight }) {
             type="button"
             className={`filter-tab ${filter === tab.key ? 'active' : ''}`}
             onClick={() => {
-              audioEngine.playClick();
+              audioEngine.playFilterSwitch();
               setFilter(tab.key);
             }}
           >
