@@ -17,6 +17,7 @@ class AudioEngine {
     this.noiseBuffer = null;
     this.enabled = true;
     this._lastHoverAt = 0;
+    this._entryNodes = [];
   }
 
   init() {
@@ -169,17 +170,22 @@ class AudioEngine {
   }
 
   stopSpeech() {
-    // Kept for backwards API hygiene; triggers soft exit air-fade instead of any TTS
-    if (this.enabled && this.ctx) {
-      this._playNoiseBurst({
-        delay: 0,
-        duration: 0.28,
-        filterType: 'bandpass',
-        freqStart: 900,
-        freqEnd: 280,
-        q: 1.0,
-        gainVal: 0.18
+    // Gracefully stop all active entry arena oscillators/buffers when user clicks Skip Intro
+    if (this.ctx && this._entryNodes.length > 0) {
+      const now = this.ctx.currentTime;
+      this._entryNodes.forEach(({ gain, node }) => {
+        try {
+          if (gain && gain.gain) {
+            gain.gain.cancelScheduledValues(now);
+            gain.gain.setValueAtTime(gain.gain.value || 0.01, now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+          }
+          if (node && node.stop) {
+            node.stop(now + 0.2);
+          }
+        } catch (_) {}
       });
+      this._entryNodes = [];
     }
   }
 
@@ -215,86 +221,161 @@ class AudioEngine {
     } catch (_) {}
   }
 
+  _trackEntryNode(node, gain) {
+    this._entryNodes.push({ node, gain });
+  }
+
+  // Sculpted Stadium Brass / Tech Arena Pad Voice (rich stereo detune + opening filter swell)
+  _playArenaPad(freq, { delay = 0, duration = 2.0, gainVal = 0.16, sweepFrom = 320, sweepTo = 2800, reverb = 0.65 } = {}) {
+    if (!this.enabled || !this.ctx) return;
+    try {
+      const now = this.ctx.currentTime + delay;
+      const o1 = this.ctx.createOscillator();
+      const o2 = this.ctx.createOscillator();
+      const o3 = this.ctx.createOscillator();
+      o1.type = 'sawtooth';
+      o2.type = 'sawtooth';
+      o3.type = 'triangle';
+      o1.frequency.setValueAtTime(freq * 0.996, now);
+      o2.frequency.setValueAtTime(freq * 1.004, now);
+      o3.frequency.setValueAtTime(freq * 0.5, now); // Octave sub body
+
+      const filter = this.ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.Q.setValueAtTime(2.2, now);
+      filter.frequency.setValueAtTime(sweepFrom, now);
+      filter.frequency.exponentialRampToValueAtTime(sweepTo, now + duration * 0.62);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(400, sweepTo * 0.55), now + duration);
+
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(gainVal, now + Math.min(0.28, duration * 0.18));
+      g.gain.setValueAtTime(gainVal * 0.88, now + duration * 0.72);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      o1.connect(filter);
+      o2.connect(filter);
+      o3.connect(filter);
+      filter.connect(g);
+      this._route(g, reverb);
+
+      o1.start(now);
+      o2.start(now);
+      o3.start(now);
+      o1.stop(now + duration + 0.04);
+      o2.stop(now + duration + 0.04);
+      o3.stop(now + duration + 0.04);
+      this._trackEntryNode(o1, g);
+      this._trackEntryNode(o2, g);
+      this._trackEntryNode(o3, g);
+    } catch (_) {}
+  }
+
   /**
-   * 3-Act Musical + Acoustic Cinema Entry Score (zero robotic voice):
-   * - Act 1: Deep obsidian bass drop + warm Rhodes-style chord motif + footsteps
-   * - Act 2: Full-stack builder mechanical key cascade + heavy vault doors sliding open
-   * - Act 3: Expansive Ice-Silver & Burgundy horizon swell into the Hero world
+   * Continuous 4.6-Second "Welcome to the Tech Arena" Entrance Score & Foley
+   * Plays actively from Play click continuously until the 3D bot finishes walking through the doors:
+   * - 0.0s–1.3s: Stadium heartbeat sub-hits + Hologram telemetry pings + Boot footsteps
+   * - 1.2s–2.6s: Pneumatic air-seal hiss + Hydraulic obsidian doors pushing open + Rising turbine sweep
+   * - 2.2s–4.6s: Monumental Tech Arena synth-brass anthem + cyber energy arpeggio till bot exits light
    */
   playCinemaEntry() {
     if (!this.enabled) return;
     this.init();
     if (!this.ctx) return;
+    this._entryNodes = [];
 
     this.playNetflixTaDum();
 
     try {
-      // Act 1 (0.0s - 1.1s): Warm Rhodes prelude notes + measured footsteps on stone
-      this._playWarmNote(293.66, { delay: 0.16, duration: 0.9, gainVal: 0.14, filterCut: 1600, reverb: 0.55 }); // D4
-      this._playWarmNote(369.99, { delay: 0.34, duration: 0.9, gainVal: 0.13, filterCut: 1700, reverb: 0.55 }); // F#4
-      this._playWarmNote(440.0, { delay: 0.52, duration: 1.0, gainVal: 0.14, filterCut: 1850, reverb: 0.6 });  // A4
-      this._playWarmNote(554.37, { delay: 0.72, duration: 1.1, gainVal: 0.13, filterCut: 2000, reverb: 0.62 }); // C#5
+      // 1. Stadium Arena Sub-Pulse Heartbeats (t = 0.0s, 0.9s, 1.85s, 2.8s)
+      [0.0, 0.9, 1.85, 2.8].forEach((hb, idx) => {
+        this._playWarmNote(55 - idx * 2, {
+          delay: hb,
+          duration: 0.48,
+          gainVal: 0.34,
+          filterCut: 260,
+          reverb: 0.55
+        });
+      });
 
-      // Crisp reverberant footsteps
-      [0.32, 0.68, 1.04].forEach((stepT) => {
+      // 2. Tech Telemetry Activation Pings (futuristic system lock-on as bot steps forward)
+      [0.18, 0.32, 0.46, 0.85, 0.98].forEach((pt, idx) => {
+        this.playTone(880 + idx * 220, 'sine', 0.09, 0.14, pt, 0.55);
+      });
+
+      // 3. Reverberant Arena Boot Footsteps matching bot stride toward doors & through portal
+      [0.34, 0.72, 1.1, 2.45, 2.82, 3.18, 3.55, 3.92].forEach((stepT, i) => {
+        const volScale = i < 3 ? 0.36 : 0.3;
         this._playNoiseBurst({
           delay: stepT,
           duration: 0.12,
           filterType: 'lowpass',
-          freqStart: 460,
+          freqStart: 480,
           freqEnd: 95,
-          q: 2.0,
-          gainVal: 0.36,
-          reverb: 0.48
+          q: 2.1,
+          gainVal: volScale,
+          reverb: 0.52
         });
-        this.playTone(88, 'sine', 0.11, 0.28, stepT, 0.35);
+        this.playTone(84, 'sine', 0.11, 0.28, stepT, 0.38);
       });
 
-      // Act 2 (~1.18s): Rapid Full-Stack keyboard cascade + Metallic latch click + Heavy Door Push
-      [1.16, 1.24, 1.31, 1.38].forEach((kt, idx) => {
-        this._playNoiseBurst({
-          delay: kt,
-          duration: 0.025,
-          filterType: 'bandpass',
-          freqStart: 2200 + idx * 240,
-          freqEnd: 1400,
-          q: 2.8,
-          gainVal: 0.22,
-          reverb: 0.38
-        });
-      });
-
-      // Heavy obsidian doors groaning open + warm pressure rush
+      // 4. Heavy Tech Vault Doors Pushing Open (~1.25s – 2.7s): Pneumatic hiss + hydraulic drive + turbine riser
       this._playNoiseBurst({
-        delay: 1.38,
-        duration: 1.25,
-        filterType: 'bandpass',
-        freqStart: 140,
-        freqEnd: 680,
-        q: 1.7,
-        gainVal: 0.44,
+        delay: 1.22,
+        duration: 0.35,
+        filterType: 'highpass',
+        freqStart: 2400,
+        freqEnd: 900,
+        q: 1.8,
+        gainVal: 0.28,
         reverb: 0.5
       });
-      this.playTone(68, 'sawtooth', 1.05, 0.26, 1.4, 0.42);
-      this.playTone(102, 'triangle', 0.85, 0.22, 1.45, 0.42);
-
-      // Act 3 (1.9s -> 3.9s): Portal Immersion Bloom — radiant Dmaj9 acoustic crescendo
-      this._playWarmNote(146.83, { delay: 1.9, duration: 2.1, gainVal: 0.22, filterCut: 950, reverb: 0.65 });  // D3
-      this._playWarmNote(293.66, { delay: 2.0, duration: 2.0, gainVal: 0.16, filterCut: 1600, reverb: 0.65 }); // D4
-      this._playWarmNote(440.0, { delay: 2.12, duration: 1.9, gainVal: 0.15, filterCut: 2100, reverb: 0.68 }); // A4
-      this._playWarmNote(554.37, { delay: 2.24, duration: 1.8, gainVal: 0.14, filterCut: 2400, reverb: 0.7 }); // C#5
-      this._playWarmNote(659.25, { delay: 2.38, duration: 1.7, gainVal: 0.14, filterCut: 2800, reverb: 0.75 }); // E5 (maj9 sheen)
-
-      // Final portal light whoosh
       this._playNoiseBurst({
-        delay: 3.1,
-        duration: 1.0,
+        delay: 1.35,
+        duration: 1.45,
+        filterType: 'bandpass',
+        freqStart: 130,
+        freqEnd: 780,
+        q: 1.6,
+        gainVal: 0.44,
+        reverb: 0.55
+      });
+      this._playArenaPad(73.42, {
+        delay: 1.25,
+        duration: 1.6,
+        gainVal: 0.22,
+        sweepFrom: 180,
+        sweepTo: 1200,
+        reverb: 0.58
+      });
+
+      // 5. Monumental "Welcome to the Tech Arena" Anthem Swell (2.0s -> 4.65s — lasts till bot finishes walking!)
+      this._playArenaPad(146.83, { delay: 1.95, duration: 2.7, gainVal: 0.19, sweepFrom: 260, sweepTo: 2400, reverb: 0.68 }); // D3
+      this._playArenaPad(220.0,  { delay: 2.08, duration: 2.55, gainVal: 0.15, sweepFrom: 340, sweepTo: 2900, reverb: 0.7 }); // A3
+      this._playArenaPad(293.66, { delay: 2.22, duration: 2.4, gainVal: 0.14, sweepFrom: 420, sweepTo: 3400, reverb: 0.72 }); // D4
+      this._playArenaPad(369.99, { delay: 2.45, duration: 2.2, gainVal: 0.12, sweepFrom: 520, sweepTo: 3600, reverb: 0.75 }); // F#4
+
+      // Rising Arena Spark Arpeggio through the bright doorway (2.6s – 4.2s)
+      [
+        { t: 2.55, f: 587.33 },
+        { t: 2.82, f: 739.99 },
+        { t: 3.1,  f: 880.0 },
+        { t: 3.38, f: 1174.66 },
+        { t: 3.68, f: 1318.51 }
+      ].forEach((n) => {
+        this._playWarmNote(n.f, { delay: n.t, duration: 0.95, gainVal: 0.13, filterCut: 2800, reverb: 0.72 });
+      });
+
+      // Continuous Arena Portal Energy Rush sustaining through 4.65s transition
+      this._playNoiseBurst({
+        delay: 2.85,
+        duration: 1.8,
         filterType: 'bandpass',
         freqStart: 280,
-        freqEnd: 2100,
+        freqEnd: 2400,
         q: 0.85,
-        gainVal: 0.32,
-        reverb: 0.55
+        gainVal: 0.34,
+        reverb: 0.6
       });
     } catch (_) {}
   }
