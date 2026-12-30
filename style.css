@@ -150,27 +150,39 @@ button, a { font-family: inherit; }
 .opening-title-hud {
   position: absolute;
   inset: 0;
-  z-index: 12;
+  z-index: 15;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 28px;
-  background: radial-gradient(circle at 50% 50%, rgba(138, 12, 36, 0.18) 0%, rgba(11, 7, 9, 0.86) 100%);
+  background: radial-gradient(circle at 50% 45%, rgba(138, 12, 36, 0.28) 0%, #0b0709 78%);
+}
+
+.opening-netflix-solid {
+  background:
+    radial-gradient(circle at 28% 36%, rgba(217, 225, 232, 0.1) 0%, transparent 46%),
+    radial-gradient(circle at 65% 55%, rgba(138, 12, 36, 0.34) 0%, #0b0709 76%);
 }
 
 .ot-glass-card {
-  width: min(920px, 94vw);
+  width: min(820px, 94vw);
   display: grid;
-  grid-template-columns: 0.82fr 1.18fr;
+  grid-template-columns: 0.88fr 1.12fr;
   gap: 38px;
   align-items: center;
   padding: 36px 40px;
-  background: linear-gradient(145deg, rgba(217, 225, 232, 0.09) 0%, rgba(138, 12, 36, 0.24) 55%, rgba(11, 7, 9, 0.85) 100%);
+  background: linear-gradient(145deg, rgba(217, 225, 232, 0.09) 0%, rgba(138, 12, 36, 0.24) 55%, rgba(11, 7, 9, 0.94) 100%);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border: 1px solid rgba(217, 225, 232, 0.36);
-  border-radius: 18px;
-  box-shadow: 0 0 45px rgba(138, 12, 36, 0.4), 0 30px 80px rgba(0, 0, 0, 0.84), inset 0 1px 0 rgba(217, 225, 232, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 0 55px rgba(138, 12, 36, 0.45), 0 30px 80px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(217, 225, 232, 0.35);
+  animation: premiereFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes premiereFadeIn {
+  from { opacity: 0; transform: scale(0.95) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .ot-photo-col {
@@ -1434,22 +1446,84 @@ button, a { font-family: inherit; }
 .core-strengths-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .css-pill { padding: 7px 15px; border-radius: 9999px; background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(126, 18, 46, 0.2); font-size: 12px; font-weight: 600; color: var(--ink-dark); }
 
-.about-grid-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; }
+.about-grid-layout { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 22px; align-items: stretch; }
+.about-left-col { display: flex; flex-direction: column; gap: 16px; }
 .about-story-card {
   background: var(--liquid-specular), rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(20px) saturate(155%);
   -webkit-backdrop-filter: blur(20px) saturate(155%);
   border: 1.5px solid rgba(255, 255, 255, 0.95);
   border-radius: 22px;
-  padding: 26px;
+  padding: 24px 26px;
   box-shadow: var(--glass-shadow);
+  flex: 1;
 }
-.about-story-card h3 { font-family: var(--font-display); font-size: 20px; color: var(--ink-dark); margin-bottom: 14px; }
-.about-story-card p { font-size: 13px; color: var(--ink-body); margin-bottom: 12px; }
+.about-story-card h3 { font-family: var(--font-display); font-size: 20px; color: var(--ink-dark); margin-bottom: 12px; }
+.about-story-card p { font-size: 13px; color: var(--ink-body); margin-bottom: 11px; }
+.about-story-card p:last-child { margin-bottom: 0; }
 .about-story-card strong { color: var(--ink-dark); }
-.about-tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.about-tag-cloud span { font-family: var(--font-mono); font-size: 10.5px; padding: 5px 11px; border-radius: 9999px; background: rgba(126, 18, 46, 0.08); border: 1px solid rgba(126, 18, 46, 0.2); color: var(--burgundy); font-weight: 600; }
+
+.school-scores-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.school-score-box {
+  background: rgba(235, 241, 248, 0.86);
+  border: 1px solid rgba(126, 18, 46, 0.16);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ssb-lbl { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); }
+.ssb-val { font-family: var(--font-display); font-size: 18px; color: var(--burgundy); }
+
 .about-education-col { display: flex; flex-direction: column; gap: 14px; }
+
+.about-photo-card {
+  position: relative;
+  height: 235px;
+  border-radius: 22px;
+  background:
+    var(--liquid-specular),
+    linear-gradient(155deg, rgba(255, 255, 255, 0.9) 0%, rgba(235, 241, 248, 0.78) 52%, rgba(242, 224, 226, 0.75) 100%);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.apc-badge {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(126, 18, 46, 0.22);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--burgundy);
+}
+
+.about-portrait-img {
+  height: 94%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 10px 20px rgba(32, 16, 18, 0.2));
+}
 .edu-card {
   background: var(--liquid-specular), rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(18px) saturate(155%);

@@ -44,37 +44,42 @@ function ChamberParticles({ count = 140 }) {
   );
 }
 
-function OpeningChamberRig({ sequenceState, doorProgressRef, walkProgressRef, isLightweight }) {
+function OpeningChamberRig({
+  sequenceState,
+  doorProgressRef,
+  walkProgressRef,
+  pushProgressRef,
+  isLightweight
+}) {
   const leftDoorPivot = useRef();
   const rightDoorPivot = useRef();
   const portalGlowRef = useRef();
   const spillLightRef = useRef();
   const { camera, pointer } = useThree();
 
+  const isWalkingSequence = sequenceState === 'walking';
+
   useFrame(() => {
     const dp = doorProgressRef.current;
     const wp = walkProgressRef.current;
 
-    if (leftDoorPivot.current) leftDoorPivot.current.rotation.y = dp * 1.42;
-    if (rightDoorPivot.current) rightDoorPivot.current.rotation.y = -dp * 1.42;
+    if (leftDoorPivot.current) leftDoorPivot.current.rotation.y = dp * 1.46;
+    if (rightDoorPivot.current) rightDoorPivot.current.rotation.y = -dp * 1.46;
 
-    if (spillLightRef.current) spillLightRef.current.intensity = 6 + dp * 44;
-    if (portalGlowRef.current) portalGlowRef.current.material.opacity = 0.25 + dp * 0.75;
+    if (spillLightRef.current) spillLightRef.current.intensity = 4 + dp * 56;
+    if (portalGlowRef.current) portalGlowRef.current.material.opacity = 0.22 + dp * 0.78;
 
-    if (sequenceState === 'walking') {
-      const targetZ = 8.4 - wp * 8.6;
-      const targetY = 1.95 - wp * 0.25 + pointer.y * 0.12;
-      const targetX = pointer.x * 0.25;
+    if (isWalkingSequence) {
+      // Follow smoothly behind the bot as it walks up to the doors (5.4 -> -2.8)
+      const targetZ = 8.6 - wp * 9.0;
+      const targetY = 1.98 - dp * 0.18 + pointer.y * 0.1;
+      const targetX = pointer.x * 0.22;
       camera.position.x += (targetX - camera.position.x) * 0.08;
       camera.position.y += (targetY - camera.position.y) * 0.08;
       camera.position.z += (targetZ - camera.position.z) * 0.08;
-      camera.lookAt(0, 1.45, targetZ - 6);
+      camera.lookAt(0, 1.48, 5.4 - wp * 8.2 - 3.6);
     } else {
-      const px = pointer.x * 0.3;
-      const py = 1.9 + pointer.y * 0.15;
-      camera.position.x += (px - camera.position.x) * 0.05;
-      camera.position.y += (py - camera.position.y) * 0.05;
-      camera.position.z += (8.6 - camera.position.z) * 0.05;
+      camera.position.set(0, 1.92, 8.8);
       camera.lookAt(0, 1.45, 0);
     }
   });
@@ -82,24 +87,25 @@ function OpeningChamberRig({ sequenceState, doorProgressRef, walkProgressRef, is
   return (
     <>
       <color attach="background" args={['#0B0709']} />
-      <fog attach="fog" args={['#0B0709', 6, 22]} />
+      <fog attach="fog" args={['#0B0709', 5.5, 22]} />
 
-      {/* Balanced Ice Silver rim + Deep Burgundy key lights */}
-      <ambientLight intensity={0.42} color="#d9e1e8" />
-      <directionalLight position={[-5, 6, 7]} intensity={1.65} color="#d9e1e8" />
-      <directionalLight position={[5, 4, 2]} intensity={1.35} color="#8a0c24" />
+      {/* Cinema Rim & Door-Spill Lighting (Ice Silver + Deep Burgundy) */}
+      <ambientLight intensity={0.36} color="#d9e1e8" />
+      <directionalLight position={[-5, 6, 7]} intensity={1.6} color="#d9e1e8" />
+      <directionalLight position={[5, 4, 2]} intensity={1.4} color="#8a0c24" />
+      <spotLight position={[0, 4.8, 3.2]} angle={0.55} penumbra={0.8} intensity={isWalkingSequence ? 18 : 0} color="#d9e1e8" />
 
-      <pointLight ref={spillLightRef} position={[0, 2.2, -1.6]} color="#d9e1e8" intensity={6} distance={18} decay={1.6} />
-      <pointLight position={[0, 2.1, -1.2]} color="#8a0c24" intensity={18} distance={14} />
+      <pointLight ref={spillLightRef} position={[0, 2.2, -1.6]} color="#d9e1e8" intensity={4} distance={20} decay={1.5} />
+      <pointLight position={[0, 2.1, -1.2]} color="#8a0c24" intensity={20} distance={15} />
 
       {/* Glowing Burgundy + Ice Silver portal backdrop */}
       <mesh ref={portalGlowRef} position={[0, 2.1, -1.8]}>
-        <planeGeometry args={[3.4, 4.5]} />
-        <meshBasicMaterial color="#8a0c24" transparent opacity={0.28} />
+        <planeGeometry args={[3.6, 4.6]} />
+        <meshBasicMaterial color="#8a0c24" transparent opacity={0.22} />
       </mesh>
       <mesh position={[0, 2.1, -1.75]}>
-        <planeGeometry args={[1.8, 4.1]} />
-        <meshBasicMaterial color="#d9e1e8" transparent opacity={0.32} />
+        <planeGeometry args={[1.9, 4.2]} />
+        <meshBasicMaterial color="#d9e1e8" transparent opacity={0.35} />
       </mesh>
 
       {/* Architectural doorway frame & two heavy Ice-Silver + Burgundy doors */}
@@ -117,13 +123,12 @@ function OpeningChamberRig({ sequenceState, doorProgressRef, walkProgressRef, is
           <meshStandardMaterial color="#181216" roughness={0.35} metalness={0.75} />
         </mesh>
 
-        {/* Left Door */}
+        {/* Left Door (swings inward cleanly) */}
         <group ref={leftDoorPivot} position={[-1.7, 0, 0]}>
           <mesh position={[0.85, 2.08, 0]}>
             <boxGeometry args={[1.68, 4.15, 0.24]} />
             <meshStandardMaterial color="#2a0a14" roughness={0.32} metalness={0.68} />
           </mesh>
-          {/* Ice-Silver outer frame strips */}
           <mesh position={[1.63, 2.08, 0.13]}>
             <boxGeometry args={[0.05, 3.9, 0.02]} />
             <meshStandardMaterial color="#d9e1e8" roughness={0.18} metalness={0.92} />
@@ -134,7 +139,7 @@ function OpeningChamberRig({ sequenceState, doorProgressRef, walkProgressRef, is
           </mesh>
         </group>
 
-        {/* Right Door */}
+        {/* Right Door (swings inward cleanly) */}
         <group ref={rightDoorPivot} position={[1.7, 0, 0]}>
           <mesh position={[-0.85, 2.08, 0]}>
             <boxGeometry args={[1.68, 4.15, 0.24]} />
@@ -151,7 +156,13 @@ function OpeningChamberRig({ sequenceState, doorProgressRef, walkProgressRef, is
         </group>
       </group>
 
-      <WalkingCharacter walking={sequenceState === 'walking'} walkProgressRef={walkProgressRef} position={[0, 0, 5.2]} />
+      {/* Bot ONLY appears after Play is triggered, walks up, pushes doors open, and enters light */}
+      <WalkingCharacter
+        visible={isWalkingSequence}
+        walkProgressRef={walkProgressRef}
+        pushProgressRef={pushProgressRef}
+        doorProgressRef={doorProgressRef}
+      />
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
         <planeGeometry args={[32, 32]} />
@@ -179,18 +190,25 @@ function OpeningChamberRig({ sequenceState, doorProgressRef, walkProgressRef, is
   );
 }
 
-export default function OpeningDoorsScene({ sequenceState, doorProgressRef, walkProgressRef, isLightweight }) {
+export default function OpeningDoorsScene({
+  sequenceState,
+  doorProgressRef,
+  walkProgressRef,
+  pushProgressRef,
+  isLightweight
+}) {
   return (
     <div className="opening-r3f-canvas" aria-hidden="true">
       <Canvas
         dpr={isLightweight ? [1, 1.25] : [1, 1.75]}
-        camera={{ position: [0, 1.9, 8.6], fov: 46, near: 0.1, far: 40 }}
+        camera={{ position: [0, 1.92, 8.8], fov: 46, near: 0.1, far: 40 }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
       >
         <OpeningChamberRig
           sequenceState={sequenceState}
           doorProgressRef={doorProgressRef}
           walkProgressRef={walkProgressRef}
+          pushProgressRef={pushProgressRef}
           isLightweight={isLightweight}
         />
       </Canvas>

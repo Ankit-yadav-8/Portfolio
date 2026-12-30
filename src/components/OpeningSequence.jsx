@@ -5,7 +5,9 @@ import OpeningDoorsScene from './three/OpeningDoorsScene';
 
 /**
  * STAGE 1 — OPENING SEQUENCE (ICE SILVER + DEEP BURGUNDY)
- * Kept intact per user request, with guaranteed completion timeout so the main site always opens cleanly.
+ * 1. Thin loading percentage
+ * 2. Minimal Netflix-inspired Premiere Card: ONLY Photo + Name + Play / Skip (bot hidden)
+ * 3. On Play: 3D bot enters, walks up to the heavy doors, pushes them open, and walks into light
  */
 export default function OpeningSequence({ onComplete, isLightweight }) {
   const [step, setStep] = useState('loading'); // 'loading' | 'title' | 'sequence' | 'fading'
@@ -14,6 +16,7 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
 
   const doorProgressRef = useRef(0);
   const walkProgressRef = useRef(0);
+  const pushProgressRef = useRef(0);
   const completedRef = useRef(false);
 
   const finishOpening = () => {
@@ -37,20 +40,21 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
     return () => tween.kill();
   }, [step, isLightweight]);
 
-  // Step 3-5: Play -> Open heavy doors -> Walking man -> Light fills screen -> Reveal full light portfolio
+  // Step 3-5: Play -> Bot walks up to doors -> Bot pushes doors open -> Walks into portal light
   const handlePlay = () => {
     if (step !== 'title') return;
     setStep('sequence');
 
     if (isLightweight) {
       doorProgressRef.current = 1;
-      walkProgressRef.current = 0.7;
+      walkProgressRef.current = 0.72;
+      pushProgressRef.current = 0.5;
       setBloomOpacity(1);
-      setTimeout(finishOpening, 550);
+      setTimeout(finishOpening, 600);
       return;
     }
 
-    const safetyTimer = setTimeout(finishOpening, 4200);
+    const safetyTimer = setTimeout(finishOpening, 5400);
 
     const tl = gsap.timeline({
       onComplete: () => {
@@ -58,29 +62,53 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
         finishOpening();
       }
     });
-    tl.to(doorProgressRef, {
-      current: 1,
-      duration: 1.5,
-      ease: 'power3.inOut'
+
+    // Beat 1: Walk from z=5.4 right up to the closed doors (wp: 0 -> 0.52)
+    tl.to(walkProgressRef, {
+      current: 0.52,
+      duration: 1.35,
+      ease: 'power1.inOut'
     });
+
+    // Beat 2: Raise arms & push heavy doors open (pp: 0 -> 1 while dp: 0 -> 1)
+    tl.to(
+      pushProgressRef,
+      {
+        current: 1,
+        duration: 1.2,
+        ease: 'power2.inOut'
+      },
+      '-=0.25'
+    );
+    tl.to(
+      doorProgressRef,
+      {
+        current: 1,
+        duration: 1.35,
+        ease: 'power3.out'
+      },
+      '-=0.85'
+    );
+
+    // Beat 3: Walk confidently through the open portal while light floods screen
     tl.to(
       walkProgressRef,
       {
         current: 1,
-        duration: 2.3,
-        ease: 'power1.inOut'
+        duration: 1.65,
+        ease: 'power1.in'
       },
-      '-=0.8'
+      '-=0.75'
     );
     tl.to(
       {},
       {
-        duration: 0.8,
+        duration: 0.85,
         onUpdate: function onUpd() {
           setBloomOpacity(this.progress());
         }
       },
-      '-=0.65'
+      '-=0.75'
     );
   };
 
@@ -103,6 +131,7 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
         sequenceState={step === 'sequence' || step === 'fading' ? 'walking' : 'idle'}
         doorProgressRef={doorProgressRef}
         walkProgressRef={walkProgressRef}
+        pushProgressRef={pushProgressRef}
         isLightweight={isLightweight}
       />
 
@@ -116,19 +145,17 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
         </div>
       )}
 
+      {/* Opaque Netflix-style Reveal Card: ONLY Photo + Name + Play / Skip (bot is hidden until Play) */}
       {step === 'title' && (
-        <div className="opening-title-hud">
-          <div className="ot-glass-card">
+        <div className="opening-title-hud opening-netflix-solid">
+          <div className="ot-glass-card ot-minimal-premiere">
             <div className="ot-photo-col">
               <div className="ot-photo-rim" />
               <img src={PROFILE.photo} alt={PROFILE.displayName} className="ot-photo" />
             </div>
 
             <div className="ot-info-col">
-              <span className="ot-kicker">{PROFILE.seriesTag}</span>
               <h1 className="ot-name">{PROFILE.name}</h1>
-              <p className="ot-role">{PROFILE.role}</p>
-              <p className="ot-tagline">{PROFILE.tagline}</p>
 
               <div className="ot-actions">
                 <button type="button" className="btn-series-play" onClick={handlePlay}>

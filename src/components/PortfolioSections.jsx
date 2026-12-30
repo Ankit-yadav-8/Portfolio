@@ -266,36 +266,57 @@ export function AboutSection() {
       </div>
 
       <div className="about-grid-layout">
-        <div className="about-story-card">
-          <h3>Engineering Scalable Tech with Purpose</h3>
-          <p>
-            I’m <strong>Ankit</strong>, a B.Tech student in <strong>Electrical Engineering at IIT Roorkee</strong> and
-            the founder of <strong>Campus Point</strong>, a platform that helps students with college profiles, JEE rank
-            prediction, counselling and live admission alerts.
-          </p>
-          <p>
-            Alongside it, I build and lead web projects for <strong>Think India Club</strong> and{' '}
-            <strong>Cognizance</strong>, where one of my platforms served{' '}
-            <strong>50,000+ users with zero downtime</strong>. I enjoy Node.js backends, React + Three.js 3D interfaces
-            and leading teams.
-          </p>
-          <p>
-            I also care deeply about the community around me, which is why I serve as a hostel{' '}
-            <strong>Wellness Secretary (484 residents)</strong> and an <strong>NSS volunteer</strong> at IIT Roorkee.
-            Recently secured <strong>1st Position at Socithon 2026</strong> (IIT Roorkee NSS × ElevenLabs × OSEN ×
-            Craftora) for an AI-guided e-waste circular platform.
-          </p>
+        <div className="about-left-col">
+          <div className="about-story-card">
+            <h3>Engineering Scalable Tech with Purpose</h3>
+            <p>
+              I’m <strong>Ankit</strong>, a B.Tech student in <strong>Electrical Engineering at IIT Roorkee</strong> and
+              the founder of <strong>Campus Point</strong>, a platform that helps students with college profiles, JEE
+              rank prediction, counselling and live admission alerts.
+            </p>
+            <p>
+              Alongside it, I build and lead web projects for <strong>Think India Club</strong> and{' '}
+              <strong>Cognizance</strong>, where one of my platforms served{' '}
+              <strong>50,000+ users with zero downtime</strong>. I enjoy Node.js backends, React + Three.js 3D
+              interfaces and leading teams.
+            </p>
+            <p>
+              I also care deeply about the community around me, which is why I serve as a hostel{' '}
+              <strong>Wellness Secretary (484 residents)</strong> and an <strong>NSS volunteer</strong> at IIT Roorkee.
+              Recently secured <strong>1st Position at Socithon 2026</strong> (IIT Roorkee NSS × ElevenLabs × OSEN ×
+              Craftora) for an AI-guided e-waste circular platform.
+            </p>
+          </div>
 
-          <div className="about-tag-cloud">
-            <span>⚡ High-Concurrency Systems</span>
-            <span>🛡️ Resilient Architecture</span>
-            <span>🎙️ ElevenLabs AI Voice</span>
-            <span>🤝 Team Leadership</span>
-            <span>📍 Alwar, Rajasthan</span>
+          <div className="edu-card school-combined-card" id="edu-school">
+            <div className="ec-top">
+              <span className="ec-badge">School Education • 12th &amp; 10th</span>
+              <span className="ec-year">2021 — 2024</span>
+            </div>
+            <h4>Swami Vivekanand Senior Secondary School</h4>
+            <div className="school-scores-split">
+              <div className="school-score-box">
+                <span className="ssb-lbl">Intermediate (Class XII · 2024)</span>
+                <strong className="ssb-val">97.60%</strong>
+              </div>
+              <div className="school-score-box">
+                <span className="ssb-lbl">Matriculation (Class X · 2022)</span>
+                <strong className="ssb-val">93.67%</strong>
+              </div>
+            </div>
           </div>
         </div>
 
         <div className="about-education-col">
+          <div className="about-photo-card">
+            <div className="apc-badge">IIT ROORKEE • B.TECH EE</div>
+            <img
+              src="assets/ankit_portrait_cutout.png"
+              alt="Ankit Kumar — IIT Roorkee"
+              className="about-portrait-img"
+            />
+          </div>
+
           <div className="edu-card current">
             <div className="ec-top">
               <span className="ec-badge">Current Degree</span>
@@ -320,28 +341,6 @@ export function AboutSection() {
               Secured admission to <strong>IIT Roorkee</strong> in <strong>Electrical Engineering</strong> in one of the
               most competitive engineering entrance examinations globally.
             </p>
-          </div>
-
-          <div className="edu-card">
-            <div className="ec-top">
-              <span className="ec-badge">Senior Secondary (12th)</span>
-              <span className="ec-year">2023 — 2024</span>
-            </div>
-            <h4>Swami Vivekanand Senior Secondary School</h4>
-            <div className="ec-score">
-              Aggregate Percentage: <strong>97.60%</strong>
-            </div>
-          </div>
-
-          <div className="edu-card">
-            <div className="ec-top">
-              <span className="ec-badge">Secondary (10th)</span>
-              <span className="ec-year">2021 — 2022</span>
-            </div>
-            <h4>Swami Vivekanand Senior Secondary School</h4>
-            <div className="ec-score">
-              Aggregate Percentage: <strong>93.67%</strong>
-            </div>
           </div>
         </div>
       </div>
