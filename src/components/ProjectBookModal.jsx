@@ -1,84 +1,106 @@
 import React, { useEffect } from 'react';
-import { PROJECTS_DOORS } from '../data/portfolioData';
+import { PROJECTS_LIST } from '../data/portfolioData';
+import { audioEngine } from '../utils/audioEngine';
 
 /**
- * Inside-the-Book Project Room View
- * Shows project visuals, details, highlights, tools, Live Link, GitHub Link, and "Back to books"
+ * Open 2-Page Book Spread Modal for Selected Project
  */
 export default function ProjectBookModal({ projectKey, onClose }) {
-  const project = PROJECTS_DOORS.find((p) => p.key === projectKey);
+  const project = PROJECTS_LIST.find((p) => p.key === projectKey);
   const isOpen = Boolean(project);
 
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === 'Escape' && isOpen) onClose();
+      if (e.key === 'Escape' && isOpen) {
+        onClose();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen, onClose]);
 
+  const handleClose = () => {
+    audioEngine.playTone(420, 'sine', 0.1, 0.12);
+    onClose();
+  };
+
   return (
     <div
-      className={`book-room-backdrop ${isOpen ? 'open' : ''}`}
+      className={`door-chamber-backdrop ${isOpen ? 'open' : ''}`}
+      id="projectModalBackdrop"
       aria-hidden={!isOpen}
       role="dialog"
       aria-modal="true"
-      aria-label={project ? project.title : 'Project Details'}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="book-room-panel">
-        <div className="brp-topbar">
-          <button type="button" className="brp-back-btn" onClick={onClose}>
-            ← Back to books
+      <div className="door-chamber-frame book-spread-frame" id="doorChamberFrame">
+        <div className="chamber-top-bar">
+          <span className="chamber-breadcrumb">
+            {project ? `${project.volNum} • OPEN ARCHITECTURE SPREAD` : ''}
+          </span>
+          <button type="button" className="chamber-close-btn" id="modalCloseBtn" onClick={handleClose}>
+            ← Close Book
           </button>
-          {project && <span className="brp-vol">VOLUME {project.doorNumber} • ARCHIVE ROOM</span>}
         </div>
 
         {project && (
-          <div className="brp-content-grid">
-            <div className="brp-visual-col">
-              <div className="brp-image-frame">
-                <img src={project.image} alt={project.title} className="brp-image" />
+          <div className="book-spread-grid" id="modalDynamicContent">
+            {/* Left Page: Cover Visual, Metrics & Links */}
+            <div className="bs-page bs-left-page">
+              <span className="chamber-badge">{project.deepDive.badge}</span>
+              <h2 className="chamber-title">{project.deepDive.title}</h2>
+              <p className="chamber-lead">{project.deepDive.lead}</p>
+
+              {project.previewImage && (
+                <div className="bs-visual-wrap">
+                  <img src={project.previewImage} alt={project.title} className="bs-visual-img" />
+                </div>
+              )}
+
+              <div className="chamber-metrics-grid">
+                {project.deepDive.metrics.map((m) => (
+                  <div key={m.lbl} className="chamber-metric-box">
+                    <div className="chamber-metric-num">{m.num}</div>
+                    <div className="chamber-metric-lbl">{m.lbl}</div>
+                  </div>
+                ))}
               </div>
-              <div className="brp-links-row">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-series-play brp-link-btn"
-                >
-                  Live Preview ↗
-                </a>
+
+              <div className="bs-links-row">
                 <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-series-skip brp-link-btn"
+                  className="btn-primary-glow"
+                  style={{ textDecoration: 'none' }}
                 >
-                  GitHub ↗
+                  View GitHub ↗
                 </a>
+                <button type="button" className="btn-cinematic-glass" onClick={handleClose}>
+                  Back to Books
+                </button>
               </div>
             </div>
 
-            <div className="brp-details-col">
-              <span className="brp-badge">{project.badge}</span>
-              <h2 className="brp-title">{project.title}</h2>
-              <p className="brp-desc">{project.description}</p>
-
-              <h3 className="brp-subhead">SYSTEM HIGHLIGHTS</h3>
-              <ul className="brp-highlights">
-                {project.highlights.map((h) => (
-                  <li key={h}>{h}</li>
+            {/* Center Spine Crease & Right Page: System Architecture & Tech Stack */}
+            <div className="bs-page bs-right-page">
+              <h4 className="chamber-subhead">Core System Architecture</h4>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '20px' }}>
+                {project.deepDive.pillars.map((p) => (
+                  <div key={p.title} className="chamber-pillar-card">
+                    <div className="chamber-pillar-title">{p.title}</div>
+                    <div className="chamber-pillar-desc">{p.desc}</div>
+                  </div>
                 ))}
-              </ul>
+              </div>
 
-              <h3 className="brp-subhead">BUILT WITH</h3>
-              <div className="brp-tools-wrap">
-                {project.tools.map((t) => (
-                  <span key={t} className="brp-tool-pill">
-                    {t}
+              <h4 className="chamber-subhead">Engineered With</h4>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
+                {project.deepDive.fullStack.map((s) => (
+                  <span key={s} className="chamber-stack-pill">
+                    {s}
                   </span>
                 ))}
               </div>

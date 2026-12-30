@@ -1,22 +1,57 @@
-import React, { useEffect, useState } from 'react';
-import { EPISODE_NAV, PROFILE } from './data/portfolioData';
+import React, { Component, useEffect, useState } from 'react';
+import ThreeSceneCanvas from './components/ThreeSceneCanvas';
 import OpeningSequence from './components/OpeningSequence';
-import WorldScene3D from './components/three/WorldScene3D';
 import RightGlassNav from './components/RightGlassNav';
-import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
-import SkillsSection from './components/SkillsSection';
+import HeroBurnWindows from './components/HeroBurnWindows';
+import SpatialChapter from './components/SpatialChapter';
 import ProjectsBooksSection from './components/ProjectsBooksSection';
 import ProjectBookModal from './components/ProjectBookModal';
-import FinaleSection from './components/FinaleSection';
+import {
+  AboutSection,
+  AchievementsSection,
+  ContactSection,
+  ExperienceSection,
+  ResumeModal,
+  SkillsSection,
+  TerminalConsole
+} from './components/PortfolioSections';
+import { NAV_SECTIONS } from './data/portfolioData';
+import { audioEngine } from './utils/audioEngine';
+
+class ThreeErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch() {}
+
+  render() {
+    if (this.state.hasError) {
+      return null;
+    }
+    return this.props.children;
+  }
+}
 
 export default function App() {
-  const [introDone, setIntroDone] = useState(false);
+  const shouldSkipInitially =
+    typeof window !== 'undefined' &&
+    (window.location.search.includes('skip=1') ||
+      (window.location.hash && window.location.hash !== '#hero'));
+
+  const [introOpen, setIntroOpen] = useState(!shouldSkipInitially);
   const [activeSection, setActiveSection] = useState('hero');
   const [activeProjectKey, setActiveProjectKey] = useState(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(audioEngine.enabled);
+  const [burnPulse, setBurnPulse] = useState(0);
   const [isLightweight, setIsLightweight] = useState(false);
 
-  // Adaptive performance: lighter 3D mode on mobile & prefers-reduced-motion
   useEffect(() => {
     const checkPerf = () => {
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -29,75 +64,141 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.body.classList.toggle('intro-locked', !introDone || Boolean(activeProjectKey));
+    document.body.classList.toggle('intro-locked', introOpen);
     return () => document.body.classList.remove('intro-locked');
-  }, [introDone, activeProjectKey]);
+  }, [introOpen]);
 
-  // Scrollspy for vertical episode menu
   useEffect(() => {
-    if (!introDone) return undefined;
+    const unlock = () => audioEngine.init();
+    window.addEventListener('click', unlock, { once: true });
+    window.addEventListener('keydown', unlock, { once: true });
+    return () => {
+      window.removeEventListener('click', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => {
-      const probeY = window.innerHeight * 0.42;
+      const mid = window.innerHeight * 0.42;
       let current = 'hero';
-      for (const item of EPISODE_NAV) {
-        const el = document.getElementById(item.id);
+      for (const sec of NAV_SECTIONS) {
+        const el = document.getElementById(sec.id);
         if (!el) continue;
         const rect = el.getBoundingClientRect();
-        if (rect.top <= probeY && rect.bottom >= 80) {
-          current = item.id;
+        if (rect.top <= mid && rect.bottom >= 80) {
+          current = sec.id;
         }
       }
       setActiveSection(current);
     };
+
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, [introDone]);
+  }, []);
+
+  const handleToggleSound = () => {
+    const next = audioEngine.toggle();
+    setSoundEnabled(next);
+  };
 
   const handleReplayOpening = () => {
     window.scrollTo({ top: 0 });
-    setIntroDone(false);
+    setIntroOpen(true);
   };
 
   return (
-    <div className="series-world-shell">
-      {!introDone && (
-        <OpeningSequence
-          isLightweight={isLightweight}
-          onComplete={() => setIntroDone(true)}
-        />
+    <>
+      {introOpen && (
+        <ThreeErrorBoundary>
+          <OpeningSequence
+            isLightweight={isLightweight}
+            onComplete={() => setIntroOpen(false)}
+          />
+        </ThreeErrorBoundary>
       )}
 
-      {introDone && (
-        <>
-          <WorldScene3D isLightweight={isLightweight} />
+      {/* Light Warm Parchment & Ice Silver Atmospheric Backdrop + Subtle Three.js 3D */}
+      <div className="liquid-glass-backdrop" aria-hidden="true" />
+      <ThreeErrorBoundary>
+        <ThreeSceneCanvas burnPulse={burnPulse} />
+      </ThreeErrorBoundary>
 
-          <RightGlassNav
-            activeSection={activeSection}
-            onReplayOpening={handleReplayOpening}
+      <RightGlassNav
+        activeSection={activeSection}
+        soundEnabled={soundEnabled}
+        onToggleSound={handleToggleSound}
+        onOpenResume={() => setResumeOpen(true)}
+        onReplayOpening={handleReplayOpening}
+      />
+
+      <HeroBurnWindows
+        activeIntroLocked={introOpen}
+        onOpenProject={(key) => setActiveProjectKey(key)}
+        onBurnPulse={() => setBurnPulse((n) => n + 1)}
+      />
+
+      <main className="page-content-wrapper spatial-series-world" id="spatialWorld">
+        <SpatialChapter id="achievements">
+          <AchievementsSection />
+        </SpatialChapter>
+
+        <SpatialChapter id="projects">
+          <ProjectsBooksSection
+            isLightweight={isLightweight}
+            onOpenProject={(key) => setActiveProjectKey(key)}
           />
+        </SpatialChapter>
 
-          <main className="series-scroll-main">
-            <HeroSection isLightweight={isLightweight} />
-            <AboutSection isLightweight={isLightweight} />
-            <SkillsSection isLightweight={isLightweight} />
-            <ProjectsBooksSection
-              isLightweight={isLightweight}
-              onOpenProject={(key) => setActiveProjectKey(key)}
-            />
-            <FinaleSection onReplayOpening={handleReplayOpening} />
-          </main>
+        <SpatialChapter id="experience">
+          <ExperienceSection />
+        </SpatialChapter>
 
-          <footer className="series-footer">
-            <span>© 2026 {PROFILE.displayName} • IIT Roorkee</span>
-          </footer>
+        <SpatialChapter id="skills">
+          <SkillsSection />
+        </SpatialChapter>
 
-          <ProjectBookModal
-            projectKey={activeProjectKey}
-            onClose={() => setActiveProjectKey(null)}
-          />
-        </>
-      )}
-    </div>
+        <SpatialChapter id="about">
+          <AboutSection />
+        </SpatialChapter>
+
+        <SpatialChapter id="terminal-section">
+          <TerminalConsole onOpenProject={(key) => setActiveProjectKey(key)} />
+        </SpatialChapter>
+
+        <SpatialChapter id="contact">
+          <ContactSection onReplayOpening={handleReplayOpening} />
+        </SpatialChapter>
+      </main>
+
+      <footer className="site-footer">
+        <div className="footer-wrap">
+          <div>
+            © 2026 <strong>Ankit Kumar</strong> · Built with React &amp; Three.js at IIT Roorkee
+          </div>
+          <div>
+            <a
+              href="#hero"
+              className="back-top"
+              onClick={(e) => {
+                e.preventDefault();
+                audioEngine.playClick();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            >
+              ↑ Top
+            </a>
+          </div>
+        </div>
+      </footer>
+
+      <ProjectBookModal
+        projectKey={activeProjectKey}
+        onClose={() => setActiveProjectKey(null)}
+      />
+
+      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+    </>
   );
 }

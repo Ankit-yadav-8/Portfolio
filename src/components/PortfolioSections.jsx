@@ -96,7 +96,7 @@ export function AchievementsSection() {
       <div className="honors-cards-grid">
         <div className="honor-card honor-card-burgundy" id="card-jee">
           <div className="honor-header">
-            <span className="honor-org honor-org-burgundy">⚡ National Engineering Entrance Examination</span>
+            <span className="honor-org">⚡ National Engineering Entrance Examination</span>
             <span className="honor-year">2024</span>
           </div>
           <h4 className="honor-name">JEE Advanced 2024 — AIR 4846</h4>
@@ -171,6 +171,44 @@ export function ExperienceSection() {
   );
 }
 
+function TiltSkillCard({ cat }) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+
+  const handleMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    setTilt({ rx: (0.5 - ny) * 10, ry: (nx - 0.5) * 10 });
+  };
+
+  return (
+    <div
+      className="skill-card"
+      onMouseMove={handleMove}
+      onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
+      style={{
+        transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`
+      }}
+    >
+      <div className="sc-head">
+        <span className="sc-icon">{cat.icon}</span>
+        <h4>{cat.title}</h4>
+      </div>
+      <div className="skill-desc-list">
+        {cat.items.map((skill) => (
+          <div key={skill.name} className="skill-desc-item">
+            <div className="sdi-header">
+              <span className="sdi-bullet" />
+              <span className="sdi-name">{skill.name}</span>
+            </div>
+            <p className="sdi-desc">{skill.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function SkillsSection() {
   return (
     <>
@@ -182,28 +220,14 @@ export function SkillsSection() {
         <h2 className="section-heading">
           Skills &amp; <span className="highlight-silver">Competencies</span>
         </h2>
-        <p className="section-subtext">The languages, architectures, and engineering tools powering every episode.</p>
+        <p className="section-subtext">
+          Hover any frosted skill card for 3D tilt — the tools powering every episode.
+        </p>
       </div>
 
       <div className="skills-grid-quad">
         {SKILLS_CATEGORIES.map((cat) => (
-          <div key={cat.title} className="skill-card">
-            <div className="sc-head">
-              <span className="sc-icon">{cat.icon}</span>
-              <h4>{cat.title}</h4>
-            </div>
-            <div className="skill-desc-list">
-              {cat.items.map((skill) => (
-                <div key={skill.name} className="skill-desc-item">
-                  <div className="sdi-header">
-                    <span className="sdi-bullet" />
-                    <span className="sdi-name">{skill.name}</span>
-                  </div>
-                  <p className="sdi-desc">{skill.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          <TiltSkillCard key={cat.title} cat={cat} />
         ))}
       </div>
 
@@ -374,19 +398,19 @@ export function TerminalConsole({ onOpenProject }) {
       );
     } else if (cmd === 'projects' || cmd === 'project') {
       nextEntries.push(
-        { type: 'code', html: "import { QuadDoorVault } from '@iitr/episodes';" },
-        { type: 'info', html: '[WARP TELEPORT] Routing viewport to 4-Door Projects grid...' }
+        { type: 'code', html: "import { HardcoverBooks } from '@iitr/projects';" },
+        { type: 'info', html: '[WARP TELEPORT] Routing viewport to Project Bookshelf...' }
       );
       setTimeout(() => teleport('projects'), 220);
     } else if (cmd === 'campuspoint' || cmd === 'campus' || cmd === 'cp') {
       nextEntries.push(
         { type: 'code', html: "await CampusPointEngine.mount({ founder: 'Ankit Kumar', cutoffs: 'JoSAA/CSAB' });" },
-        { type: 'info', html: '[WARP TELEPORT] Opening Campus Point 4-Door Chamber...' }
+        { type: 'info', html: '[BOOK SPREAD] Opening Campus Point Volume 02...' }
       );
       setTimeout(() => {
         teleport('project-campuspoint');
         if (onOpenProject) onOpenProject('campuspoint');
-      }, 360);
+      }, 320);
     } else if (cmd === 'socithon' || cmd === 'ewaste' || cmd === 'winner') {
       nextEntries.push(
         { type: 'code', html: "SocithonGrandWinner.verify({ place: '#1', partner: 'IITR NSS x ElevenLabs' });" },
@@ -425,8 +449,8 @@ export function TerminalConsole({ onOpenProject }) {
       setTimeout(() => teleport('contact'), 220);
     } else if (['cognizance', 'thinkindia', '24kmedia', 'appetizer'].includes(cmd)) {
       nextEntries.push(
-        { type: 'code', html: `Opening 4-Door Chamber for episode: ${cmd}...` },
-        { type: 'info', html: '[DOOR PORTAL] Stepping inside architecture vault...' }
+        { type: 'code', html: `Opening Book Spread for project: ${cmd}...` },
+        { type: 'info', html: '[BOOK OPEN] Viewing full architecture chapter...' }
       );
       setTimeout(() => {
         if (onOpenProject) onOpenProject(cmd);
@@ -565,7 +589,7 @@ export function TerminalConsole({ onOpenProject }) {
   );
 }
 
-export function ContactSection() {
+export function ContactSection({ onReplayOpening }) {
   const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '' });
   const [feedback, setFeedback] = useState('');
 
@@ -624,6 +648,26 @@ export function ContactSection() {
             <div className="dlc-info">
               <span className="dlc-lbl">Phone &amp; WhatsApp</span>
               <span className="dlc-val">+91 8118826194</span>
+            </div>
+            <svg className="dlc-arrow" viewBox="0 0 20 20">
+              <path d="M5 10h10M11 6l4 4-4 4" />
+            </svg>
+          </a>
+
+          <a
+            href="https://github.com/Ankit-yadav-8"
+            target="_blank"
+            rel="noreferrer"
+            className="direct-link-card"
+          >
+            <div className="dlc-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+              </svg>
+            </div>
+            <div className="dlc-info">
+              <span className="dlc-lbl">GitHub</span>
+              <span className="dlc-val">github.com/Ankit-yadav-8</span>
             </div>
             <svg className="dlc-arrow" viewBox="0 0 20 20">
               <path d="M5 10h10M11 6l4 4-4 4" />
@@ -702,6 +746,18 @@ export function ContactSection() {
             </button>
             {feedback && <div className="form-feedback">{feedback}</div>}
           </form>
+
+          {onReplayOpening && (
+            <div style={{ marginTop: '14px', textAlign: 'center' }}>
+              <button
+                type="button"
+                className="hw-ctrl-btn"
+                onClick={onReplayOpening}
+              >
+                ↺ Watch 3D Opening Again
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </>

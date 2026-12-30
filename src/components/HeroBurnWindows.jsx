@@ -4,8 +4,7 @@ import { audioEngine } from '../utils/audioEngine';
 
 /**
  * Hero Section: 4 Auto-Scrolling Burn-Paper Windows on Light Parchment + Ice Silver Glass
- * - Organic paper-burn sweep moves slowly from Right -> Top-Left revealing next window
- * - Clean Portrait Frame in Window 01 with ZERO overlapping rings or dark background haze covering the photo
+ * Burns slowly from Right -> Top-Left with glowing burgundy-copper embers and drifting ash
  */
 export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBurnPulse }) {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -54,7 +53,7 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
     const ctx = canvas.getContext('2d');
 
     const ashParticles = [];
-    const duration = 2100; // Slow dramatic visible paper burn sweep
+    const duration = 2100;
     const startTime = performance.now();
 
     const renderBurnFrame = (now) => {
@@ -62,7 +61,6 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
       const t = Math.min(1, elapsed / duration);
       const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-      // Burn front moves slowly from right edge diagonally up to top-left corner
       const startFront = 1.48;
       const endFront = -0.35;
       const frontPos = startFront + (endFront - startFront) * eased;
@@ -94,7 +92,6 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
 
       if (flamePoints.length > 1) {
         ctx.save();
-        // Rich charred ash soot edge (super crisp against light parchment!)
         ctx.beginPath();
         ctx.moveTo(flamePoints[0].x, flamePoints[0].y);
         for (let i = 1; i < flamePoints.length; i++) {
@@ -108,14 +105,12 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
         ctx.shadowColor = 'rgba(20, 10, 8, 0.85)';
         ctx.stroke();
 
-        // Deep Burgundy & Ember fire core
         ctx.strokeStyle = 'rgba(164, 24, 58, 0.96)';
         ctx.lineWidth = 10;
         ctx.shadowBlur = 22;
         ctx.shadowColor = '#c43c24';
         ctx.stroke();
 
-        // Glowing amber-orange hot flame filament
         ctx.strokeStyle = 'rgba(245, 138, 66, 0.98)';
         ctx.lineWidth = 3.5;
         ctx.shadowBlur = 14;
@@ -123,7 +118,6 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
         ctx.stroke();
         ctx.restore();
 
-        // Floating dark ash flakes & ember sparks flying up-left
         for (let s = 0; s < 4; s++) {
           const sample = flamePoints[Math.floor(Math.random() * flamePoints.length)];
           if (sample.x >= -10 && sample.x <= w + 10) {
@@ -224,7 +218,6 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
           </div>
         </div>
 
-        {/* 4-Window Light Parchment Burn-Paper Deck */}
         <div className="hero-burn-deck" id="heroBurnDeck">
           {HERO_WINDOWS.map((win, idx) => {
             const isBurning = burningIdx === idx;
@@ -293,7 +286,7 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
                           id="btnExploreWork"
                           onClick={(e) => scrollToSection(e, 'projects')}
                         >
-                          <span>▶ Enter 4-Door Projects</span>
+                          <span>📖 Explore Project Books</span>
                           <span className="btn-arrow-circle">↗</span>
                         </a>
                         <a
@@ -322,7 +315,6 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
                       </div>
                     </div>
 
-                    {/* Clean Portrait Card — No background clutter or overlapping rings covering face */}
                     <div
                       className="bw-right"
                       onMouseMove={handleViewportMouseMove}
@@ -428,7 +420,6 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
           <canvas ref={burnCanvasRef} className="paper-burn-canvas" />
         </div>
 
-        {/* Bottom Hero Controls */}
         <div className="hero-window-controls">
           <div className="hw-tabs">
             {HERO_WINDOWS.map((win, idx) => (
