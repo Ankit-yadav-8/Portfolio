@@ -610,7 +610,7 @@ export const RESUME_DATA = {
         'Designed data pipelines to ingest, clean and normalise creator and campaign data (engagement, reach, conversions) into one analytics layer.',
         'Built real-time dashboards tracking creator performance, campaign ROI and KPIs, so brands and our team can decide faster during live campaigns.',
         'Developing AI modules that generate automated insights and optimisation recommendations, such as which creators and formats to invest in.',
-        'Priorise features from creator and campaign data, focusing on what improves brand outcomes and creator earnings.'
+        'Prioritise features from creator and campaign data, focusing on what improves brand outcomes and creator earnings.'
       ]
     },
     {
