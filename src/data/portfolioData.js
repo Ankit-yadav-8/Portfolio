@@ -44,23 +44,23 @@ export const HERO_WINDOWS = [
     tabName: 'Campus Point',
     episodeKicker: 'EPISODE 01 • FOUNDER & CTO SPOTLIGHT',
     titlePrefix: 'Campus Point ',
-    titleHighlight: 'Intelligence',
+    titleHighlight: '— Your Complete JEE Ecosystem',
     description:
-      'Founded and engineered an end-to-end Higher-Ed & JEE Rank Prediction platform helping thousands of engineering aspirants navigate JoSAA & CSAB counselling with precision algorithms.',
+      "An integrated JEE preparation ecosystem uniting 1-on-1 IITian mentorship, India's best structured JEE Main & Advanced test portal, real-time analytics, intelligent college prediction, and JoSAA counselling — ranked #1 on Google with 500+ students & 100+ mentors.",
     metrics: [
-      { value: '100+', label: 'IITs / NITs Indexed' },
-      { value: '5+ Yrs', label: 'Cutoff Engine' },
-      { value: 'Live', label: 'Admission Alerts' }
+      { value: '100+ Mentors', label: '500+ Students' },
+      { value: '#1 Google', label: '200K+ Impressions' },
+      { value: 'Rs. 2,00,000+', label: 'Organic Revenue' }
     ],
-    previewHeader: 'PRODUCTION ARCHITECTURE',
-    previewYear: '2026',
-    previewTitle: 'Algorithmic Rank & Counselling Engine',
+    previewHeader: 'CAMPUSPOINT.IN • ECOSYSTEM',
+    previewYear: 'SEP 2026 — PRESENT',
+    previewTitle: 'From Preparation to Admission, All in One Place',
     previewBullets: [
-      'Real-time JoSAA & CSAB choice-filling simulator',
-      'MongoDB + Express.js multi-tier branch cutoff indexer',
-      'Automated push & SMS admission deadline alerts'
+      '1-on-1 IITian Mentorship & centralized backlog/progress tracking',
+      "India's Best Structured JEE Test Portal & real-time performance analytics",
+      'Intelligent IIT/NIT/IIIT College Prediction & MERN + JWT Architecture'
     ],
-    previewStack: ['Node.js', 'MongoDB', 'Express.js', 'React'],
+    previewStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT Auth', 'SEO'],
     projectKey: 'campuspoint',
     ctaLabel: '▶ Open Book Volume 02',
     secondaryHref: '#projects',
@@ -173,40 +173,70 @@ export const PROJECTS_LIST = [
     volNum: 'VOL. 02',
     shortSpine: '02',
     category: 'fullstack',
-    badgeType: 'silver',
-    badgeText: 'Founder & CTO Platform',
+    badgeType: 'burgundy',
+    badgeText: 'Founder & CEO • campuspoint.in',
     statusText: 'Live Platform',
-    title: 'Campus Point — Higher Ed & JEE Intelligence',
+    title: 'Campus Point — Complete JEE Ecosystem',
     snippet:
-      'Admission platform serving aspirants with algorithmic JEE rank prediction, college cutoffs, and counselling simulators.',
-    stack: ['Node.js', 'MongoDB', 'Express.js', 'Algorithms'],
-    previewImage: 'assets/room_concept.jpg',
-    liveUrl: 'https://ankit-yadav-8.github.io/Portfolio/#projects',
-    githubUrl: 'https://github.com/Ankit-yadav-8',
+      "Fragmented JEE prep solved in one place: 1-on-1 IITian mentorship, India's best structured JEE test portal, analytics, backlog tracking & college prediction.",
+    stack: ['React.js', 'Node.js', 'MongoDB', 'JWT & SEO'],
+    previewImage: 'assets/campuspoint_preview.jpg',
+    showCoverPhoto: true,
+    websiteUrl: 'https://campuspoint.in',
+    websiteLabel: 'campuspoint.in',
+    liveUrl: 'https://campuspoint.in',
     deepDive: {
-      title: 'Campus Point — Higher Education & JEE Intelligence',
-      badge: 'Founder & CTO • Production Scale Platform',
-      lead: 'All-in-one scalable portal empowering thousands of engineering aspirants with algorithmic rank prediction, JoSAA/CSAB counselling simulators, and real-time alerts.',
+      title: 'Campus Point — Your Complete JEE Preparation Ecosystem',
+      badge: 'Founder & CEO • Built by IITians · campuspoint.in',
+      lead: "An integrated full-stack platform (MERN + Role-Based Architecture) combining personalized 1-on-1 JEE mentorship, India's best structured mock test portal, performance analytics, student progress management, college prediction, and data-driven counselling — scaling to 500+ students, 100+ mentors, Rs. 2,00,000+ organic revenue, and #1 Google ranking.",
+      problemTitle: 'THE PROBLEM — A Fragmented JEE Preparation Ecosystem',
+      problemDesc:
+        'JEE aspirants face disconnected resources, limited personalized mentorship, poor preparation accountability, and difficulty making informed academic and counselling decisions — spending more time navigating the preparation process than focusing on what actually matters.',
+      founderPerspective:
+        "We didn't want to build just another educational website. We wanted to build an ecosystem that supports students throughout their JEE journey — from preparation and mentorship to college selection and counselling.",
       metrics: [
-        { num: '100+ Colleges', lbl: 'Cataloged' },
-        { num: 'Real-Time', lbl: 'Alert Pipeline' },
-        { num: 'Scalable', lbl: 'Node.js Backend' }
+        { num: '100+ / 500+', lbl: 'Mentors / Enrolled Students' },
+        { num: '#1 on Google', lbl: '200K+ Organic Impressions' },
+        { num: 'Rs. 2,00,000+', lbl: 'Early Revenue (Zero Ads)' }
       ],
       pillars: [
         {
-          title: 'Algorithmic Rank & Cutoff Engine',
-          desc: 'Dynamic indexing of 5+ years of JoSAA, CSAB, and state counselling closing ranks across 100+ IITs, NITs, and IIITs.'
+          title: '01. Personalized 1-on-1 JEE Mentorship & Accountability',
+          desc: 'Onboarded 100+ vetted IITian mentors and 500+ students with personalized study plans, 24×7 doubt support, mentor-student matching, and Student + Mentor + Parent tracking.'
         },
         {
-          title: 'Counselling Decision Simulator',
-          desc: 'Calculates personalized choice-filling strategies based on aspirant rank, home-state quota, category, and preferred branches.'
+          title: '02. Intelligent College Prediction',
+          desc: 'Rank-based college prediction helping aspirants explore potential IITs, NITs, and IIITs using multi-year JoSAA, CSAB, and category cutoff intelligence.'
         },
         {
-          title: 'Automated Admission Alerts',
-          desc: 'Web push notifications and SMS gateways providing real-time alerts on registration windows and document verification deadlines.'
+          title: "03. India's Best Structured Mock Test Portal",
+          desc: 'Organized JEE Main & Advanced practice examination workflows with real exam-interface fidelity, time-bound sections, and automated grading.'
+        },
+        {
+          title: '04. Real-Time Performance Analytics',
+          desc: 'Transforms mock test outputs into actionable accuracy breakdowns, subject-wise diagnostics, speed metrics, and longitudinal improvement curves.'
+        },
+        {
+          title: '05. Student Progress & Backlog Management',
+          desc: 'Brings preparation planning, backlog clearance tracking, and daily academic accountability into one centralized student workflow.'
+        },
+        {
+          title: '06. Tech-Driven Counselling & MERN + JWT Architecture',
+          desc: 'Architected with React.js, Node.js, Express.js, MongoDB, stateless JWT auth, role-based access, RESTful APIs, and SEO engineering (#1 organic search ranking).'
         }
       ],
-      fullStack: ['Node.js', 'MongoDB', 'Express.js', 'React.js', 'REST APIs', 'Algorithms']
+      fullStack: [
+        'React.js',
+        'Node.js',
+        'Express.js',
+        'MongoDB',
+        'JWT Authentication',
+        'RESTful APIs',
+        'Role-Based Architecture',
+        'Performance Analytics',
+        'SEO & Organic Growth',
+        "India's Best Test Portal"
+      ]
     }
   },
   {

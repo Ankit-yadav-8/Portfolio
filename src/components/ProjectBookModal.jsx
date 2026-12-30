@@ -68,16 +68,41 @@ export default function ProjectBookModal({ projectKey, onClose }) {
                 ))}
               </div>
 
+              {project.deepDive.problemTitle && (
+                <div className="bs-problem-box">
+                  <div className="bsp-label">{project.deepDive.problemTitle}</div>
+                  <p className="bsp-text">{project.deepDive.problemDesc}</p>
+                </div>
+              )}
+
+              {project.deepDive.founderPerspective && (
+                <div className="bs-quote-box">
+                  <div className="bsq-label">FOUNDER PERSPECTIVE</div>
+                  <p className="bsq-text">&ldquo;{project.deepDive.founderPerspective}&rdquo;</p>
+                </div>
+              )}
+
               <div className="bs-links-row">
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-primary-glow"
-                  style={{ textDecoration: 'none' }}
-                >
-                  View GitHub ↗
-                </a>
+                {project.websiteUrl ? (
+                  <a
+                    href={project.websiteUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-primary-glow"
+                    id="campusPointWebsiteLink"
+                  >
+                    Visit {project.websiteLabel || 'Website'} ↗
+                  </a>
+                ) : (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-primary-glow"
+                  >
+                    View GitHub ↗
+                  </a>
+                )}
                 <button type="button" className="btn-cinematic-glass" onClick={handleClose}>
                   Back to Books
                 </button>

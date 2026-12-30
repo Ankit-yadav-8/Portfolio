@@ -113,6 +113,12 @@ export default function ProjectsBooksSection({ onOpenProject, isLightweight }) {
                       <div className="lbc-title-rule" />
                     </div>
 
+                    {proj.showCoverPhoto && proj.previewImage && (
+                      <div className="lbc-cover-thumb-wrap">
+                        <img src={proj.previewImage} alt={proj.title} className="lbc-cover-thumb" />
+                      </div>
+                    )}
+
                     <p className="lbc-snippet">{proj.snippet}</p>
 
                     <div className="lbc-bottom-footer">
@@ -122,13 +128,24 @@ export default function ProjectsBooksSection({ onOpenProject, isLightweight }) {
                         ))}
                       </div>
                       <div className="lbc-clasp-cta">
-                        <span>Open Book</span>
+                        <span>{proj.websiteLabel ? `🌐 ${proj.websiteLabel}` : 'Open Book'}</span>
                         <span className="clasp-arrow">↗</span>
                       </div>
                     </div>
                   </div>
                 </div>
               </button>
+              {proj.websiteUrl && (
+                <a
+                  href={proj.websiteUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="lbc-external-pill"
+                  onClick={() => audioEngine.playClick()}
+                >
+                  <span>Visit {proj.websiteLabel} ↗</span>
+                </a>
+              )}
             </div>
           );
         })}
