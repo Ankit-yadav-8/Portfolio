@@ -2,10 +2,10 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
 /**
- * Light-Themed Interactive Three.js 3D Scene
- * - Subtle edge Ice-Silver & Burgundy glass sculptures (kept clear of center text & portrait)
- * - Scroll-driven Z-axis gentle camera depth
- * - Warm paper-ash & burgundy ember 3D particle drift
+ * 3D Liquid Morphism Backdrop Canvas
+ * - Zero wireframe rings, lines, or square particles
+ * - Smooth, refractive 3D organic liquid-glass droplets undulating along outer frame depth
+ * - Responds subtly to cursor parallax, scroll, and paper-burn transitions
  */
 export default function ThreeSceneCanvas({ burnPulse = 0 }) {
   const mountRef = useRef(null);
@@ -24,12 +24,12 @@ export default function ThreeSceneCanvas({ burnPulse = 0 }) {
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(
-      50,
+      46,
       window.innerWidth / window.innerHeight,
       0.1,
-      140
+      100
     );
-    camera.position.set(0, 0, 16);
+    camera.position.set(0, 0, 18);
 
     let renderer;
     try {
@@ -45,109 +45,87 @@ export default function ThreeSceneCanvas({ burnPulse = 0 }) {
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.12;
     container.appendChild(renderer.domElement);
 
-    const ambient = new THREE.AmbientLight(0xfff7ef, 1.3);
+    const ambient = new THREE.AmbientLight(0xfff9f2, 1.8);
     scene.add(ambient);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
-    keyLight.position.set(8, 12, 14);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    keyLight.position.set(10, 14, 16);
     scene.add(keyLight);
 
-    const burgundyLight = new THREE.PointLight(0x9e1b42, 18, 45, 1.4);
-    burgundyLight.position.set(-10, -4, 6);
+    const fillLight = new THREE.DirectionalLight(0xdfe8f2, 1.4);
+    fillLight.position.set(-12, 6, 10);
+    scene.add(fillLight);
+
+    const burgundyLight = new THREE.PointLight(0x9e1b42, 14, 42, 1.3);
+    burgundyLight.position.set(-9, -6, 8);
     scene.add(burgundyLight);
 
-    // Subtle frosted Ice-Silver & Deep Burgundy edge glass forms (peripheral only, never blocking text/photo)
-    const silverGlassMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe8eef5,
-      metalness: 0.25,
-      roughness: 0.16,
-      transmission: 0.72,
-      thickness: 1.2,
-      ior: 1.45,
+    // High-gloss translucent 3D liquid glass materials (warm pearl silver & soft rose burgundy)
+    const pearlLiquidMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf4ece1,
+      metalness: 0.04,
+      roughness: 0.08,
+      transmission: 0.78,
+      thickness: 2.4,
+      ior: 1.48,
       clearcoat: 1.0,
+      clearcoatRoughness: 0.04,
       transparent: true,
       opacity: 0.55
     });
 
-    const burgundyGlassMat = new THREE.MeshPhysicalMaterial({
-      color: 0x8e1438,
-      metalness: 0.3,
-      roughness: 0.2,
+    const iceSilverLiquidMat = new THREE.MeshPhysicalMaterial({
+      color: 0xd9e3ee,
+      metalness: 0.08,
+      roughness: 0.07,
+      transmission: 0.75,
+      thickness: 2.0,
+      ior: 1.45,
       clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
       transparent: true,
-      opacity: 0.38
+      opacity: 0.5
     });
 
-    const leftFrameRing = new THREE.Mesh(
-      new THREE.TorusGeometry(2.8, 0.08, 16, 80),
-      burgundyGlassMat
-    );
-    leftFrameRing.position.set(-9.5, 4.4, -2);
-    scene.add(leftFrameRing);
-
-    const rightBottomKnot = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(1.7, 0.22, 110, 18, 2, 3),
-      silverGlassMat
-    );
-    rightBottomKnot.position.set(9.8, -4.6, -3);
-    scene.add(rightBottomKnot);
-
-    // Peripheral Z-depth rings that pass cleanly outside center content on scroll
-    const portalRings = [];
-    for (let i = 0; i < 6; i++) {
-      const zPos = -6 - i * 7.5;
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(10.5 + (i % 2) * 1.2, 0.05, 14, 90),
-        i % 2 === 0 ? burgundyGlassMat : silverGlassMat
-      );
-      ring.position.set(0, 0, zPos);
-      ring.rotation.z = i * 0.4;
-      scene.add(ring);
-      portalRings.push(ring);
-    }
-
-    // Subtle 3D warm charred ash & ember specks
-    const particleCount = 240;
-    const positions = new Float32Array(particleCount * 3);
-    const colors = new Float32Array(particleCount * 3);
-    const ashCol = new THREE.Color(0x523c35);
-    const burgundyCol = new THREE.Color(0x9e1b42);
-    const emberCol = new THREE.Color(0xd97745);
-
-    for (let i = 0; i < particleCount; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 40;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 26;
-      positions[i * 3 + 2] = 12 - Math.random() * 58;
-
-      const r = Math.random();
-      const c = r > 0.5 ? ashCol : r > 0.2 ? burgundyCol : emberCol;
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
-    }
-
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-    const pMat = new THREE.PointsMaterial({
-      size: 0.085,
-      vertexColors: true,
+    const burgundyLiquidMat = new THREE.MeshPhysicalMaterial({
+      color: 0x9e1b42,
+      metalness: 0.06,
+      roughness: 0.1,
+      transmission: 0.68,
+      thickness: 1.8,
+      ior: 1.44,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
       transparent: true,
-      opacity: 0.45
+      opacity: 0.24
     });
 
-    const emberField = new THREE.Points(pGeo, pMat);
-    scene.add(emberField);
+    // Helper to build a smoothly morphing organic 3D liquid droplet
+    const createLiquidBlob = (radius, material, basePos, phaseOffset) => {
+      const geo = new THREE.IcosahedronGeometry(radius, 4);
+      const posAttr = geo.attributes.position;
+      const basePositions = new Float32Array(posAttr.array.length);
+      basePositions.set(posAttr.array);
+
+      const mesh = new THREE.Mesh(geo, material);
+      mesh.position.set(basePos[0], basePos[1], basePos[2]);
+      scene.add(mesh);
+
+      return { mesh, geo, posAttr, basePositions, basePos, phaseOffset };
+    };
+
+    const blobs = [
+      createLiquidBlob(3.1, pearlLiquidMat, [-10.8, 5.2, -3.5], 0.0),
+      createLiquidBlob(2.7, iceSilverLiquidMat, [11.2, -4.4, -2.8], 2.1),
+      createLiquidBlob(2.2, burgundyLiquidMat, [-9.6, -5.6, -5.5], 4.2)
+    ];
 
     let mouseX = 0;
     let mouseY = 0;
-    let targetCamX = 0;
-    let targetCamY = 0;
-    let targetCamZ = 16;
+    let scrollRatio = 0;
 
     const onMouseMove = (e) => {
       mouseX = (e.clientX / window.innerWidth) * 2 - 1;
@@ -156,8 +134,7 @@ export default function ThreeSceneCanvas({ burnPulse = 0 }) {
 
     const onScroll = () => {
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      targetCamZ = 16 - ratio * 38;
+      scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
     };
 
     const onResize = () => {
@@ -184,24 +161,41 @@ export default function ThreeSceneCanvas({ burnPulse = 0 }) {
         burnPulseRef.current = 0;
       }
 
-      targetCamX = mouseX * 0.7;
-      targetCamY = mouseY * 0.45;
-      camera.position.x += (targetCamX - camera.position.x) * 0.05;
-      camera.position.y += (targetCamY - camera.position.y) * 0.05;
-      camera.position.z += (targetCamZ - camera.position.z) * 0.06;
-      camera.lookAt(camera.position.x * 0.3, camera.position.y * 0.3, camera.position.z - 16);
+      const targetCamX = mouseX * 0.45;
+      const targetCamY = mouseY * 0.3;
+      camera.position.x += (targetCamX - camera.position.x) * 0.04;
+      camera.position.y += (targetCamY - camera.position.y) * 0.04;
+      camera.lookAt(0, 0, -4);
 
-      leftFrameRing.rotation.x = t * 0.16;
-      leftFrameRing.rotation.y = t * 0.12;
-      rightBottomKnot.rotation.x = t * 0.14;
-      rightBottomKnot.rotation.y = -t * 0.18;
+      const pulseAmp = 0.08 + burnPulseRef.current * 0.07;
 
-      portalRings.forEach((ring, idx) => {
-        ring.rotation.z = idx * 0.4 + t * (idx % 2 === 0 ? 0.04 : -0.04);
+      blobs.forEach((b, bIdx) => {
+        const arr = b.posAttr.array;
+        const base = b.basePositions;
+        const ph = b.phaseOffset;
+
+        for (let i = 0; i < arr.length; i += 3) {
+          const vx = base[i];
+          const vy = base[i + 1];
+          const vz = base[i + 2];
+
+          const wave =
+            Math.sin(vx * 0.9 + t * 0.85 + ph) * 0.55 +
+            Math.cos(vy * 1.1 - t * 0.72 + ph) * 0.45 +
+            Math.sin(vz * 0.95 + t * 0.65) * 0.35;
+
+          const scale = 1 + wave * pulseAmp;
+          arr[i] = vx * scale;
+          arr[i + 1] = vy * scale;
+          arr[i + 2] = vz * scale;
+        }
+        b.posAttr.needsUpdate = true;
+        b.geo.computeVertexNormals();
+
+        const driftY = Math.sin(t * 0.4 + ph) * 0.45 - scrollRatio * (bIdx % 2 === 0 ? 1.8 : -1.5);
+        b.mesh.position.y = b.basePos[1] + driftY;
+        b.mesh.rotation.y = t * 0.08 + bIdx;
       });
-
-      emberField.rotation.z = t * 0.012;
-      pMat.size = 0.085 + burnPulseRef.current * 0.05;
 
       renderer.render(scene, camera);
     };
@@ -213,6 +207,10 @@ export default function ThreeSceneCanvas({ burnPulse = 0 }) {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
+      blobs.forEach((b) => b.geo.dispose());
+      pearlLiquidMat.dispose();
+      iceSilverLiquidMat.dispose();
+      burgundyLiquidMat.dispose();
       if (renderer.domElement && renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }

@@ -11,7 +11,6 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
   const [underIdx, setUnderIdx] = useState(null);
   const [burningIdx, setBurningIdx] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
-  const [progressPct, setProgressPct] = useState(0);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const burnCanvasRef = useRef(null);
@@ -34,7 +33,6 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
     setBurningIdx(fromIdx);
     setUnderIdx(targetIdx);
     setActiveIdx(targetIdx);
-    setProgressPct(0);
     if (onBurnPulse) onBurnPulse();
     audioEngine.playPaperBurnSweep();
 
@@ -178,7 +176,6 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
     const interval = setInterval(() => {
       if (isTransitioningRef.current) return;
       elapsed += tickMs;
-      setProgressPct(Math.min(100, (elapsed / cycleMs) * 100));
       if (elapsed >= cycleMs) {
         elapsed = 0;
         triggerBurnTransition();
@@ -218,7 +215,12 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
           </div>
         </div>
 
-        <div className="hero-burn-deck" id="heroBurnDeck">
+        <div
+          className="hero-burn-deck"
+          id="heroBurnDeck"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
           {HERO_WINDOWS.map((win, idx) => {
             const isBurning = burningIdx === idx;
             const isUnderneath = underIdx === idx;
@@ -420,52 +422,19 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
           <canvas ref={burnCanvasRef} className="paper-burn-canvas" />
         </div>
 
-        <div className="hero-window-controls">
-          <div className="hw-tabs">
-            {HERO_WINDOWS.map((win, idx) => (
-              <button
-                key={win.id}
-                type="button"
-                className={`hw-tab ${activeIdx === idx ? 'active' : ''}`}
-                onClick={() => triggerBurnTransition(idx)}
-              >
-                <span className="hwt-idx">{win.tabIndex}</span>
-                <span className="hwt-name">{win.tabName}</span>
-                <span
-                  className="hwt-progress"
-                  style={{ width: activeIdx === idx ? `${progressPct}%` : '0%' }}
-                />
-              </button>
-            ))}
-          </div>
-
-          <div className="hw-playback-actions">
+        <div className="hero-dots-center" role="tablist" aria-label="Hero windows">
+          {HERO_WINDOWS.map((win, idx) => (
             <button
+              key={win.id}
               type="button"
-              className="hw-ctrl-btn"
-              onClick={() => {
-                audioEngine.playClick();
-                setIsPaused((p) => !p);
-              }}
-            >
-              {isPaused ? '▶ Resume Burn' : '❚❚ Auto-Burn'}
-            </button>
-            <button
-              type="button"
-              className="hw-ctrl-btn"
-              onClick={() => triggerBurnTransition()}
-            >
-              Burn Next ↗
-            </button>
-            <a
-              href="#achievements"
-              className="hw-scroll-dive"
-              onClick={(e) => scrollToSection(e, 'achievements')}
-            >
-              <span>Scroll Inside Studio</span>
-              <span className="dive-arrow">↓</span>
-            </a>
-          </div>
+              role="tab"
+              aria-selected={activeIdx === idx}
+              aria-label={`Window ${idx + 1}: ${win.tabName}`}
+              title={win.tabName}
+              className={`hero-mid-dot ${activeIdx === idx ? 'active' : ''}`}
+              onClick={() => triggerBurnTransition(idx)}
+            />
+          ))}
         </div>
       </div>
     </section>
