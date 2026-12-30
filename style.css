@@ -545,8 +545,9 @@ button, a { font-family: inherit; }
 .hero-burn-deck {
   position: relative;
   width: 100%;
-  min-height: 470px;
-  border-radius: 26px;
+  height: 500px;
+  min-height: 500px;
+  border-radius: 30px;
   perspective: 1400px;
 }
 
@@ -590,15 +591,43 @@ button, a { font-family: inherit; }
 }
 
 .hero-burn-window.is-active {
-  position: relative;
-  min-height: 470px;
+  position: absolute;
+  inset: 0;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   z-index: 3;
 }
 
-.hero-burn-window.is-underneath { position: absolute; inset: 0; opacity: 1; visibility: visible; pointer-events: none; z-index: 2; }
+.hero-burn-window.is-underneath {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-burn-window.is-underneath .bw-right {
+  opacity: clamp(0, calc(var(--reveal-p, 1) * 1.85), 1);
+  transform: translate3d(
+    calc((1 - min(1, var(--reveal-p, 1) * 1.75)) * 18px),
+    calc((1 - min(1, var(--reveal-p, 1) * 1.75)) * 14px),
+    0
+  );
+  will-change: opacity, transform;
+}
+
+.hero-burn-window.is-underneath .bw-left {
+  opacity: clamp(0, calc((var(--reveal-p, 1) - 0.16) * 1.45), 1);
+  transform: translate3d(
+    calc((1 - min(1, max(0, var(--reveal-p, 1) - 0.16) * 1.35)) * 16px),
+    calc((1 - min(1, max(0, var(--reveal-p, 1) - 0.16) * 1.35)) * 14px),
+    0
+  );
+  will-change: opacity, transform;
+}
+
 .hero-burn-window.is-burning { position: absolute; inset: 0; opacity: 1; visibility: visible; pointer-events: none; z-index: 4; }
 
 .paper-burn-canvas {
@@ -608,7 +637,7 @@ button, a { font-family: inherit; }
   height: 100%;
   z-index: 6;
   pointer-events: none;
-  border-radius: 26px;
+  border-radius: 30px;
 }
 
 .burn-window-grid {
@@ -1670,6 +1699,8 @@ button, a { font-family: inherit; }
   }
 
   .hero-burn-showcase { padding-bottom: 88px; }
+  .hero-burn-deck { height: auto; min-height: 470px; }
+  .hero-burn-window.is-active { position: relative; }
 
   .ot-glass-card,
   .burn-window-grid,

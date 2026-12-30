@@ -17,6 +17,7 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
   const windowRefs = useRef([]);
   const isTransitioningRef = useRef(false);
   const activeIdxRef = useRef(0);
+  const lastBurnFromRef = useRef(null);
 
   useEffect(() => {
     activeIdxRef.current = activeIdx;
@@ -30,6 +31,7 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
     if (targetIdx === fromIdx) return;
 
     isTransitioningRef.current = true;
+    lastBurnFromRef.current = fromIdx;
     setBurningIdx(fromIdx);
     setUnderIdx(targetIdx);
     setActiveIdx(targetIdx);
@@ -38,11 +40,18 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
 
     const canvas = burnCanvasRef.current;
     const outgoingEl = windowRefs.current[fromIdx];
+    const incomingEl = windowRefs.current[targetIdx];
     if (!canvas || !outgoingEl) {
       setBurningIdx(null);
       setUnderIdx(null);
       isTransitioningRef.current = false;
       return;
+    }
+
+    // Lock exact full polygon immediately before frame 1 so there is zero jump
+    outgoingEl.style.clipPath = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+    if (incomingEl) {
+      incomingEl.style.setProperty('--reveal-p', '0');
     }
 
     const rect = canvas.getBoundingClientRect();
@@ -51,92 +60,196 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
     const ctx = canvas.getContext('2d');
 
     const ashParticles = [];
-    const duration = 2100;
+    const smokePuffs = [];
+    const duration = 3800; // Slow cinematic diagonal fire burn
     const startTime = performance.now();
 
     const renderBurnFrame = (now) => {
       const elapsed = now - startTime;
       const t = Math.min(1, elapsed / duration);
-      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      // Smooth slow-in / gentle cruise / smooth-out ease
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-      const startFront = 1.48;
-      const endFront = -0.35;
-      const frontPos = startFront + (endFront - startFront) * eased;
+      // Diagonal sweep D = x/w + y/h from 2.18 (bottom-right) slowly to -0.22 (top-left)
+      const startD = 2.18;
+      const endD = -0.22;
+      const D = startD + (endD - startD) * eased;
 
-      const pts = ['0% 0%'];
-      const steps = 18;
-      const topX = Math.max(0, Math.min(115, frontPos * 100));
-      pts.push(`${topX.toFixed(1)}% 0%`);
-
-      const flamePoints = [];
-      for (let i = 0; i <= steps; i++) {
-        const pyRatio = i / steps;
-        const wobble =
-          Math.sin(pyRatio * 15 + t * 18) * 3.4 +
-          Math.cos(pyRatio * 29 - t * 13) * 2.0;
-        const pxPct = (frontPos - pyRatio * 0.44) * 100 + wobble;
-        const clampedX = Math.max(-10, Math.min(115, pxPct));
-        const pyPct = pyRatio * 100;
-        pts.push(`${clampedX.toFixed(1)}% ${pyPct.toFixed(1)}%`);
-        flamePoints.push({
-          x: (clampedX / 100) * w,
-          y: (pyPct / 100) * h
-        });
+      if (incomingEl) {
+        incomingEl.style.setProperty('--reveal-p', eased.toFixed(3));
       }
-      pts.push('0% 100%');
-      outgoingEl.style.clipPath = `polygon(${pts.join(', ')})`;
+
+      // Compute intersections of x + y = D along unit square [0,1]x[0,1]
+      const poly = ['0% 0%'];
+      const flameCurve = [];
+      const steps = 42;
+
+      if (D > 0) {
+        const startX = D >= 1 ? 1 : D;
+        const startY = D >= 1 ? D - 1 : 0;
+        const endX = D >= 1 ? D - 1 : 0;
+        const endY = D >= 1 ? 1 : D;
+
+        if (D >= 1) {
+          poly.push('100% 0%');
+        } else {
+          poly.push(`${(startX * 100).toFixed(2)}% 0%`);
+        }
+
+        for (let i = 0; i <= steps; i++) {
+          const s = i / steps;
+          const bx = startX + (endX - startX) * s;
+          const by = startY + (endY - startY) * s;
+
+          // Multi-harmonic organic flame tremor (fade noise cleanly at 0 and 2 boundaries)
+          const edgeEnvelope = Math.sin(s * Math.PI);
+          const n1 = Math.sin(s * 15 + t * 14) * 0.024;
+          const n2 = Math.cos(s * 33 - t * 19) * 0.012;
+          const n3 = Math.sin(s * 57 + t * 27) * 0.006;
+          const offset = (n1 + n2 + n3) * (0.35 + 0.65 * edgeEnvelope);
+
+          const px = Math.max(-0.04, Math.min(1.04, bx + offset));
+          const py = Math.max(-0.04, Math.min(1.04, by + offset));
+
+          poly.push(`${(px * 100).toFixed(2)}% ${(py * 100).toFixed(2)}%`);
+
+          if (px >= -0.02 && px <= 1.02 && py >= -0.02 && py <= 1.02) {
+            flameCurve.push({ x: px * w, y: py * h });
+          }
+        }
+
+        if (D >= 1) {
+          poly.push(`${(endX * 100).toFixed(2)}% 100%`);
+        }
+        poly.push('0% 100%');
+      } else {
+        poly.push('0% 0%', '0% 0%');
+      }
+
+      outgoingEl.style.clipPath = `polygon(${poly.join(', ')})`;
 
       ctx.clearRect(0, 0, w, h);
 
-      if (flamePoints.length > 1) {
+      if (flameCurve.length > 1) {
+        // 1. Warm scorched parchment glow + deep charred carbon border
         ctx.save();
         ctx.beginPath();
-        ctx.moveTo(flamePoints[0].x, flamePoints[0].y);
-        for (let i = 1; i < flamePoints.length; i++) {
-          ctx.lineTo(flamePoints[i].x, flamePoints[i].y);
+        ctx.moveTo(flameCurve[0].x, flameCurve[0].y);
+        for (let i = 1; i < flameCurve.length; i++) {
+          ctx.lineTo(flameCurve[i].x, flameCurve[i].y);
         }
-        ctx.strokeStyle = 'rgba(28, 14, 10, 0.94)';
-        ctx.lineWidth = 26;
+
+        // Outer amber paper-scorch halo
+        ctx.strokeStyle = 'rgba(138, 54, 18, 0.34)';
+        ctx.lineWidth = 34;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.shadowBlur = 18;
-        ctx.shadowColor = 'rgba(20, 10, 8, 0.85)';
         ctx.stroke();
 
-        ctx.strokeStyle = 'rgba(164, 24, 58, 0.96)';
-        ctx.lineWidth = 10;
-        ctx.shadowBlur = 22;
-        ctx.shadowColor = '#c43c24';
-        ctx.stroke();
-
-        ctx.strokeStyle = 'rgba(245, 138, 66, 0.98)';
-        ctx.lineWidth = 3.5;
+        // Charring dark paper edge
+        ctx.strokeStyle = 'rgba(26, 12, 8, 0.94)';
+        ctx.lineWidth = 17;
         ctx.shadowBlur = 14;
-        ctx.shadowColor = '#ffb774';
+        ctx.shadowColor = 'rgba(20, 8, 6, 0.88)';
+        ctx.stroke();
+
+        // Glowing crimson-burgundy ember seam
+        ctx.strokeStyle = 'rgba(190, 26, 52, 0.95)';
+        ctx.lineWidth = 7.5;
+        ctx.shadowBlur = 20;
+        ctx.shadowColor = '#ea580c';
+        ctx.stroke();
+
+        // Molten bright core
+        ctx.strokeStyle = 'rgba(253, 210, 122, 0.96)';
+        ctx.lineWidth = 2.4;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = '#fde68a';
         ctx.stroke();
         ctx.restore();
 
-        for (let s = 0; s < 4; s++) {
-          const sample = flamePoints[Math.floor(Math.random() * flamePoints.length)];
-          if (sample.x >= -10 && sample.x <= w + 10) {
-            ashParticles.push({
-              x: sample.x,
-              y: sample.y,
-              vx: -1.3 - Math.random() * 2.2,
-              vy: -1.5 - Math.random() * 2.5,
-              size: 1.8 + Math.random() * 3.4,
-              life: 1.0,
-              isAsh: Math.random() > 0.45
-            });
-          }
+        // 2. Real flickering additive fire tongues along the burn front
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < flameCurve.length; i += 2) {
+          const pt = flameCurve[i];
+          const flicker = 0.72 + 0.52 * Math.sin(now * 0.022 + i * 1.9);
+          const radius = (16 + (i % 3) * 7) * flicker;
+
+          const grad = ctx.createRadialGradient(
+            pt.x,
+            pt.y - radius * 0.18,
+            1,
+            pt.x,
+            pt.y - radius * 0.18,
+            radius
+          );
+          grad.addColorStop(0, 'rgba(255, 246, 200, 0.58)');
+          grad.addColorStop(0.28, 'rgba(249, 115, 22, 0.44)');
+          grad.addColorStop(0.62, 'rgba(166, 27, 65, 0.24)');
+          grad.addColorStop(1, 'rgba(166, 27, 65, 0)');
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y - radius * 0.15, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Spawn rising sparks, ash flakes & smoke puffs
+        for (let s = 0; s < 5; s++) {
+          const sample = flameCurve[Math.floor(Math.random() * flameCurve.length)];
+          ashParticles.push({
+            x: sample.x + (Math.random() - 0.5) * 10,
+            y: sample.y + (Math.random() - 0.5) * 10,
+            vx: -0.9 - Math.random() * 1.8,
+            vy: -1.4 - Math.random() * 2.4,
+            size: 1.5 + Math.random() * 3.2,
+            life: 1.0,
+            isAsh: Math.random() > 0.52,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        if (Math.random() > 0.35) {
+          const sp = flameCurve[Math.floor(Math.random() * flameCurve.length)];
+          smokePuffs.push({
+            x: sp.x,
+            y: sp.y,
+            vx: -0.5 - Math.random() * 0.8,
+            vy: -0.8 - Math.random() * 1.2,
+            r: 12 + Math.random() * 16,
+            life: 1.0
+          });
         }
       }
 
+      // Update & draw soft rising smoke puffs
+      for (let i = smokePuffs.length - 1; i >= 0; i--) {
+        const sm = smokePuffs[i];
+        sm.x += sm.vx;
+        sm.y += sm.vy;
+        sm.r += 0.45;
+        sm.life -= 0.025;
+        if (sm.life <= 0) {
+          smokePuffs.splice(i, 1);
+          continue;
+        }
+        const sg = ctx.createRadialGradient(sm.x, sm.y, 1, sm.x, sm.y, sm.r);
+        sg.addColorStop(0, `rgba(60, 42, 34, ${sm.life * 0.14})`);
+        sg.addColorStop(1, 'rgba(60, 42, 34, 0)');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Update & draw glowing sparks & drifting charred ash
       for (let i = ashParticles.length - 1; i >= 0; i--) {
         const p = ashParticles[i];
-        p.x += p.vx;
+        p.x += p.vx + Math.sin(now * 0.008 + p.phase) * 0.45;
         p.y += p.vy;
-        p.life -= 0.022;
+        p.life -= 0.018;
         if (p.life <= 0) {
           ashParticles.splice(i, 1);
           continue;
@@ -144,22 +257,34 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fillStyle = p.isAsh
-          ? `rgba(34, 20, 16, ${p.life * 0.78})`
-          : `rgba(214, 72, 42, ${p.life * 0.95})`;
-        ctx.shadowBlur = p.isAsh ? 0 : 10;
-        ctx.shadowColor = '#e65c2e';
+          ? `rgba(28, 16, 12, ${p.life * 0.72})`
+          : `rgba(249, 132, 42, ${p.life * 0.95})`;
+        ctx.shadowBlur = p.isAsh ? 0 : 9;
+        ctx.shadowColor = '#fb923c';
         ctx.fill();
         ctx.shadowBlur = 0;
       }
 
-      if (t < 1) {
+      if (t < 1 || ashParticles.length > 0 || smokePuffs.length > 0) {
+        if (t >= 1) {
+          outgoingEl.style.clipPath = 'polygon(0% 0%, 0% 0%, 0% 0%)';
+        }
         requestAnimationFrame(renderBurnFrame);
       } else {
         ctx.clearRect(0, 0, w, h);
-        outgoingEl.style.clipPath = '';
+        // Keep outgoing clipped at 0% until React hides it via class, preventing any visual flash!
+        outgoingEl.style.clipPath = 'polygon(0% 0%, 0% 0%, 0% 0%)';
+        if (incomingEl) {
+          incomingEl.style.removeProperty('--reveal-p');
+        }
         setBurningIdx(null);
         setUnderIdx(null);
         isTransitioningRef.current = false;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (outgoingEl) outgoingEl.style.clipPath = '';
+          });
+        });
       }
     };
 
@@ -169,8 +294,8 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
   useEffect(() => {
     if (activeIntroLocked || isPaused) return undefined;
 
-    const cycleMs = 6200;
-    const tickMs = 80;
+    const cycleMs = 6400;
+    const tickMs = 100;
     let elapsed = 0;
 
     const interval = setInterval(() => {
@@ -183,7 +308,7 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
     }, tickMs);
 
     return () => clearInterval(interval);
-  });
+  }, [activeIntroLocked, isPaused]);
 
   const handleViewportMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
