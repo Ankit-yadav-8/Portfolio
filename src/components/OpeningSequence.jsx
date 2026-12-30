@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { PROFILE } from '../data/portfolioData';
 import OpeningDoorsScene from './three/OpeningDoorsScene';
+import { audioEngine } from '../utils/audioEngine';
 
 /**
  * STAGE 1 — OPENING SEQUENCE (ICE SILVER + DEEP BURGUNDY)
@@ -26,6 +27,11 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
     setTimeout(() => onComplete(), 520);
   };
 
+  const handleSkip = () => {
+    audioEngine.stopSpeech();
+    finishOpening();
+  };
+
   // Step 1: Thin loading line + large percentage
   useEffect(() => {
     if (step !== 'loading') return undefined;
@@ -40,10 +46,11 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
     return () => tween.kill();
   }, [step, isLightweight]);
 
-  // Step 3-5: Play -> Bot walks up to doors -> Bot pushes doors open -> Walks into portal light
+  // Step 3-5: Play -> Cinema Entry Sound + Journey Narration -> Bot opens doors -> Walks into light
   const handlePlay = () => {
     if (step !== 'title') return;
     setStep('sequence');
+    audioEngine.playCinemaEntry();
 
     if (isLightweight) {
       doorProgressRef.current = 1;
@@ -118,7 +125,7 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
         e.preventDefault();
         handlePlay();
       } else if (e.key === 'Escape') {
-        finishOpening();
+        handleSkip();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -161,7 +168,7 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
                 <button type="button" className="btn-series-play" onClick={handlePlay}>
                   <span>▶ Play</span>
                 </button>
-                <button type="button" className="btn-series-skip" onClick={finishOpening}>
+                <button type="button" className="btn-series-skip" onClick={handleSkip}>
                   Skip intro
                 </button>
               </div>
