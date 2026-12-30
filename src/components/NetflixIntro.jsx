@@ -3,18 +3,31 @@ import { audioEngine } from '../utils/audioEngine';
 
 /**
  * Netflix-Style Opening Intro Sequence
- * Phase 1: Burgundy & Ice-Silver 3D "A" Ribbon Logo Zoom ("ANKIT KUMAR ORIGINALS")
- * Phase 2: Streaming Series Title Card with Name, Portrait Camera Frame, & PLAY button
+ * - Takes deliberate time (~3.4s) during initial cinematic "A" ribbon buildup
+ * - Then reveals ONLY Name ("ANKIT KUMAR"), clear Photo, and PLAY button
  */
 export default function NetflixIntro({ onEnterSeries }) {
   const [phase, setPhase] = useState('logo'); // 'logo' -> 'feature' -> 'exiting'
-  const [soundReady, setSoundReady] = useState(audioEngine.enabled);
+  const [loadPct, setLoadPct] = useState(0);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setPhase((prev) => (prev === 'logo' ? 'feature' : prev));
-    }, 1850);
-    return () => clearTimeout(timer);
+    const duration = 3400; // Deliberate slow Netflix-style intro buildup
+    const start = performance.now();
+    let rafId = 0;
+
+    const tick = (now) => {
+      const elapsed = now - start;
+      const pct = Math.min(100, (elapsed / duration) * 100);
+      setLoadPct(Math.round(pct));
+      if (elapsed < duration) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setPhase((prev) => (prev === 'logo' ? 'feature' : prev));
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
   }, []);
 
   const handlePlay = () => {
@@ -22,7 +35,7 @@ export default function NetflixIntro({ onEnterSeries }) {
     setPhase('exiting');
     setTimeout(() => {
       onEnterSeries();
-    }, 880);
+    }, 850);
   };
 
   useEffect(() => {
@@ -36,11 +49,6 @@ export default function NetflixIntro({ onEnterSeries }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   });
 
-  const handleToggleAudio = () => {
-    const next = audioEngine.toggle();
-    setSoundReady(next);
-  };
-
   return (
     <div
       className={`netflix-intro-overlay ${phase === 'exiting' ? 'playing-exit' : ''}`}
@@ -49,83 +57,40 @@ export default function NetflixIntro({ onEnterSeries }) {
       <div className="nf-ambient-rays" />
       <div className="nf-vignette" />
 
-      {/* Phase 1: Iconic 3D Burgundy & Ice-Silver "A" Ribbon */}
+      {/* Phase 1: Slow Netflix-style 3D Burgundy & Ice-Silver "A" Ribbon Reveal */}
       <div className={`nf-logo-stage ${phase !== 'logo' ? 'is-hidden' : ''}`} id="nfLogoStage">
         <div className="nf-ribbon-a">
           <span className="nf-bar nf-bar-left" />
           <span className="nf-bar nf-bar-right" />
           <span className="nf-bar nf-bar-cross" />
         </div>
-        <div className="nf-presents-label">ANKIT KUMAR ORIGINALS</div>
+        <div className="nf-presents-label">ANKIT KUMAR</div>
+        <div className="nf-load-track">
+          <div className="nf-load-fill" style={{ width: `${loadPct}%` }} />
+        </div>
+        <div className="nf-load-pct">{loadPct}%</div>
       </div>
 
-      {/* Phase 2: Name + Portrait Camera Frame + Play Button */}
+      {/* Phase 2: Clean Reveal — ONLY Name, Clear Photo, and Play Option */}
       <div
         className={`nf-feature-stage ${phase === 'feature' || phase === 'exiting' ? 'is-visible' : ''}`}
         id="nfFeatureStage"
       >
-        <div className="nf-feature-card">
-          <div className="nf-feature-info">
-            <div className="nf-series-badge">
-              <span className="nf-n-mark">A</span>
-              <span className="nf-series-tag">LIMITED TECH SERIES • SEASON 02</span>
-            </div>
-
-            <h1 className="nf-title-display">ANKIT KUMAR</h1>
-
-            <div className="nf-meta-row">
-              <span className="nf-match-pill">99% Match</span>
-              <span>2026</span>
-              <span className="nf-hd-tag">THREE.JS 3D</span>
-              <span className="nf-hd-tag">IIT ROORKEE</span>
-              <span>4 Hero Windows • 6 Episodes</span>
-            </div>
-
-            <p className="nf-synopsis">
-              An Electrical Engineering undergraduate at <strong>IIT Roorkee</strong>, Founder &amp; CTO of{' '}
-              <strong>Campus Point</strong>, and National Hackathon Champion — engineering 50,000+ concurrent user systems,
-              conversational AI logistics, and resilient web worlds.
-            </p>
-
-            <div className="nf-starring-line">
-              <span className="nf-dim">Starring:</span> React • Three.js • Node.js • C++ • ElevenLabs AI • JEE AIR 4846
-            </div>
-
-            <div className="nf-action-buttons">
-              <button type="button" className="nf-play-btn" id="nfPlayBtn" onClick={handlePlay}>
-                <span className="nf-play-tri">▶</span>
-                <span>Play Series</span>
-              </button>
-              <button
-                type="button"
-                className="nf-info-btn"
-                id="nfMuteToggle"
-                onClick={handleToggleAudio}
-                title="Toggle Intro Audio"
-              >
-                <span>{soundReady ? '🔊 Audio Ready' : '🔇 Muted'}</span>
-              </button>
-            </div>
+        <div className="nf-minimal-spotlight">
+          <div className="nf-minimal-photo-box">
+            <img
+              src="assets/ankit_portrait_cutout.png"
+              alt="Ankit Kumar"
+              className="nf-minimal-photo"
+            />
           </div>
 
-          <div className="nf-portrait-cam-frame">
-            <div className="nf-cam-rec">
-              <span className="rec-dot" />
-              <span>CAM 01 • LIVE 3D</span>
-            </div>
-            <div className="nf-cam-corners">
-              <span />
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className="nf-cam-ring" />
-            <img src="assets/ankit_portrait_cutout.png" alt="Ankit Kumar" className="nf-cam-photo" />
-            <div className="nf-cam-caption">
-              <strong>ANKIT KUMAR</strong>
-              <span>Founder &amp; CTO • IIT Roorkee</span>
-            </div>
-          </div>
+          <h1 className="nf-title-display nf-title-minimal">ANKIT KUMAR</h1>
+
+          <button type="button" className="nf-play-btn" id="nfPlayBtn" onClick={handlePlay}>
+            <span className="nf-play-tri">▶</span>
+            <span>PLAY</span>
+          </button>
         </div>
       </div>
     </div>

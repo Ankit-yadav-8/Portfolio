@@ -3,8 +3,8 @@ import { NAV_SECTIONS } from '../data/portfolioData';
 import { audioEngine } from '../utils/audioEngine';
 
 /**
- * Vertical Glassmorphic Navigation Column anchored on the RIGHT side
- * (Replaces top navbar entirely)
+ * Right-Side Vertical Glassmorphic Navigation Column
+ * Always shows full readable text labels alongside each dot indicator
  */
 export default function RightGlassNav({ activeSection, onOpenResume, soundEnabled, onToggleSound }) {
   const handleJump = (e, id) => {
@@ -24,16 +24,17 @@ export default function RightGlassNav({ activeSection, onOpenResume, soundEnable
         title="Ankit Kumar — Top"
         onClick={(e) => handleJump(e, 'hero')}
       >
-        <svg className="rnav-logo-svg" width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <svg className="rnav-logo-svg" width="18" height="18" viewBox="0 0 24 24" fill="none">
           <path d="M12 2.5L3 21H8L12 13.5L16 21H21L12 2.5Z" fill="url(#rnavLogoGrad)" />
           <defs>
             <linearGradient id="rnavLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#f1f5f9" />
-              <stop offset="50%" stopColor="#cbd5e1" />
-              <stop offset="100%" stopColor="#9e1b42" />
+              <stop offset="0%" stopColor="#9e1b42" />
+              <stop offset="65%" stopColor="#7a122e" />
+              <stop offset="100%" stopColor="#2a0812" />
             </linearGradient>
           </defs>
         </svg>
+        <span className="rnav-brand-txt">ANKIT</span>
       </a>
 
       <nav className="rnav-links-stack">

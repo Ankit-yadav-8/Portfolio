@@ -1,118 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
 import { HERO_WINDOWS } from '../data/portfolioData';
 import { audioEngine } from '../utils/audioEngine';
 
 /**
- * Dedicated Three.js 3D Liquid Glass Sphere & Dual Orbital Rings
- * rotating smoothly behind Ankit's portrait in Hero Window 01
- */
-function HeroThreeOrb() {
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-    camera.position.set(0, 0, 7.2);
-
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    } catch (_) {
-      return undefined;
-    }
-
-    const size = 340;
-    renderer.setSize(size, size);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    el.appendChild(renderer.domElement);
-
-    const ambient = new THREE.AmbientLight(0xe8eef5, 0.7);
-    scene.add(ambient);
-
-    const silverLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    silverLight.position.set(5, 8, 6);
-    scene.add(silverLight);
-
-    const burgundyLight = new THREE.PointLight(0xc41e4a, 24, 24);
-    burgundyLight.position.set(-4, -3, 4);
-    scene.add(burgundyLight);
-
-    const sphereMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe8eef5,
-      metalness: 0.15,
-      roughness: 0.08,
-      transmission: 0.72,
-      thickness: 1.5,
-      ior: 1.45,
-      clearcoat: 1.0,
-      transparent: true,
-      opacity: 0.42
-    });
-
-    const coreSphere = new THREE.Mesh(new THREE.SphereGeometry(2.05, 48, 48), sphereMat);
-    scene.add(coreSphere);
-
-    const ringSilverMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe8eef5,
-      metalness: 0.78,
-      roughness: 0.14,
-      clearcoat: 1.0,
-      transparent: true,
-      opacity: 0.85
-    });
-
-    const ringBurgundyMat = new THREE.MeshPhysicalMaterial({
-      color: 0x9e1b42,
-      emissive: 0x4a081c,
-      emissiveIntensity: 0.55,
-      metalness: 0.45,
-      roughness: 0.18,
-      clearcoat: 1.0,
-      transparent: true,
-      opacity: 0.88
-    });
-
-    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.055, 18, 100), ringSilverMat);
-    ring1.rotation.set(1.18, 0.28, -0.2);
-    scene.add(ring1);
-
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.045, 18, 100), ringBurgundyMat);
-    ring2.rotation.set(-0.95, 0.45, 0.35);
-    scene.add(ring2);
-
-    const clock = new THREE.Clock();
-    let frameId = 0;
-
-    const animate = () => {
-      frameId = requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-      ring1.rotation.z = -0.2 + t * 0.24;
-      ring2.rotation.z = 0.35 - t * 0.2;
-      coreSphere.rotation.y = t * 0.12;
-      renderer.render(scene, camera);
-    };
-    animate();
-
-    return () => {
-      cancelAnimationFrame(frameId);
-      if (renderer.domElement && renderer.domElement.parentNode === el) {
-        el.removeChild(renderer.domElement);
-      }
-      renderer.dispose();
-    };
-  }, []);
-
-  return <div ref={containerRef} className="hero-three-orb-mount" aria-hidden="true" />;
-}
-
-/**
- * Hero Section: 4 Auto-Scrolling Burn-Paper Windows
- * Burns organically and slowly from Right -> Top-Left to reveal the next window underneath
+ * Hero Section: 4 Auto-Scrolling Burn-Paper Windows on Light Parchment + Ice Silver Glass
+ * - Organic paper-burn sweep moves slowly from Right -> Top-Left revealing next window
+ * - Clean Portrait Frame in Window 01 with ZERO overlapping rings or dark background haze covering the photo
  */
 export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBurnPulse }) {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -161,24 +54,21 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
     const ctx = canvas.getContext('2d');
 
     const ashParticles = [];
-    const duration = 1850; // Slow dramatic burn sweep
+    const duration = 2100; // Slow dramatic visible paper burn sweep
     const startTime = performance.now();
 
     const renderBurnFrame = (now) => {
       const elapsed = now - startTime;
       const t = Math.min(1, elapsed / duration);
-      // Smooth ease-in-out progress
       const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-      // Burn plane moves slowly from right side (w + 180) diagonally up-left to top-left (-220)
+      // Burn front moves slowly from right edge diagonally up to top-left corner
       const startFront = 1.48;
       const endFront = -0.35;
       const frontPos = startFront + (endFront - startFront) * eased;
 
-      // Generate organic jagged polygon clip-path keeping the UNBURNED top-left region
       const pts = ['0% 0%'];
-      const steps = 16;
-      // Top intersection
+      const steps = 18;
       const topX = Math.max(0, Math.min(115, frontPos * 100));
       pts.push(`${topX.toFixed(1)}% 0%`);
 
@@ -186,10 +76,9 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
       for (let i = 0; i <= steps; i++) {
         const pyRatio = i / steps;
         const wobble =
-          Math.sin(pyRatio * 14 + t * 18) * 3.2 +
-          Math.cos(pyRatio * 27 - t * 12) * 1.8;
-        // Diagonal tilt: right burns first toward top-left
-        const pxPct = (frontPos - pyRatio * 0.42) * 100 + wobble;
+          Math.sin(pyRatio * 15 + t * 18) * 3.4 +
+          Math.cos(pyRatio * 29 - t * 13) * 2.0;
+        const pxPct = (frontPos - pyRatio * 0.44) * 100 + wobble;
         const clampedX = Math.max(-10, Math.min(115, pxPct));
         const pyPct = pyRatio * 100;
         pts.push(`${clampedX.toFixed(1)}% ${pyPct.toFixed(1)}%`);
@@ -201,74 +90,72 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
       pts.push('0% 100%');
       outgoingEl.style.clipPath = `polygon(${pts.join(', ')})`;
 
-      // Draw glowing Burgundy + Ember + Charred Parchment burn edge & rising ash on Canvas
       ctx.clearRect(0, 0, w, h);
 
       if (flamePoints.length > 1) {
-        // Charred dark border halo
         ctx.save();
+        // Rich charred ash soot edge (super crisp against light parchment!)
         ctx.beginPath();
         ctx.moveTo(flamePoints[0].x, flamePoints[0].y);
         for (let i = 1; i < flamePoints.length; i++) {
           ctx.lineTo(flamePoints[i].x, flamePoints[i].y);
         }
-        ctx.strokeStyle = 'rgba(18, 6, 10, 0.92)';
-        ctx.lineWidth = 22;
+        ctx.strokeStyle = 'rgba(28, 14, 10, 0.94)';
+        ctx.lineWidth = 26;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.shadowBlur = 16;
-        ctx.shadowColor = '#080205';
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = 'rgba(20, 10, 8, 0.85)';
         ctx.stroke();
 
-        // Warm Burnt Parchment + Deep Burgundy Ember core
-        ctx.strokeStyle = 'rgba(196, 30, 74, 0.95)';
-        ctx.lineWidth = 9;
-        ctx.shadowBlur = 24;
-        ctx.shadowColor = '#c41e4a';
+        // Deep Burgundy & Ember fire core
+        ctx.strokeStyle = 'rgba(164, 24, 58, 0.96)';
+        ctx.lineWidth = 10;
+        ctx.shadowBlur = 22;
+        ctx.shadowColor = '#c43c24';
         ctx.stroke();
 
-        // Incandescent copper-silver ember thread
-        ctx.strokeStyle = 'rgba(232, 169, 124, 0.96)';
-        ctx.lineWidth = 3.2;
+        // Glowing amber-orange hot flame filament
+        ctx.strokeStyle = 'rgba(245, 138, 66, 0.98)';
+        ctx.lineWidth = 3.5;
         ctx.shadowBlur = 14;
-        ctx.shadowColor = '#e8d5c4';
+        ctx.shadowColor = '#ffb774';
         ctx.stroke();
         ctx.restore();
 
-        // Emit drifting ash & ember sparks flying up-left
-        for (let s = 0; s < 3; s++) {
+        // Floating dark ash flakes & ember sparks flying up-left
+        for (let s = 0; s < 4; s++) {
           const sample = flamePoints[Math.floor(Math.random() * flamePoints.length)];
           if (sample.x >= -10 && sample.x <= w + 10) {
             ashParticles.push({
               x: sample.x,
               y: sample.y,
-              vx: -1.2 - Math.random() * 2.1,
-              vy: -1.4 - Math.random() * 2.4,
-              size: 1.5 + Math.random() * 3.2,
+              vx: -1.3 - Math.random() * 2.2,
+              vy: -1.5 - Math.random() * 2.5,
+              size: 1.8 + Math.random() * 3.4,
               life: 1.0,
-              isSilver: Math.random() > 0.68
+              isAsh: Math.random() > 0.45
             });
           }
         }
       }
 
-      // Update & render sparks
       for (let i = ashParticles.length - 1; i >= 0; i--) {
         const p = ashParticles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.life -= 0.025;
+        p.life -= 0.022;
         if (p.life <= 0) {
           ashParticles.splice(i, 1);
           continue;
         }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = p.isSilver
-          ? `rgba(232, 238, 245, ${p.life * 0.85})`
-          : `rgba(217, 130, 91, ${p.life * 0.92})`;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = p.isSilver ? '#e8eef5' : '#c41e4a';
+        ctx.fillStyle = p.isAsh
+          ? `rgba(34, 20, 16, ${p.life * 0.78})`
+          : `rgba(214, 72, 42, ${p.life * 0.95})`;
+        ctx.shadowBlur = p.isAsh ? 0 : 10;
+        ctx.shadowColor = '#e65c2e';
         ctx.fill();
         ctx.shadowBlur = 0;
       }
@@ -287,19 +174,17 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
     requestAnimationFrame(renderBurnFrame);
   };
 
-  // Auto-cycle timer across the 4 hero windows (starts after Netflix Play)
   useEffect(() => {
     if (activeIntroLocked || isPaused) return undefined;
 
-    const cycleMs = 6400;
+    const cycleMs = 6200;
     const tickMs = 80;
     let elapsed = 0;
 
     const interval = setInterval(() => {
       if (isTransitioningRef.current) return;
       elapsed += tickMs;
-      const pct = Math.min(100, (elapsed / cycleMs) * 100);
-      setProgressPct(pct);
+      setProgressPct(Math.min(100, (elapsed / cycleMs) * 100));
       if (elapsed >= cycleMs) {
         elapsed = 0;
         triggerBurnTransition();
@@ -313,7 +198,7 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
     const rect = e.currentTarget.getBoundingClientRect();
     const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
     const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-    setTilt({ rx: -dy * 7, ry: dx * 7 });
+    setTilt({ rx: -dy * 5, ry: dx * 5 });
   };
 
   const scrollToSection = (e, id) => {
@@ -339,7 +224,7 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
           </div>
         </div>
 
-        {/* 4-Window Burn-Paper Deck */}
+        {/* 4-Window Light Parchment Burn-Paper Deck */}
         <div className="hero-burn-deck" id="heroBurnDeck">
           {HERO_WINDOWS.map((win, idx) => {
             const isBurning = burningIdx === idx;
@@ -380,9 +265,9 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
                           />
                           <defs>
                             <linearGradient id="nameSwooshGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                              <stop offset="0%" stopColor="#6b0f2b" stopOpacity="0.35" />
-                              <stop offset="55%" stopColor="#c41e4a" stopOpacity="1" />
-                              <stop offset="100%" stopColor="#e2e8f0" stopOpacity="0.95" />
+                              <stop offset="0%" stopColor="#9e1b42" stopOpacity="0.9" />
+                              <stop offset="60%" stopColor="#d97745" stopOpacity="1" />
+                              <stop offset="100%" stopColor="#64748b" stopOpacity="0.7" />
                             </linearGradient>
                           </defs>
                         </svg>
@@ -437,67 +322,24 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
                       </div>
                     </div>
 
+                    {/* Clean Portrait Card — No background clutter or overlapping rings covering face */}
                     <div
                       className="bw-right"
                       onMouseMove={handleViewportMouseMove}
                       onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
                     >
-                      <div className="cinematic-portrait-viewport">
-                        <div className="portrait-aurora-halo" />
+                      <div className="clean-portrait-showcase">
                         <div
-                          className="portrait-stage-cluster"
+                          className="clean-portrait-card"
                           style={{
-                            transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateZ(14px)`
+                            transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`
                           }}
                         >
-                          <HeroThreeOrb />
-                          <div className="portrait-dome-sphere">
-                            <svg className="thomason-building-svg" viewBox="0 0 500 440" preserveAspectRatio="xMidYMid meet">
-                              <defs>
-                                <radialGradient id="thSkyGrad" cx="50%" cy="30%" r="70%">
-                                  <stop offset="0%" stopColor="#4a0e24" stopOpacity="0.88" />
-                                  <stop offset="55%" stopColor="#1e0814" stopOpacity="0.92" />
-                                  <stop offset="100%" stopColor="#090409" stopOpacity="0.96" />
-                                </radialGradient>
-                                <linearGradient id="thWallMain" x1="0%" y1="0%" x2="0%" y2="100%">
-                                  <stop offset="0%" stopColor="#f8fafc" />
-                                  <stop offset="45%" stopColor="#cbd5e1" />
-                                  <stop offset="100%" stopColor="#334155" />
-                                </linearGradient>
-                                <linearGradient id="thWindowLit" x1="0%" y1="0%" x2="0%" y2="100%">
-                                  <stop offset="0%" stopColor="#f1f5f9" />
-                                  <stop offset="60%" stopColor="#e5a97c" />
-                                  <stop offset="100%" stopColor="#9e1b42" />
-                                </linearGradient>
-                              </defs>
-                              <rect width="500" height="440" fill="url(#thSkyGrad)" />
-                              <rect x="45" y="245" width="155" height="95" fill="#1e293b" opacity="0.85" />
-                              <rect x="300" y="245" width="155" height="95" fill="#1e293b" opacity="0.85" />
-                              <rect x="180" y="215" width="140" height="125" fill="url(#thWallMain)" opacity="0.9" />
-                              <polygon points="172,215 250,165 328,215" fill="#e2e8f0" />
-                              <polygon points="182,213 250,172 318,213" fill="#4a081c" />
-                              <rect x="216" y="132" width="68" height="36" fill="url(#thWallMain)" />
-                              <circle cx="250" cy="149" r="11" fill="#ffffff" />
-                              <path d="M 218 106 A 32 32 0 0 1 282 106 Z" fill="url(#thWindowLit)" />
-                              <line x1="250" y1="62" x2="250" y2="38" stroke="#f1f5f9" strokeWidth="2.5" />
-                            </svg>
-                          </div>
-
-                          <div className="portrait-subject-frame">
-                            <img
-                              src="assets/ankit_portrait_cutout.png"
-                              alt="Ankit Kumar - Electrical Engineering & Developer"
-                              className="cinematic-subject-image"
-                            />
-                          </div>
-
-                          <div className="pedestal-circular-platform">
-                            <div className="pedestal-holo-cone" />
-                            <div className="pedestal-disc disc-1" />
-                            <div className="pedestal-disc disc-2" />
-                            <div className="pedestal-disc disc-3" />
-                            <div className="pedestal-neon-rim" />
-                          </div>
+                          <img
+                            src="assets/ankit_portrait_cutout.png"
+                            alt="Ankit Kumar - Electrical Engineering & Developer"
+                            className="clean-portrait-img"
+                          />
                         </div>
 
                         <div className="terrain-monolith-rock" title="Indian Institute of Technology Roorkee">
