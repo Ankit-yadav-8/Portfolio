@@ -172,27 +172,6 @@ export default function App() {
         </SpatialChapter>
       </main>
 
-      <footer className="site-footer">
-        <div className="footer-wrap">
-          <div>
-            © 2026 <strong>Ankit Kumar</strong> · Built with React &amp; Three.js at IIT Roorkee
-          </div>
-          <div>
-            <a
-              href="#hero"
-              className="back-top"
-              onClick={(e) => {
-                e.preventDefault();
-                audioEngine.playClick();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            >
-              ↑ Top
-            </a>
-          </div>
-        </div>
-      </footer>
-
       <ProjectBookModal
         projectKey={activeProjectKey}
         onClose={() => setActiveProjectKey(null)}
