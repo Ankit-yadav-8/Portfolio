@@ -12,6 +12,7 @@ import {
   ContactSection,
   ExperienceSection,
   ResumeModal,
+  ResumeSection,
   SkillsSection,
   TerminalConsole
 } from './components/PortfolioSections';
@@ -161,6 +162,10 @@ export default function App() {
 
         <SpatialChapter id="about">
           <AboutSection />
+        </SpatialChapter>
+
+        <SpatialChapter id="resume">
+          <ResumeSection onOpenModal={() => setResumeOpen(true)} />
         </SpatialChapter>
 
         <SpatialChapter id="terminal-section">

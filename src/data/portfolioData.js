@@ -21,6 +21,7 @@ export const NAV_SECTIONS = [
   { id: 'experience', label: 'Experience', tag: 'Production Credits' },
   { id: 'skills', label: 'Skills', tag: 'Technical Arsenal' },
   { id: 'about', label: 'About', tag: 'Origin Story & IITR' },
+  { id: 'resume', label: 'Resume', tag: 'Curriculum Vitae & PDF' },
   { id: 'terminal-section', label: 'Console', tag: 'Director Terminal' },
   { id: 'contact', label: 'Contact', tag: "Let's Talk" }
 ];
@@ -551,3 +552,122 @@ export const CORE_STRENGTHS = [
   '👥 Engineering Team Leadership',
   '🚀 Product Thinking'
 ];
+
+export const RESUME_DATA = {
+  pdfPath: 'assets/Ankit_Kumar_Resume.pdf',
+  pdfFilename: 'Ankit_Kumar_Resume.pdf',
+  name: 'Ankit Kumar',
+  institution: 'Indian Institute of Technology (IIT) Roorkee',
+  headline: 'Full-Stack Developer | AI-Driven Analytics | Founder',
+  contactLine: '+91 8118826194 | ankit_k1@ee.iitr.ac.in | Roorkee, Uttarakhand',
+  summary:
+    'Full-stack engineer and founder who builds and ships production web platforms on the MERN stack, including systems serving 1,00,000+ users. Experienced in REST API design, data pipelines, real-time analytics dashboards and applied AI / computer-vision features, with product ownership from architecture to user acquisition. 1st place, SOCIOTHON 2026 (200+ teams). Seeking SDE, Full-Stack and AI/ML roles.',
+  technicalSkills: [
+    { label: 'Languages', value: 'C++, Python, JavaScript (ES6+), SQL, HTML5, CSS3' },
+    { label: 'Frontend', value: 'React.js, Responsive Web Design, HTML5 Canvas, WebRTC, Frontend Performance Optimisation' },
+    {
+      label: 'Backend & APIs',
+      value: 'Node.js, Express.js, RESTful APIs, JWT Authentication, Load Balancing, Horizontal Scaling, Role-Based Architecture'
+    },
+    { label: 'Databases', value: 'MongoDB (NoSQL, schema design), MySQL, PostgreSQL (relational modelling, queries)' },
+    {
+      label: 'AI & Data',
+      value: 'Computer Vision (real-time image capture, feature extraction), Image Processing, AI-Driven Analytics, Data Pipelines, Dashboards'
+    },
+    { label: 'Tools', value: 'Git, GitHub, Postman (API testing)' },
+    { label: 'Core CS', value: 'Data Structures & Algorithms, Object-Oriented Programming, DBMS' },
+    { label: 'Product & Growth', value: 'SEO, Product Strategy, User Acquisition, Operations & Team Coordination' }
+  ],
+  experience: [
+    {
+      title: 'Founder & CEO | Campus Point',
+      period: 'Sep 2026 – Present',
+      bullets: [
+        'Founded and scaled an EdTech startup delivering personalized JEE mentorship, owning the product from idea to launch.',
+        'Onboarded and managed 100+ mentors and enrolled 500+ students, handling mentor-student matching, coordination and day-to-day operations.',
+        'Generated Rs. 2,00,000+ in early revenue with zero paid marketing, driven entirely by SEO and organic growth.',
+        'Ranked #1 on Google in the JEE mentorship niche, with 200K+ organic impressions.',
+        'Architected the full-stack platform using React, Node.js, Express.js and MongoDB, with secure JWT authentication and a scalable backend powering mentor-student workflows and user management.'
+      ]
+    }
+  ],
+  projects: [
+    {
+      title: 'EcoLoop (LoopIIT) – Digital Waste Recovery & Recycling Platform | NSS, IIT Roorkee',
+      period: 'October 2026',
+      bullets: [
+        'Built a multirole platform with four modules (Volunteer, Collector, Admin, Recycler) using React.js, Node.js, Express.js and MongoDB.',
+        'Designed REST APIs and database workflows to manage the waste-collection and recycling lifecycle.',
+        'Engineered a client-side computer-vision pipeline using WebRTC and HTML5 Canvas to capture live waste images and extract visual features.',
+        'Designed a B2B recycling model linking waste generators, collectors and recyclers via material trading and EPR compliance.'
+      ]
+    },
+    {
+      title: '24KMedia – Creator Marketing & Campaign Analytics Platform | Self-Initiated Project',
+      period: 'Jun 2026 – Present',
+      bullets: [
+        'Built the end-to-end platform to manage creators, run brand campaigns and report results, owning architecture, roadmap and delivery.',
+        'Designed data pipelines to ingest, clean and normalise creator and campaign data (engagement, reach, conversions) into one analytics layer.',
+        'Built real-time dashboards tracking creator performance, campaign ROI and KPIs, so brands and our team can decide faster during live campaigns.',
+        'Developing AI modules that generate automated insights and optimisation recommendations, such as which creators and formats to invest in.',
+        'Priorise features from creator and campaign data, focusing on what improves brand outcomes and creator earnings.'
+      ]
+    },
+    {
+      title: 'Cognizance Web Platform – High-Traffic Technical Fest Website | Senior Executive, Web Development, IIT Roorkee',
+      period: 'Oct 2025',
+      bullets: [
+        'Developed the official tech fest website serving 1,00,000+ users with zero downtime using React.js, REST APIs and responsive design.',
+        'Built event pages, registration workflows and dynamic content management; worked on architecture and frontend performance optimisation.',
+        'Implemented stateless JWT authentication for secure session handling in registration and login flows.',
+        'Applied load balancing to distribute peak traffic across servers for horizontal scalability and high availability.'
+      ]
+    },
+    {
+      title: 'Appetizer – Smart Mess Rebate & Meal Management System',
+      period: 'Dec 2025 – Jul 2026',
+      bullets: [
+        'Led end-to-end development of a digital rebate platform, from requirements to deployment, replacing manual paperwork for meal refunds.',
+        'Implemented meal opt-out requests, rebate eligibility validation, automated application workflows, request tracking and approval pipelines.',
+        'Streamlined student-administration coordination through role-based access and automation, improving efficiency and transparency.'
+      ]
+    }
+  ],
+  responsibilities: [
+    {
+      title: 'Wellness Secretary | Ravindra Bhawan, IIT Roorkee',
+      period: 'Sep 2026 – Present',
+      bullets: [
+        "Designed and launched the hostel's first-ever Wellness Portal, a responsive, user-centric web platform digitising resident welfare services.",
+        'Addressed concerns of 484 hostel residents through structured coordination, feedback collection and issue tracking.',
+        'Organised engagement activities and strengthened student-administration communication through stakeholder management.'
+      ]
+    },
+    {
+      title: 'Chief Developer | Hostel Council, IIT Roorkee',
+      period: 'Dec 2025 – Jul 2026',
+      bullets: [
+        'Led development of the Appetizer platform to digitise hostel mess rebate management and replace manual, paper-based processes.',
+        'Built digital workflows for meal opt-outs, rebate requests and student application tracking, from submission through to approval.',
+        'Streamlined coordination between students and hostel administration through technology and role-based digital workflows.'
+      ]
+    },
+    {
+      title: 'Senior Executive, Web Development | Cognizance, IIT Roorkee',
+      period: 'Oct 2025 – Present',
+      bullets: [
+        "Contributed to the development, maintenance and day-to-day upkeep of Cognizance's official technical festival website at IIT Roorkee.",
+        'Worked on website architecture and frontend optimisation to keep the festival site fast, responsive and reliable for all visitors.',
+        "Supported day-to-day web operations for the festival's high-traffic, zero-downtime platform, ensuring a smooth experience for users."
+      ]
+    }
+  ],
+  achievements: [
+    'All India Rank 4846, JEE Advanced – Ranked among the top performers in India’s most competitive engineering entrance exam.',
+    '1st Place, SOCIOTHON 2026 (NSS, IIT Roorkee) – Secured 1st position among 200+ participating teams by developing EcoLoop; recognised for technical innovation, practical implementation and sustainable impact.'
+  ],
+  education: [
+    { school: 'SVN Senior Secondary School – Intermediate (Class XII)', right: '2024 | 97.60%' },
+    { school: 'SVN Senior Secondary School – Matriculation (Class X)', right: '2022 | 93.67%' }
+  ]
+};

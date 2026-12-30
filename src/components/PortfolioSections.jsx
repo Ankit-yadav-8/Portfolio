@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   CORE_STRENGTHS,
   EXPERIENCE_ROLES,
+  RESUME_DATA,
   SKILLS_CATEGORIES
 } from '../data/portfolioData';
 import { audioEngine } from '../utils/audioEngine';
@@ -764,6 +765,149 @@ export function ContactSection({ onReplayOpening }) {
   );
 }
 
+export function ResumeSheetContent() {
+  return (
+    <div className="resume-sheet">
+      <div className="rs-head-center">
+        <h2>{RESUME_DATA.name}</h2>
+        <div className="rs-sub">{RESUME_DATA.institution}</div>
+        <div className="rs-headline">{RESUME_DATA.headline}</div>
+        <div className="rs-contacts">{RESUME_DATA.contactLine}</div>
+      </div>
+
+      <h4 className="rs-sec-title">SUMMARY</h4>
+      <p className="rs-summary">{RESUME_DATA.summary}</p>
+
+      <h4 className="rs-sec-title">TECHNICAL SKILLS</h4>
+      <div className="rs-skills-table">
+        {RESUME_DATA.technicalSkills.map((row) => (
+          <div key={row.label} className="rs-skill-row">
+            <span className="rs-skill-lbl">{row.label}:</span>
+            <span className="rs-skill-val">{row.value}</span>
+          </div>
+        ))}
+      </div>
+
+      <h4 className="rs-sec-title">EXPERIENCE</h4>
+      {RESUME_DATA.experience.map((item) => (
+        <div key={item.title} className="rs-entry">
+          <div className="rs-entry-head">
+            <strong>{item.title}</strong>
+            <span className="rs-entry-date">{item.period}</span>
+          </div>
+          <ul className="rs-bullets">
+            {item.bullets.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <h4 className="rs-sec-title">PROJECTS</h4>
+      {RESUME_DATA.projects.map((item) => (
+        <div key={item.title} className="rs-entry">
+          <div className="rs-entry-head">
+            <strong>{item.title}</strong>
+            <span className="rs-entry-date">{item.period}</span>
+          </div>
+          <ul className="rs-bullets">
+            {item.bullets.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <h4 className="rs-sec-title">POSITIONS OF RESPONSIBILITY</h4>
+      {RESUME_DATA.responsibilities.map((item) => (
+        <div key={item.title} className="rs-entry">
+          <div className="rs-entry-head">
+            <strong>{item.title}</strong>
+            <span className="rs-entry-date">{item.period}</span>
+          </div>
+          <ul className="rs-bullets">
+            {item.bullets.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <h4 className="rs-sec-title">ACHIEVEMENTS</h4>
+      <ul className="rs-bullets">
+        {RESUME_DATA.achievements.map((ach) => (
+          <li key={ach}>{ach}</li>
+        ))}
+      </ul>
+
+      <h4 className="rs-sec-title">EDUCATION</h4>
+      {RESUME_DATA.education.map((edu) => (
+        <div key={edu.school} className="rs-edu-row">
+          <span>{edu.school}</span>
+          <strong>{edu.right}</strong>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function ResumeSection({ onOpenModal }) {
+  return (
+    <>
+      <div className="section-header-center">
+        <div className="header-pill">
+          <span className="pill-ico">📄</span>
+          <span>CURRICULUM VITAE • CHAPTER 06</span>
+        </div>
+        <h2 className="section-heading">
+          Official <span className="highlight-burgundy">Resume</span>
+        </h2>
+        <p className="section-subtext">
+          Full-Stack Developer, Founder &amp; IIT Roorkee Engineer — inspect inline or download the 1-page PDF.
+        </p>
+      </div>
+
+      <div className="resume-section-toolbar">
+        <a
+          href={RESUME_DATA.pdfPath}
+          download={RESUME_DATA.pdfFilename}
+          className="btn-primary-glow"
+          id="downloadResumePdfBtn"
+          onClick={() => audioEngine.playClick()}
+        >
+          <span>⬇ Download Resume PDF</span>
+        </a>
+        <button
+          type="button"
+          className="btn-cinematic-glass"
+          onClick={() => {
+            audioEngine.playClick();
+            window.print();
+          }}
+        >
+          <span>🖨 Print Page</span>
+        </button>
+        {onOpenModal && (
+          <button
+            type="button"
+            className="btn-cinematic-glass"
+            onClick={() => {
+              audioEngine.playClick();
+              onOpenModal();
+            }}
+          >
+            <span>⛶ Quick View Modal</span>
+          </button>
+        )}
+      </div>
+
+      <div className="resume-section-paper">
+        <ResumeSheetContent />
+      </div>
+    </>
+  );
+}
+
 export function ResumeModal({ isOpen, onClose }) {
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -787,83 +931,27 @@ export function ResumeModal({ isOpen, onClose }) {
         </button>
         <div className="resume-modal-top">
           <h3>Ankit Kumar — Curriculum Vitae</h3>
-          <button
-            type="button"
-            className="btn-primary-glow btn-sm"
-            id="printResumeBtn"
-            onClick={() => window.print()}
-          >
-            Print / Save PDF
-          </button>
-        </div>
-        <div className="resume-sheet">
-          <h2>Ankit Kumar</h2>
-          <div className="rs-sub">IIT-ROORKEE · B.Tech, Electrical Engineering</div>
-          <div className="rs-contacts">
-            Alwar, Rajasthan, 301713 • ankityadav08022008@gmail.com • +918118826194
+          <div className="resume-modal-actions">
+            <a
+              href={RESUME_DATA.pdfPath}
+              download={RESUME_DATA.pdfFilename}
+              className="btn-primary-glow btn-sm"
+              id="modalDownloadPdfBtn"
+              onClick={() => audioEngine.playClick()}
+            >
+              ⬇ Download PDF
+            </a>
+            <button
+              type="button"
+              className="hw-ctrl-btn"
+              id="printResumeBtn"
+              onClick={() => window.print()}
+            >
+              Print
+            </button>
           </div>
-          <hr className="rs-divider" />
-          <h4>ACHIEVEMENTS</h4>
-          <p>
-            <strong>🥇 1st Position Winner | Socithon 2026</strong> (IIT Roorkee NSS × ElevenLabs × OSEN × Craftora) —
-            E-Waste Management Platform &amp; Circular Economy Solution.
-          </p>
-          <p>
-            <strong>⚡ JEE Advanced 2024 — AIR 4846</strong> — Secured B.Tech in Electrical Engineering at IIT Roorkee.
-          </p>
-          <p>
-            <strong>🏆 Best Core Executive Award | Cognizance, IIT Roorkee</strong> (50,000+ users web operations,
-            5,000+ logistics).
-          </p>
-          <hr className="rs-divider" />
-          <h4>EXPERIENCE</h4>
-          <p>
-            <strong>Founder &amp; CTO | Campus Point (2026):</strong> Technical roadmap, JEE rank predictor, college
-            profiling.
-          </p>
-          <p>
-            <strong>Web Development Manager | Think India Club (Aug 2025–Current):</strong> Real-time event CMS,
-            registration pipelines, team mentorship.
-          </p>
-          <p>
-            <strong>Senior Executive | Cognizance (Aug 2026–Current):</strong> Web operations for 50,000+ users with
-            zero downtime.
-          </p>
-          <p>
-            <strong>Wellness Secretary | Ravindra Bhawan (Oct 2026–Current):</strong> Welfare &amp; events for 484 hostel
-            residents.
-          </p>
-          <hr className="rs-divider" />
-          <h4>PROJECTS</h4>
-          <p>
-            <strong>E-Waste Management Platform:</strong> ElevenLabs voice AI integration, reverse logistics, and
-            carbon-offset rewards.
-          </p>
-          <p>
-            <strong>Campus Point:</strong> Higher-ed platform, JEE rank predictor algorithms, real-time alerts.
-          </p>
-          <p>
-            <strong>Cognizance Festival Platform:</strong> High-concurrency festival architecture (50k+ attendees, 0
-            downtime).
-          </p>
-          <p>
-            <strong>Think India Portal:</strong> Dynamic club CMS &amp; interactive executive directory.
-          </p>
-          <p>
-            <strong>24KMedia Platform:</strong> CTO &amp; AI analytics infrastructure for creator marketing.
-          </p>
-          <p>
-            <strong>Appetizer App:</strong> Campus food discovery &amp; ordering application for IIT Roorkee.
-          </p>
-          <hr className="rs-divider" />
-          <h4>EDUCATION</h4>
-          <p>
-            <strong>Class 12th:</strong> 97.60% | Swami Vivekanand Sr. Sec. School (2023–2024)
-          </p>
-          <p>
-            <strong>Class 10th:</strong> 93.67% | Swami Vivekanand Sr. Sec. School (2021–2022)
-          </p>
         </div>
+        <ResumeSheetContent />
       </div>
     </div>
   );
