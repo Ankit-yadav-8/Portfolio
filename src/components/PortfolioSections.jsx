@@ -593,18 +593,60 @@ export function TerminalConsole({ onOpenProject }) {
 
 export function ContactSection({ onReplayOpening }) {
   const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '' });
-  const [feedback, setFeedback] = useState('');
+  const [feedback, setFeedback] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const senderName = formState.name.trim();
+    const senderEmail = formState.email.trim();
+    const cleanSubject = formState.subject.trim() || `Portfolio Inquiry from ${senderName}`;
+    const formattedBody = [
+      'Hello Ankit,',
+      '',
+      formState.message.trim(),
+      '',
+      '---',
+      `From: ${senderName} (${senderEmail})`,
+      'Sent via Ankit Kumar Portfolio'
+    ].join('\n');
+
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=ankityadav08022008@gmail.com&su=${encodeURIComponent(
+      cleanSubject
+    )}&body=${encodeURIComponent(formattedBody)}`;
+    const mailtoUrl = `mailto:ankityadav08022008@gmail.com?subject=${encodeURIComponent(
+      cleanSubject
+    )}&body=${encodeURIComponent(formattedBody)}`;
+
     audioEngine.playSuccessChime();
-    setFeedback(`✓ Thank you, ${formState.name}! Opening email client to send message...`);
-    const mailtoLink = `mailto:ankityadav08022008@gmail.com?subject=${encodeURIComponent(
-      formState.subject
-    )}&body=${encodeURIComponent(`From: ${formState.name} (${formState.email})\n\n${formState.message}`)}`;
-    setTimeout(() => {
-      window.location.href = mailtoLink;
-    }, 650);
+
+    // Open pre-filled Gmail compose immediately inside user click gesture (no manual typing needed)
+    const opened = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) {
+      window.location.href = mailtoUrl;
+    }
+
+    // Also deliver asynchronously to ankityadav08022008@gmail.com via FormSubmit AJAX
+    fetch('https://formsubmit.co/ajax/ankityadav08022008@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({
+        name: senderName,
+        email: senderEmail,
+        subject: cleanSubject,
+        message: formState.message.trim(),
+        _replyto: senderEmail,
+        _subject: `[Portfolio] ${cleanSubject}`
+      })
+    }).catch(() => {});
+
+    setFeedback({
+      name: senderName,
+      gmailUrl,
+      mailtoUrl
+    });
     setFormState({ name: '', email: '', subject: '', message: '' });
   };
 
@@ -625,7 +667,7 @@ export function ContactSection({ onReplayOpening }) {
 
       <div className="contact-grid-duo">
         <div className="contact-cards-col">
-          <a href="mailto:ankit_k1@ee.iitr.ac.in" className="direct-link-card">
+          <a href="mailto:ankityadav08022008@gmail.com" className="direct-link-card" id="directEmailCard">
             <div className="dlc-icon">
               <svg viewBox="0 0 24 24">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -633,8 +675,8 @@ export function ContactSection({ onReplayOpening }) {
               </svg>
             </div>
             <div className="dlc-info">
-              <span className="dlc-lbl">Institute Email (IIT Roorkee)</span>
-              <span className="dlc-val">ankit_k1@ee.iitr.ac.in</span>
+              <span className="dlc-lbl">Email Address</span>
+              <span className="dlc-val">ankityadav08022008@gmail.com</span>
             </div>
             <svg className="dlc-arrow" viewBox="0 0 20 20">
               <path d="M5 10h10M11 6l4 4-4 4" />
@@ -746,7 +788,22 @@ export function ContactSection({ onReplayOpening }) {
                 <path d="M5 10h10M11 6l4 4-4 4" />
               </svg>
             </button>
-            {feedback && <div className="form-feedback">{feedback}</div>}
+            {feedback && (
+              <div className="form-feedback">
+                <div>
+                  ✓ Ready for <strong>{feedback.name}</strong>! Your pre-written email to{' '}
+                  <strong>ankityadav08022008@gmail.com</strong> opened — just click Send.
+                </div>
+                <div className="feedback-actions">
+                  <a href={feedback.gmailUrl} target="_blank" rel="noreferrer" className="hw-ctrl-btn">
+                    Open Pre-Filled Gmail ↗
+                  </a>
+                  <a href={feedback.mailtoUrl} className="hw-ctrl-btn">
+                    Default Mail App ↗
+                  </a>
+                </div>
+              </div>
+            )}
           </form>
 
           {onReplayOpening && (
