@@ -1,0 +1,547 @@
+/**
+ * Complete Portfolio Content & Web Series Episode Registry for Ankit Kumar
+ */
+
+export const NAV_SECTIONS = [
+  { id: 'hero', label: 'Home', tag: 'Premiere (4 Windows)' },
+  { id: 'achievements', label: 'Accolades', tag: 'Socithon #1 & JEE AIR 4846' },
+  { id: 'projects', label: 'Projects', tag: '4-Door Episode Vaults' },
+  { id: 'experience', label: 'Experience', tag: 'Production Credits' },
+  { id: 'skills', label: 'Skills', tag: 'Technical Arsenal' },
+  { id: 'about', label: 'About', tag: 'Origin Story & IITR' },
+  { id: 'terminal-section', label: 'Console', tag: 'Director Terminal' },
+  { id: 'contact', label: 'Contact', tag: "Let's Talk" }
+];
+
+export const HERO_WINDOWS = [
+  {
+    id: 0,
+    tabIndex: '01',
+    tabName: 'Pilot • Ankit',
+    episodeKicker: 'EPISODE 00 • PILOT PREMIERE',
+    title: 'Ankit Kumar',
+    subtitle: 'Electrical Engineering Student at IIT Roorkee',
+    roleLine: 'Full-Stack Developer | Founder & CTO at Campus Point',
+    description:
+      'Building scalable products, engineering innovative systems, and creating technology that makes an impact — presented as an interactive 3D glassmorphic web series.'
+  },
+  {
+    id: 1,
+    tabIndex: '02',
+    tabName: 'Campus Point',
+    episodeKicker: 'EPISODE 01 • FOUNDER & CTO SPOTLIGHT',
+    titleHighlight: 'Intelligence',
+    titlePrefix: 'Campus Point ',
+    description:
+      'Founded and engineered an end-to-end Higher-Ed & JEE Rank Prediction platform helping thousands of engineering aspirants navigate JoSAA & CSAB counselling with precision algorithms.',
+    metrics: [
+      { value: '100+', label: 'IITs / NITs Indexed' },
+      { value: '5+ Yrs', label: 'Cutoff Engine' },
+      { value: 'Live', label: 'Admission Alerts' }
+    ],
+    previewHeader: 'PRODUCTION ARCHITECTURE',
+    previewYear: '2026',
+    previewTitle: 'Algorithmic Rank & Counselling Engine',
+    previewBullets: [
+      'Real-time JoSAA & CSAB choice-filling simulator',
+      'MongoDB + Express.js multi-tier branch cutoff indexer',
+      'Automated push & SMS admission deadline alerts'
+    ],
+    previewStack: ['Node.js', 'MongoDB', 'Express.js', 'React'],
+    projectKey: 'campuspoint',
+    ctaLabel: '▶ Open Project 4 Doors',
+    secondaryHref: '#projects',
+    secondaryLabel: 'All Episodes'
+  },
+  {
+    id: 2,
+    tabIndex: '03',
+    tabName: 'Socithon #1',
+    episodeKicker: 'EPISODE 02 • NATIONAL HACKATHON CHAMPION',
+    titlePrefix: 'Socithon ',
+    titleHighlight: '1st Position',
+    description:
+      'Secured First Position nationwide at IIT Roorkee NSS × ElevenLabs × OSEN × Craftora Socithon 2026 by engineering an AI Voice-guided E-Waste Circular Economy Platform.',
+    metrics: [
+      { value: '#1', label: 'Grand Winner' },
+      { value: 'AI Voice', label: 'ElevenLabs API' },
+      { value: '100%', label: 'Demo Execution' }
+    ],
+    previewHeader: 'IITR NSS × ELEVENLABS',
+    previewYear: 'WINNER 2026',
+    previewTitle: 'Eco-Loop Circular Reverse Logistics',
+    previewBullets: [
+      'Multilingual conversational AI scrap classification',
+      'Dynamic pickup routing to verified government recyclers',
+      'Tokenized green carbon credits incentivization ledger'
+    ],
+    previewStack: ['Node.js', 'ElevenLabs', 'Reverse Logistics', 'REST'],
+    projectKey: 'ewaste',
+    ctaLabel: '▶ Inspect Winning Doors',
+    secondaryHref: '#achievements',
+    secondaryLabel: 'View Accolades'
+  },
+  {
+    id: 3,
+    tabIndex: '04',
+    tabName: '50K & AIR 4846',
+    episodeKicker: 'EPISODE 03 • HIGH-CONCURRENCY & IITR EXCELLENCE',
+    titlePrefix: '50,000+ Users ',
+    titleHighlight: 'Zero Downtime',
+    description:
+      "Orchestrated web operations for Asia's 2nd largest tech fest (Cognizance, IIT Roorkee), secured JEE Advanced AIR 4846, and serve 484 hostel residents as Wellness Secretary.",
+    metrics: [
+      { value: '50,000+', label: 'Fest Traffic' },
+      { value: 'AIR 4846', label: 'JEE Adv 2024' },
+      { value: '97.6%', label: 'Class 12th' }
+    ],
+    previewHeader: 'SYSTEM RELIABILITY',
+    previewYear: 'IIT ROORKEE',
+    previewTitle: 'Cognizance • Think India • Hostel Welfare',
+    previewBullets: [
+      '50,000+ concurrent attendees & 5,000+ national participants',
+      'Think India Club Web Manager & Faculty Citation',
+      'Ravindra Bhawan Wellness Secretary for 484 residents'
+    ],
+    previewStack: ['High Concurrency', 'Caching', 'CMS', 'Leadership'],
+    projectKey: 'cognizance',
+    ctaLabel: '▶ Enter Ops Chamber',
+    secondaryHref: '#experience',
+    secondaryLabel: 'View Credits'
+  }
+];
+
+export const PROJECTS_LIST = [
+  {
+    key: 'ewaste',
+    domId: 'project-ewaste',
+    epCode: 'S02·E01',
+    doorNum: '01',
+    doorTagRight: '🏆 #1',
+    doorTagLeft: 'Node · ElevenLabs',
+    enterTitle: 'Eco-Loop Architecture',
+    enterSubtitle: 'Opening Voice AI & Reverse Logistics Chamber...',
+    category: 'winner fullstack',
+    badgeType: 'burgundy',
+    badgeText: '🥇 1st Place Socithon Winner',
+    statusText: 'Production',
+    title: 'E-Waste Management Platform & Eco-Loop',
+    snippet:
+      'Circular economy digital platform integrating ElevenLabs AI voice, dynamic pickup routing, and carbon-offset credits.',
+    stack: ['Node.js', 'Express', 'ElevenLabs API', 'REST'],
+    deepDive: {
+      title: 'Socithon — E-Waste Management & Circular Economy Platform',
+      badge: '🥇 1st Position Grand Winner • National Socithon 2026',
+      lead: 'End-to-end circular economy digital platform integrating ElevenLabs conversational AI voice, dynamic pickup routing, and carbon-offset rewards to systematically solve urban electronic waste disposal.',
+      metrics: [
+        { num: '#1 Winner', lbl: 'National Hackathon' },
+        { num: 'ElevenLabs', lbl: 'AI Voice Partner' },
+        { num: '100% Zero-Loss', lbl: 'Traceability Flow' }
+      ],
+      pillars: [
+        {
+          title: 'ElevenLabs AI Multilingual Voice Guidance',
+          desc: 'Integrated ElevenLabs conversational voice agents allowing citizens from any linguistic background to voice-describe broken electronics and receive immediate classification, hazard ratings, and disposal procedures.'
+        },
+        {
+          title: 'Algorithmic Reverse Logistics',
+          desc: 'Clustering algorithms group nearby disposal requests to optimize municipal pickup paths, routing items directly to verified government recyclers and authorized dismantlers.'
+        },
+        {
+          title: 'Tokenized Green Credits & Incentivization',
+          desc: 'Gamified reward ledger calculating verified kilograms recycled into redeemable carbon credits, discounts on sustainable electronics, and certificates.'
+        }
+      ],
+      fullStack: ['Node.js', 'Express.js', 'ElevenLabs API', 'Web Audio API', 'Reverse Logistics', 'REST APIs', 'Sustainability']
+    }
+  },
+  {
+    key: 'campuspoint',
+    domId: 'project-campuspoint',
+    epCode: 'S02·E02',
+    doorNum: '02',
+    doorTagRight: 'CTO',
+    doorTagLeft: 'Node · MongoDB',
+    enterTitle: 'Campus Point Core',
+    enterSubtitle: 'Opening JEE Rank Predictor Vault...',
+    category: 'fullstack',
+    badgeType: 'silver',
+    badgeText: 'Founder & CTO Platform',
+    statusText: 'Live Platform',
+    title: 'Campus Point — Higher Ed & JEE Intelligence',
+    snippet:
+      'Admission platform serving aspirants with algorithmic JEE rank prediction, college cutoffs, and counselling simulators.',
+    stack: ['Node.js', 'MongoDB', 'Express.js', 'Algorithms'],
+    deepDive: {
+      title: 'Campus Point — Higher Education & JEE Intelligence',
+      badge: 'Founder & CTO • Production Scale Platform',
+      lead: 'All-in-one scalable portal empowering thousands of engineering aspirants with algorithmic rank prediction, JoSAA/CSAB counselling simulators, and real-time alerts.',
+      metrics: [
+        { num: '100+ Colleges', lbl: 'Cataloged' },
+        { num: 'Real-Time', lbl: 'Alert Pipeline' },
+        { num: 'Scalable', lbl: 'Node.js Backend' }
+      ],
+      pillars: [
+        {
+          title: 'Algorithmic Rank & Cutoff Engine',
+          desc: 'Dynamic indexing of 5+ years of JoSAA, CSAB, and state counselling closing ranks across 100+ IITs, NITs, and IIITs.'
+        },
+        {
+          title: 'Counselling Decision Simulator',
+          desc: 'Calculates personalized choice-filling strategies based on aspirant rank, home-state quota, category, and preferred branches.'
+        },
+        {
+          title: 'Automated Admission Alerts',
+          desc: 'Web push notifications and SMS gateways providing real-time alerts on registration windows and document verification deadlines.'
+        }
+      ],
+      fullStack: ['Node.js', 'MongoDB', 'Express.js', 'React.js', 'REST APIs', 'Algorithms']
+    }
+  },
+  {
+    key: 'cognizance',
+    domId: 'project-cognizance',
+    epCode: 'S02·E03',
+    doorNum: '03',
+    doorTagRight: '50K+',
+    doorTagLeft: 'High Concurrency',
+    enterTitle: 'Cognizance 50K Ops',
+    enterSubtitle: 'Opening Zero-Downtime Web Infrastructure...',
+    category: 'campus',
+    badgeType: 'silver',
+    badgeText: '50,000+ Concurrent Visitors',
+    statusText: 'Zero Downtime',
+    title: 'Cognizance Official Festival Web Platform',
+    snippet:
+      "High-concurrency architecture serving 50,000+ attendees for Asia's 2nd largest tech festival with zero downtime.",
+    stack: ['Web Ops', 'Caching', 'Payment Routing', 'Node.js'],
+    deepDive: {
+      title: 'Cognizance Official Festival Web Platform',
+      badge: '50,000+ Concurrent Visitors • Zero Downtime',
+      lead: "Mission-critical web infrastructure built for Asia's 2nd largest technical festival at IIT Roorkee, handling heavy surges of registrations, workshop enrollments, and payment routing.",
+      metrics: [
+        { num: '50,000+', lbl: 'Users Handled' },
+        { num: '5,000+', lbl: 'Participants Managed' },
+        { num: '0.00%', lbl: 'Downtime Recorded' }
+      ],
+      pillars: [
+        {
+          title: 'High Concurrency Architecture',
+          desc: 'Distributed Node.js microservices with Redis caching layers ensuring instantaneous page loads and zero server crashes during peak registration rush.'
+        },
+        {
+          title: 'Secure Payment & Registration Pipelines',
+          desc: 'Bulletproof payment webhook verification, automated participant ticket generation, and team registration management for 5,000+ participants.'
+        },
+        {
+          title: 'Live Event Roster & Scoreboards',
+          desc: 'Low-latency updates for hackathons, guest lectures, robotics competitions, and esports matches.'
+        }
+      ],
+      fullStack: ['Web Architecture', 'High Concurrency', 'Node.js', 'Payment Routing', 'Caching', 'Scalability']
+    }
+  },
+  {
+    key: 'thinkindia',
+    domId: 'project-thinkindia',
+    epCode: 'S02·E04',
+    doorNum: '04',
+    doorTagRight: 'CMS',
+    doorTagLeft: 'Node · Express',
+    enterTitle: 'Think India Ecosystem',
+    enterSubtitle: 'Opening Dynamic CMS Chamber...',
+    category: 'fullstack campus',
+    badgeType: 'burgundy',
+    badgeText: 'Web Development Manager',
+    statusText: 'Deployed',
+    title: 'Think India Club Official Portal',
+    snippet:
+      'Dynamic web ecosystem for Think India IIT Roorkee featuring live event schedules, directories, and student RSVPs.',
+    stack: ['Node.js', 'Express', 'Responsive UI', 'CMS'],
+    deepDive: {
+      title: 'Think India Club Official Web Platform',
+      badge: 'Web Development Manager • Concept to Deployment',
+      lead: 'Dynamic digital front door for Think India IIT Roorkee, providing live campus event schedules, executive directories, and high-conversion registration pipelines.',
+      metrics: [
+        { num: '100%', lbl: 'Custom CMS' },
+        { num: 'Zero-Lag', lbl: 'Responsive UI' },
+        { num: 'Citation', lbl: 'Awarded Leadership' }
+      ],
+      pillars: [
+        {
+          title: 'Dynamic Content Management',
+          desc: 'Custom headless publishing flow allowing non-technical club executives to push live event updates, press notes, and photo galleries without redeployment.'
+        },
+        {
+          title: 'Smooth Registration Pipeline',
+          desc: 'Single-click event signups integrated with IIT Roorkee student verification, lifting participant turnouts across campus symposiums.'
+        },
+        {
+          title: 'Executive & Alumni Directory',
+          desc: 'Interactive visual directory of current leadership councils and alumni mentors across national sectors.'
+        }
+      ],
+      fullStack: ['Node.js', 'Express', 'Responsive UI', 'CMS Architecture', 'REST APIs']
+    }
+  },
+  {
+    key: '24kmedia',
+    domId: 'project-24kmedia',
+    epCode: 'S02·E05',
+    doorNum: '05',
+    doorTagRight: 'AI',
+    doorTagLeft: 'Data Pipelines',
+    enterTitle: '24KMedia Intelligence',
+    enterSubtitle: 'Opening AI ROI Forecasting Chamber...',
+    category: 'fullstack',
+    badgeType: 'silver',
+    badgeText: 'CTO & Web/AI Analytics',
+    statusText: 'Enterprise',
+    title: '24KMedia — Creator Intelligence Engine',
+    snippet:
+      'AI-driven performance analytics engine optimizing campaign workflows, ingestion pipelines, and ROI forecasting.',
+    stack: ['AI Analytics', 'Pipelines', 'Node.js', 'REST APIs'],
+    deepDive: {
+      title: '24KMedia — Creator Intelligence & Performance Engine',
+      badge: 'CTO & Web/AI Analytics Infrastructure',
+      lead: 'Technical infrastructure and AI-driven performance analytics engine for 24KMedia, optimizing campaign workflows, ROI forecasting, and analytics for creators.',
+      metrics: [
+        { num: 'Real-Time', lbl: 'Data Ingestion' },
+        { num: 'AI Insights', lbl: 'Predictive Models' },
+        { num: 'Enterprise', lbl: 'Grade Dashboards' }
+      ],
+      pillars: [
+        {
+          title: 'Multi-Platform Data Ingestion',
+          desc: 'Automated data connectors polling social metrics, engagement velocity, and retention trends across multiple digital channels.'
+        },
+        {
+          title: 'AI Campaign ROI Forecasting',
+          desc: 'Predictive modules correlating audience demographics with brand niches to maximize advertiser return-on-ad-spend.'
+        },
+        {
+          title: 'Real-Time Creator Dashboards',
+          desc: 'Clean, customizable data visualizers providing talent managers and creators with live insights.'
+        }
+      ],
+      fullStack: ['AI Analytics', 'Data Pipelines', 'Node.js', 'REST APIs', 'Predictive Modeling']
+    }
+  },
+  {
+    key: 'appetizer',
+    domId: 'project-appetizer',
+    epCode: 'S02·E06',
+    doorNum: '06',
+    doorTagRight: 'IITR',
+    doorTagLeft: 'Mobile First',
+    enterTitle: 'Appetizer Campus App',
+    enterSubtitle: 'Opening Live Canteen Menu Engine...',
+    category: 'campus fullstack',
+    badgeType: 'burgundy',
+    badgeText: 'Chief Developer • IITR',
+    statusText: 'Campus Deployed',
+    title: 'Appetizer App — Campus Food Discovery',
+    snippet:
+      'Official campus food discovery and canteen management platform for IIT Roorkee with live stock sync and auth.',
+    stack: ['Mobile-First', 'Node.js', 'Auth', 'Campus Tech'],
+    deepDive: {
+      title: 'Appetizer App — Campus Food Discovery Platform',
+      badge: 'Chief Developer • Deployed at IIT Roorkee',
+      lead: 'Official food discovery and canteen management platform architected for IIT Roorkee students and staff with real-time menu updates, vendor sync, and authentication.',
+      metrics: [
+        { num: 'Campus Deployed', lbl: 'IIT Roorkee' },
+        { num: '<1.2s', lbl: 'Page Load' },
+        { num: '100%', lbl: 'Mobile Optimized' }
+      ],
+      pillars: [
+        {
+          title: 'Live Menu & Inventory Sync',
+          desc: 'Instant sync of daily canteen menus, out-of-stock indicators, and meal-hour schedules across multiple campus eateries.'
+        },
+        {
+          title: 'Campus Authentication',
+          desc: 'Lightweight login flow verified against campus student credentials for seamless order placement.'
+        },
+        {
+          title: 'Mobile-First Performance',
+          desc: 'Ultra-lightweight frontend assets designed for lightning-fast loads even on congested campus Wi-Fi networks.'
+        }
+      ],
+      fullStack: ['Mobile-First', 'Node.js', 'Auth Pipelines', 'Campus Tech', 'REST APIs']
+    }
+  }
+];
+
+export const EXPERIENCE_ROLES = [
+  {
+    role: 'Founder & CTO',
+    period: '2026',
+    dotClass: 'burgundy',
+    org: 'Campus Point',
+    bullets: [
+      {
+        lead: 'Platform Leadership:',
+        text: 'Founded Campus Point and took end-to-end ownership of technical roadmap, engineering architecture, and engineering team direction.'
+      },
+      {
+        lead: 'Full-Stack Development:',
+        text: 'Built scalable platform with college profiles, JEE rank-predictor algorithms, interactive counselling guides, and real-time admission notifications.'
+      }
+    ]
+  },
+  {
+    role: 'Web Development Manager',
+    period: 'Aug 2025 — Current',
+    dotClass: 'silver',
+    org: 'Think India Club, IIT Roorkee',
+    bullets: [
+      {
+        lead: 'Dynamic Functionality:',
+        text: 'Developed real-time event updates, interactive registration portals, and structured content management modules for campus initiatives.'
+      },
+      {
+        lead: 'Collaboration & Mentorship:',
+        text: 'Collaborated with design and editorial teams to align digital assets with club vision while mentoring junior web developers.'
+      }
+    ]
+  },
+  {
+    role: 'Senior Executive (Web Operations)',
+    period: 'Aug 2026 — Current',
+    dotClass: 'burgundy',
+    org: 'Cognizance, IIT Roorkee',
+    bullets: [
+      {
+        lead: 'Event Management:',
+        text: 'Coordinated logistics for over 5,000+ internal and external student participants during Cognizance, IIT Roorkee.'
+      },
+      {
+        lead: 'Web Operations:',
+        text: 'Led strategic planning and structural layout for official festival web infrastructure handling 50,000+ users with zero downtime.'
+      }
+    ]
+  },
+  {
+    role: 'Wellness Secretary',
+    period: 'Oct 2026 — Current',
+    dotClass: 'silver',
+    org: 'Ravindra Bhawan, IIT Roorkee',
+    bullets: [
+      {
+        lead: 'Resident Welfare:',
+        text: 'Led wellness and mental health initiatives for 484 hostel residents, fostering a supportive environment and promptly addressing resident concerns.'
+      },
+      {
+        lead: 'Event Logistics:',
+        text: 'Planned and executed hostel community events coordinating logistics and maximizing resident engagement.'
+      }
+    ]
+  },
+  {
+    role: 'Executive Member',
+    period: 'Sep 2026 — Current',
+    dotClass: 'silver',
+    org: 'SMP Club, IIT Roorkee',
+    bullets: [
+      {
+        lead: '',
+        text: 'Contributed to the planning, strategic outreach, and seamless execution of club activities and mentorship sessions as an executive member.'
+      }
+    ]
+  },
+  {
+    role: 'NSS Member',
+    period: 'Jul 2026 — Current',
+    dotClass: 'burgundy',
+    org: 'National Service Scheme (NSS), IIT Roorkee',
+    bullets: [
+      {
+        lead: '',
+        text: 'Participated in social volunteering, rural outreach, and sustainability campaigns. Co-engineered the 1st-prize-winning E-Waste Socithon initiative.'
+      }
+    ]
+  }
+];
+
+export const SKILLS_CATEGORIES = [
+  {
+    icon: '⚡',
+    title: 'Languages',
+    items: [
+      {
+        name: 'JavaScript (ES6+)',
+        desc: 'Modern asynchronous programming, event-driven paradigms, DOM architecture, and full-stack runtime mechanics.'
+      },
+      {
+        name: 'C++',
+        desc: 'Object-oriented programming, data structures & algorithms, memory efficiency, pointers, and problem solving.'
+      },
+      {
+        name: 'Python',
+        desc: 'Backend utility scripts, data pipelines, automation workflows, and rapid algorithmic prototyping.'
+      }
+    ]
+  },
+  {
+    icon: '🛠️',
+    title: 'Backend',
+    items: [
+      {
+        name: 'Node.js',
+        desc: 'Asynchronous event loops, microservices, and high-concurrency architectures serving 50,000+ users with zero downtime.'
+      },
+      {
+        name: 'Express.js',
+        desc: 'Modular REST routing, middleware pipelines, request validation, error-handling architectures, and API gateways.'
+      },
+      {
+        name: 'REST APIs',
+        desc: 'Contract-first API development, JSON serialization, JWT authentication, rate limiting, and third-party integrations.'
+      }
+    ]
+  },
+  {
+    icon: '🎨',
+    title: 'Frontend',
+    items: [
+      {
+        name: 'React.js',
+        desc: 'Component hierarchies, hooks, reactive state management, Three.js WebGL integration, and responsive client interfaces.'
+      },
+      {
+        name: 'HTML5 & CSS3',
+        desc: 'Semantic markup, Flexbox & CSS Grid layouts, 3D glassmorphism transforms, and mobile-first responsiveness.'
+      },
+      {
+        name: 'EJS',
+        desc: 'Dynamic server-side template rendering, view partials, and data-driven page composition for web portals.'
+      }
+    ]
+  },
+  {
+    icon: '🧠',
+    title: 'Tools & Methods',
+    items: [
+      {
+        name: 'Postman',
+        desc: 'Automated endpoint validation, environment variable management, API testing suites, and contract verification.'
+      },
+      {
+        name: 'Data Structures & Algorithms',
+        desc: 'Time and space complexity optimization, graph algorithms, dynamic programming, and scalable problem solving.'
+      },
+      {
+        name: 'Git & Linux',
+        desc: 'Version control workflows, collaborative branching, CI/CD hygiene, pull requests, and terminal environments.'
+      }
+    ]
+  }
+];
+
+export const CORE_STRENGTHS = [
+  '⚡ Full-Stack Development',
+  '🧩 Data Structures & Algorithms',
+  '💡 Complex Problem Solving',
+  '👥 Engineering Team Leadership',
+  '🚀 Product Thinking'
+];

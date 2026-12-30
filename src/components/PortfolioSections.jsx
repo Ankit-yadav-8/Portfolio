@@ -1,0 +1,814 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  CORE_STRENGTHS,
+  EXPERIENCE_ROLES,
+  SKILLS_CATEGORIES
+} from '../data/portfolioData';
+import { audioEngine } from '../utils/audioEngine';
+
+export function AchievementsSection() {
+  return (
+    <>
+      <div className="section-header-center">
+        <div className="header-pill">
+          <span className="pill-ico">🏆</span>
+          <span>SEASON ACCOLADES • CHAPTER 01</span>
+        </div>
+        <h2 className="section-heading">
+          Major <span className="highlight-burgundy">Achievements</span>
+        </h2>
+        <p className="section-subtext">
+          National hackathon victories, high-concurrency festival leadership, and academic distinction.
+        </p>
+      </div>
+
+      <div className="grand-spotlight-card" id="spotlight-socithon">
+        <div className="burgundy-top-border" />
+        <div className="spotlight-badge-row">
+          <div className="award-chip-burgundy">
+            <span className="award-emoji">🥇</span>
+            <span>1ST POSITION • GRAND WINNER</span>
+          </div>
+          <div className="award-partners-list">
+            <span>IIT Roorkee NSS</span>
+            <span>ElevenLabs</span>
+            <span>OSEN</span>
+            <span>Craftora</span>
+          </div>
+        </div>
+
+        <div className="spotlight-content-layout">
+          <div className="spotlight-left">
+            <h3 className="spotlight-title">
+              Socithon — E-Waste Management Smart Portal &amp; Circular Economy
+            </h3>
+            <p className="spotlight-lead">
+              Secured <strong>First Position</strong> in the premier national hackathon Socithon organized by{' '}
+              <strong>IIT Roorkee NSS</strong> in partnership with global conversational AI pioneer{' '}
+              <strong>ElevenLabs</strong>, <strong>OSEN</strong>, and <strong>Craftora</strong>.
+            </p>
+
+            <div className="spotlight-feature-bullets">
+              <div className="feature-bullet">
+                <span className="fb-icon">♻️</span>
+                <div className="fb-text">
+                  <strong>Circular Reverse Logistics:</strong> Built routing algorithms connecting consumers with
+                  certified drop-off collection hubs and government recyclers for systematic e-waste recovery.
+                </div>
+              </div>
+              <div className="feature-bullet">
+                <span className="fb-icon">🎙️</span>
+                <div className="fb-text">
+                  <strong>ElevenLabs AI Voice Integration:</strong> Integrated accessible multilingual conversational
+                  voice guidance to educate and navigate citizens through safe electronic scrap disposal.
+                </div>
+              </div>
+              <div className="feature-bullet">
+                <span className="fb-icon">🎯</span>
+                <div className="fb-text">
+                  <strong>Tokenized Green Credits:</strong> Created an incentivization ledger where consumers earn
+                  redeemable carbon-offset credits for every verified kilogram of e-waste recycled.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="spotlight-right">
+            <div className="podium-rank-card">
+              <div className="podium-number">#1</div>
+              <div className="podium-title">Overall Winner</div>
+              <div className="podium-sub">National Socithon 2026</div>
+            </div>
+            <div className="podium-mini-stats">
+              <div className="pms-card">
+                <span className="pms-num">100%</span>
+                <span className="pms-lbl">Demo Score</span>
+              </div>
+              <div className="pms-card">
+                <span className="pms-num">IITR NSS</span>
+                <span className="pms-lbl">Organizer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="honors-cards-grid">
+        <div className="honor-card honor-card-burgundy" id="card-jee">
+          <div className="honor-header">
+            <span className="honor-org honor-org-burgundy">⚡ National Engineering Entrance Examination</span>
+            <span className="honor-year">2024</span>
+          </div>
+          <h4 className="honor-name">JEE Advanced 2024 — AIR 4846</h4>
+          <p className="honor-desc">
+            Secured <strong>All India Rank (AIR) 4846</strong> in <strong>JEE Advanced 2024</strong> among over
+            250,000 top-qualifying engineering aspirants nationwide, earning admission into the prestigious{' '}
+            <strong>B.Tech in Electrical Engineering</strong> program at the{' '}
+            <strong>Indian Institute of Technology (IIT) Roorkee</strong>.
+          </p>
+          <div className="honor-pill burgundy-pill">AIR 4846 • Secured IIT Roorkee Electrical</div>
+        </div>
+
+        <div className="honor-card">
+          <div className="honor-header">
+            <span className="honor-org">Board Examinations</span>
+            <span className="honor-year">Academic Distinction</span>
+          </div>
+          <h4 className="honor-name">Class 12th: 97.60% | Class 10th: 93.67%</h4>
+          <p className="honor-desc">
+            Achieved top 0.1% academic rank at Swami Vivekanand Senior Secondary School (Alwar, Rajasthan) with{' '}
+            <strong>97.60% aggregate</strong> in Class 12th Board examinations and <strong>93.67% aggregate</strong>{' '}
+            in Class 10th.
+          </p>
+          <div className="honor-pill">Top 0.1% Academic Percentile</div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function ExperienceSection() {
+  return (
+    <>
+      <div className="section-header-center">
+        <div className="header-pill">
+          <span className="pill-ico">🎬</span>
+          <span>PRODUCTION CREDITS • SEASON ARCS</span>
+        </div>
+        <h2 className="section-heading">
+          Leadership &amp; <span className="highlight-burgundy">Experience</span>
+        </h2>
+        <p className="section-subtext">
+          Technical ownership, student welfare, and large-scale operations at IIT Roorkee.
+        </p>
+      </div>
+
+      <div className="timeline-wrapper">
+        {EXPERIENCE_ROLES.map((item) => (
+          <div key={item.org + item.role} className="timeline-row">
+            <div className="tl-left">
+              <span className="tl-role">{item.role}</span>
+              <span className="tl-period">{item.period}</span>
+            </div>
+            <div className="tl-center">
+              <div className={`tl-dot ${item.dotClass}`} />
+            </div>
+            <div className="tl-right">
+              <h3 className="tl-org">{item.org}</h3>
+              <ul className="tl-list">
+                {item.bullets.map((b) => (
+                  <li key={b.text}>
+                    {b.lead ? <strong>{b.lead} </strong> : null}
+                    {b.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function SkillsSection() {
+  return (
+    <>
+      <div className="section-header-center">
+        <div className="header-pill">
+          <span className="pill-ico">⚙️</span>
+          <span>TECHNICAL ARSENAL • CHAPTER 04</span>
+        </div>
+        <h2 className="section-heading">
+          Skills &amp; <span className="highlight-silver">Competencies</span>
+        </h2>
+        <p className="section-subtext">The languages, architectures, and engineering tools powering every episode.</p>
+      </div>
+
+      <div className="skills-grid-quad">
+        {SKILLS_CATEGORIES.map((cat) => (
+          <div key={cat.title} className="skill-card">
+            <div className="sc-head">
+              <span className="sc-icon">{cat.icon}</span>
+              <h4>{cat.title}</h4>
+            </div>
+            <div className="skill-desc-list">
+              {cat.items.map((skill) => (
+                <div key={skill.name} className="skill-desc-item">
+                  <div className="sdi-header">
+                    <span className="sdi-bullet" />
+                    <span className="sdi-name">{skill.name}</span>
+                  </div>
+                  <p className="sdi-desc">{skill.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="core-strengths-container">
+        <div className="cs-label-badge">
+          <span className="cs-badge-dot" />
+          <span>CORE STRENGTHS</span>
+        </div>
+        <div className="core-strengths-strip">
+          {CORE_STRENGTHS.map((str) => (
+            <div key={str} className="css-pill">
+              <span>{str}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function AboutSection() {
+  return (
+    <>
+      <div className="section-header-center">
+        <div className="header-pill">
+          <span className="pill-ico">🎓</span>
+          <span>ORIGIN STORY • CHAPTER 05</span>
+        </div>
+        <h2 className="section-heading">
+          About <span className="highlight-burgundy">Ankit Kumar</span>
+        </h2>
+        <p className="section-subtext">
+          Electrical engineering student at IIT Roorkee, systems builder, and technology leader.
+        </p>
+      </div>
+
+      <div className="about-grid-layout">
+        <div className="about-story-card">
+          <h3>Engineering Scalable Tech with Purpose</h3>
+          <p>
+            I’m <strong>Ankit</strong>, a B.Tech student in <strong>Electrical Engineering at IIT Roorkee</strong> and
+            the founder of <strong>Campus Point</strong>, a platform that helps students with college profiles, JEE rank
+            prediction, counselling and live admission alerts.
+          </p>
+          <p>
+            Alongside it, I build and lead web projects for <strong>Think India Club</strong> and{' '}
+            <strong>Cognizance</strong>, where one of my platforms served{' '}
+            <strong>50,000+ users with zero downtime</strong>. I enjoy Node.js backends, React + Three.js 3D interfaces
+            and leading teams.
+          </p>
+          <p>
+            I also care deeply about the community around me, which is why I serve as a hostel{' '}
+            <strong>Wellness Secretary (484 residents)</strong> and an <strong>NSS volunteer</strong> at IIT Roorkee.
+            Recently secured <strong>1st Position at Socithon 2026</strong> (IIT Roorkee NSS × ElevenLabs × OSEN ×
+            Craftora) for an AI-guided e-waste circular platform.
+          </p>
+
+          <div className="about-tag-cloud">
+            <span>⚡ High-Concurrency Systems</span>
+            <span>🛡️ Resilient Architecture</span>
+            <span>🎙️ ElevenLabs AI Voice</span>
+            <span>🤝 Team Leadership</span>
+            <span>📍 Alwar, Rajasthan</span>
+          </div>
+        </div>
+
+        <div className="about-education-col">
+          <div className="edu-card current">
+            <div className="ec-top">
+              <span className="ec-badge">Current Degree</span>
+              <span className="ec-year">Present</span>
+            </div>
+            <h4>Indian Institute of Technology (IIT) Roorkee</h4>
+            <div className="ec-degree">B.Tech in Electrical Engineering</div>
+            <p>Circuit analysis, embedded software, and scalable backend platforms.</p>
+          </div>
+
+          <div className="edu-card jee-achievement" id="edu-jee">
+            <div className="ec-top">
+              <span className="ec-badge burgundy-badge">⚡ National Entrance Rank</span>
+              <span className="ec-year">2024</span>
+            </div>
+            <h4>JEE Advanced 2024</h4>
+            <div className="ec-rank-highlight">
+              <span className="rank-tag">All India Rank (AIR)</span>
+              <span className="rank-number">4846</span>
+            </div>
+            <p className="ec-jee-desc">
+              Secured admission to <strong>IIT Roorkee</strong> in <strong>Electrical Engineering</strong> in one of the
+              most competitive engineering entrance examinations globally.
+            </p>
+          </div>
+
+          <div className="edu-card">
+            <div className="ec-top">
+              <span className="ec-badge">Senior Secondary (12th)</span>
+              <span className="ec-year">2023 — 2024</span>
+            </div>
+            <h4>Swami Vivekanand Senior Secondary School</h4>
+            <div className="ec-score">
+              Aggregate Percentage: <strong>97.60%</strong>
+            </div>
+          </div>
+
+          <div className="edu-card">
+            <div className="ec-top">
+              <span className="ec-badge">Secondary (10th)</span>
+              <span className="ec-year">2021 — 2022</span>
+            </div>
+            <h4>Swami Vivekanand Senior Secondary School</h4>
+            <div className="ec-score">
+              Aggregate Percentage: <strong>93.67%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function TerminalConsole({ onOpenProject }) {
+  const [input, setInput] = useState('');
+  const [logs, setLogs] = useState([
+    { type: 'silver', html: 'System initialized: Ankit Kumar Spatial Series Console v4.0 (React + Three.js)' },
+    {
+      type: 'burgundy',
+      html: 'Type <strong>help</strong> to list commands (socithon, projects, campuspoint, jee, skills, about, contact).'
+    }
+  ]);
+  const bodyRef = useRef(null);
+
+  useEffect(() => {
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
+    }
+  }, [logs]);
+
+  const teleport = (targetId, highlightGold = false) => {
+    audioEngine.playWarpTeleport();
+    const el = document.getElementById(targetId);
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.pageYOffset - 70;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    const cls = highlightGold ? 'terminal-nav-highlight-gold' : 'terminal-nav-highlight';
+    el.classList.remove('terminal-nav-highlight', 'terminal-nav-highlight-gold');
+    void el.offsetWidth;
+    el.classList.add(cls);
+    setTimeout(() => el.classList.remove(cls), 3600);
+  };
+
+  const runCmd = (raw) => {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd) return;
+    audioEngine.playKeyClick(1200);
+
+    if (cmd === 'clear' || cmd === 'cls') {
+      setLogs([]);
+      return;
+    }
+
+    const nextEntries = [{ type: 'prompt', text: raw }];
+
+    if (cmd === 'help') {
+      nextEntries.push(
+        { type: 'code', html: 'Available Series Commands:' },
+        { type: 'code', html: '• projects | campuspoint | socithon | cognizance | thinkindia | 24kmedia | appetizer' },
+        { type: 'code', html: '• jee | skills | about | experience | contact | home | clear' }
+      );
+    } else if (cmd === 'projects' || cmd === 'project') {
+      nextEntries.push(
+        { type: 'code', html: "import { QuadDoorVault } from '@iitr/episodes';" },
+        { type: 'info', html: '[WARP TELEPORT] Routing viewport to 4-Door Projects grid...' }
+      );
+      setTimeout(() => teleport('projects'), 220);
+    } else if (cmd === 'campuspoint' || cmd === 'campus' || cmd === 'cp') {
+      nextEntries.push(
+        { type: 'code', html: "await CampusPointEngine.mount({ founder: 'Ankit Kumar', cutoffs: 'JoSAA/CSAB' });" },
+        { type: 'info', html: '[WARP TELEPORT] Opening Campus Point 4-Door Chamber...' }
+      );
+      setTimeout(() => {
+        teleport('project-campuspoint');
+        if (onOpenProject) onOpenProject('campuspoint');
+      }, 360);
+    } else if (cmd === 'socithon' || cmd === 'ewaste' || cmd === 'winner') {
+      nextEntries.push(
+        { type: 'code', html: "SocithonGrandWinner.verify({ place: '#1', partner: 'IITR NSS x ElevenLabs' });" },
+        { type: 'gold', html: '[1ST POSITION] Teleporting to Socithon Spotlight...' }
+      );
+      setTimeout(() => teleport('spotlight-socithon', true), 220);
+    } else if (cmd === 'jee' || cmd === 'rank' || cmd === 'air') {
+      nextEntries.push(
+        { type: 'code', html: "{ exam: 'JEE Advanced 2024', rank: 4846, dept: 'Electrical Engineering @ IIT Roorkee' }" },
+        { type: 'gold', html: '[VERIFIED] Jumping to JEE Advanced AIR 4846 credential...' }
+      );
+      setTimeout(() => teleport('card-jee', true), 220);
+    } else if (cmd === 'skills' || cmd === 'stack') {
+      nextEntries.push(
+        { type: 'code', html: "const stack = ['React', 'Three.js', 'Node.js', 'Express.js', 'C++', 'Python'];" },
+        { type: 'info', html: '[WARP TELEPORT] Scrolling inside Skills Arsenal...' }
+      );
+      setTimeout(() => teleport('skills'), 220);
+    } else if (cmd === 'about' || cmd === 'whoami') {
+      nextEntries.push(
+        { type: 'code', html: "new Engineer({ name: 'Ankit Kumar', campus: 'IIT Roorkee', role: 'Founder & CTO' });" },
+        { type: 'info', html: '[WARP TELEPORT] Jumping to Origin Story...' }
+      );
+      setTimeout(() => teleport('about'), 220);
+    } else if (cmd === 'experience' || cmd === 'roles') {
+      nextEntries.push(
+        { type: 'code', html: 'Loading 6 leadership roles & IIT Roorkee production credits...' },
+        { type: 'info', html: '[WARP TELEPORT] Routing to Experience Timeline...' }
+      );
+      setTimeout(() => teleport('experience'), 220);
+    } else if (cmd === 'contact' || cmd === 'hire' || cmd === 'email') {
+      nextEntries.push(
+        { type: 'code', html: "DirectComms({ email: 'ankityadav08022008@gmail.com', phone: '+91 8118826194' });" },
+        { type: 'info', html: '[WARP TELEPORT] Routing to Direct Contact Desk...' }
+      );
+      setTimeout(() => teleport('contact'), 220);
+    } else if (['cognizance', 'thinkindia', '24kmedia', 'appetizer'].includes(cmd)) {
+      nextEntries.push(
+        { type: 'code', html: `Opening 4-Door Chamber for episode: ${cmd}...` },
+        { type: 'info', html: '[DOOR PORTAL] Stepping inside architecture vault...' }
+      );
+      setTimeout(() => {
+        if (onOpenProject) onOpenProject(cmd);
+      }, 280);
+    } else if (cmd === 'home' || cmd === 'top') {
+      nextEntries.push({ type: 'info', html: '[WARP TELEPORT] Returning to Hero 4-Window Premiere...' });
+      setTimeout(() => teleport('hero'), 180);
+    } else {
+      nextEntries.push({
+        type: 'error',
+        html: `command not found: ${raw}. Type 'help' to see available commands.`
+      });
+    }
+
+    setLogs((prev) => [...prev, ...nextEntries]);
+  };
+
+  return (
+    <>
+      <div className="section-header-center">
+        <div className="header-pill">
+          <span className="pill-ico">&lt;/&gt;</span>
+          <span>DIRECTOR&apos;S CONSOLE • CHAPTER 06</span>
+        </div>
+        <h2 className="section-heading">
+          Interactive <span className="highlight-silver">Terminal</span>
+        </h2>
+        <p className="section-subtext">
+          Type commands like <code>socithon</code>, <code>projects</code>, <code>campuspoint</code>,{' '}
+          <code>skills</code>, <code>jee</code>, or <code>contact</code> below.
+        </p>
+      </div>
+
+      <div className="terminal-cli-window">
+        <div className="tc-titlebar">
+          <div className="tc-dots">
+            <span className="tcdot burgundy" />
+            <span className="tcdot silver" />
+            <span className="tcdot dim" />
+          </div>
+          <div className="tc-title">ankit@iitr-studio-series: ~/portfolio (zsh)</div>
+          <div className="tc-status">ONLINE</div>
+        </div>
+
+        <div className="tc-output" id="terminalBody" ref={bodyRef}>
+          {logs.map((entry, idx) => (
+            <div key={idx} className={`tc-row text-${entry.type}`}>
+              {entry.type === 'prompt' ? (
+                <>
+                  <span className="tc-prompt">ankit@iitr:~$ </span>
+                  <span style={{ color: '#fff', fontWeight: 600 }}>{entry.text}</span>
+                </>
+              ) : (
+                <span
+                  className={
+                    entry.type === 'info'
+                      ? 'tc-log-info'
+                      : entry.type === 'gold'
+                        ? 'tc-log-gold'
+                        : entry.type === 'error'
+                          ? 'tc-log-error'
+                          : 'tc-code-line'
+                  }
+                  dangerouslySetInnerHTML={{ __html: entry.html }}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div className="tc-input-row">
+          <span className="tc-prompt">ankit@iitr:~$</span>
+          <input
+            type="text"
+            id="terminalInput"
+            className="tc-input"
+            value={input}
+            placeholder="type 'projects', 'campuspoint', 'socithon', 'jee'..."
+            autoComplete="off"
+            spellCheck="false"
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                const v = input;
+                setInput('');
+                runCmd(v);
+              } else if (!['Shift', 'Control', 'Alt'].includes(e.key)) {
+                audioEngine.playKeyClick();
+              }
+            }}
+          />
+          <button
+            type="button"
+            id="termSubmitBtn"
+            className="tc-run-btn"
+            onClick={() => {
+              const v = input;
+              setInput('');
+              runCmd(v);
+            }}
+          >
+            Run &crarr;
+          </button>
+        </div>
+
+        <div className="tc-chips-row">
+          <span className="tc-chips-label">
+            <span className="chip-live-dot" /> Quick Nav:
+          </span>
+          {[
+            { cmd: 'projects', label: '</> projects' },
+            { cmd: 'campuspoint', label: '🚀 campuspoint' },
+            { cmd: 'socithon', label: '🥇 socithon', highlight: true },
+            { cmd: 'jee', label: '⚡ jee-rank', highlight: true },
+            { cmd: 'skills', label: '⚙️ skills' },
+            { cmd: 'about', label: '🎓 about' },
+            { cmd: 'experience', label: '💼 experience' },
+            { cmd: 'contact', label: '✉️ contact' },
+            { cmd: 'help', label: '? help' }
+          ].map((c) => (
+            <button
+              key={c.cmd}
+              type="button"
+              className={`tc-chip ${c.highlight ? 'tc-chip-burgundy' : ''}`}
+              onClick={() => {
+                audioEngine.playClick();
+                runCmd(c.cmd);
+              }}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function ContactSection() {
+  const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '' });
+  const [feedback, setFeedback] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    audioEngine.playSuccessChime();
+    setFeedback(`✓ Thank you, ${formState.name}! Opening email client to send message...`);
+    const mailtoLink = `mailto:ankityadav08022008@gmail.com?subject=${encodeURIComponent(
+      formState.subject
+    )}&body=${encodeURIComponent(`From: ${formState.name} (${formState.email})\n\n${formState.message}`)}`;
+    setTimeout(() => {
+      window.location.href = mailtoLink;
+    }, 650);
+    setFormState({ name: '', email: '', subject: '', message: '' });
+  };
+
+  return (
+    <>
+      <div className="section-header-center">
+        <div className="header-pill">
+          <span className="pill-ico">✉️</span>
+          <span>SEASON FINALE • GET IN TOUCH</span>
+        </div>
+        <h2 className="section-heading">
+          Have an idea? <span className="highlight-burgundy">Let’s build it.</span>
+        </h2>
+        <p className="section-subtext">
+          Open to internships, freelance projects and collaborations in web and backend development.
+        </p>
+      </div>
+
+      <div className="contact-grid-duo">
+        <div className="contact-cards-col">
+          <a href="mailto:ankityadav08022008@gmail.com" className="direct-link-card">
+            <div className="dlc-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </div>
+            <div className="dlc-info">
+              <span className="dlc-lbl">Email Address</span>
+              <span className="dlc-val">ankityadav08022008@gmail.com</span>
+            </div>
+            <svg className="dlc-arrow" viewBox="0 0 20 20">
+              <path d="M5 10h10M11 6l4 4-4 4" />
+            </svg>
+          </a>
+
+          <a href="tel:+918118826194" className="direct-link-card">
+            <div className="dlc-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </div>
+            <div className="dlc-info">
+              <span className="dlc-lbl">Phone &amp; WhatsApp</span>
+              <span className="dlc-val">+91 8118826194</span>
+            </div>
+            <svg className="dlc-arrow" viewBox="0 0 20 20">
+              <path d="M5 10h10M11 6l4 4-4 4" />
+            </svg>
+          </a>
+
+          <div className="direct-link-card static">
+            <div className="dlc-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <div className="dlc-info">
+              <span className="dlc-lbl">Locations</span>
+              <span className="dlc-val">IIT Roorkee, Uttarakhand / Alwar, Rajasthan (301713)</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="contact-form-card">
+          <h3>Send a Direct Message</h3>
+          <p>Drop a message and I&apos;ll get back to you promptly.</p>
+          <form id="contactForm" className="contact-form" onSubmit={handleSubmit}>
+            <div className="cf-row">
+              <input
+                type="text"
+                id="formName"
+                required
+                placeholder="Your Name"
+                autoComplete="name"
+                value={formState.name}
+                onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+              />
+              <input
+                type="email"
+                id="formEmail"
+                required
+                placeholder="Your Email"
+                autoComplete="email"
+                value={formState.email}
+                onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+              />
+            </div>
+            <input
+              type="text"
+              id="formSubject"
+              required
+              placeholder="Subject / Role Inquiry"
+              value={formState.subject}
+              onChange={(e) => setFormState({ ...formState, subject: e.target.value })}
+            />
+            <textarea
+              id="formMessage"
+              rows={4}
+              required
+              placeholder="How can we collaborate?"
+              value={formState.message}
+              onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+            />
+            <button type="submit" className="btn-primary-glow full-w" id="formSubmitBtn">
+              <span>Send Message</span>
+              <svg
+                className="btn-arrow-svg"
+                width="16"
+                height="16"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 10h10M11 6l4 4-4 4" />
+              </svg>
+            </button>
+            {feedback && <div className="form-feedback">{feedback}</div>}
+          </form>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function ResumeModal({ isOpen, onClose }) {
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && isOpen) onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
+  return (
+    <div
+      className={`glass-modal-backdrop ${isOpen ? 'open' : ''}`}
+      id="resumeModalBackdrop"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="glass-modal-panel modal-lg">
+        <button type="button" className="modal-close" id="resumeModalCloseBtn" onClick={onClose}>
+          ✕
+        </button>
+        <div className="resume-modal-top">
+          <h3>Ankit Kumar — Curriculum Vitae</h3>
+          <button
+            type="button"
+            className="btn-primary-glow btn-sm"
+            id="printResumeBtn"
+            onClick={() => window.print()}
+          >
+            Print / Save PDF
+          </button>
+        </div>
+        <div className="resume-sheet">
+          <h2>Ankit Kumar</h2>
+          <div className="rs-sub">IIT-ROORKEE · B.Tech, Electrical Engineering</div>
+          <div className="rs-contacts">
+            Alwar, Rajasthan, 301713 • ankityadav08022008@gmail.com • +918118826194
+          </div>
+          <hr className="rs-divider" />
+          <h4>ACHIEVEMENTS</h4>
+          <p>
+            <strong>🥇 1st Position Winner | Socithon 2026</strong> (IIT Roorkee NSS × ElevenLabs × OSEN × Craftora) —
+            E-Waste Management Platform &amp; Circular Economy Solution.
+          </p>
+          <p>
+            <strong>⚡ JEE Advanced 2024 — AIR 4846</strong> — Secured B.Tech in Electrical Engineering at IIT Roorkee.
+          </p>
+          <p>
+            <strong>🏆 Best Core Executive Award | Cognizance, IIT Roorkee</strong> (50,000+ users web operations,
+            5,000+ logistics).
+          </p>
+          <hr className="rs-divider" />
+          <h4>EXPERIENCE</h4>
+          <p>
+            <strong>Founder &amp; CTO | Campus Point (2026):</strong> Technical roadmap, JEE rank predictor, college
+            profiling.
+          </p>
+          <p>
+            <strong>Web Development Manager | Think India Club (Aug 2025–Current):</strong> Real-time event CMS,
+            registration pipelines, team mentorship.
+          </p>
+          <p>
+            <strong>Senior Executive | Cognizance (Aug 2026–Current):</strong> Web operations for 50,000+ users with
+            zero downtime.
+          </p>
+          <p>
+            <strong>Wellness Secretary | Ravindra Bhawan (Oct 2026–Current):</strong> Welfare &amp; events for 484 hostel
+            residents.
+          </p>
+          <hr className="rs-divider" />
+          <h4>PROJECTS</h4>
+          <p>
+            <strong>E-Waste Management Platform:</strong> ElevenLabs voice AI integration, reverse logistics, and
+            carbon-offset rewards.
+          </p>
+          <p>
+            <strong>Campus Point:</strong> Higher-ed platform, JEE rank predictor algorithms, real-time alerts.
+          </p>
+          <p>
+            <strong>Cognizance Festival Platform:</strong> High-concurrency festival architecture (50k+ attendees, 0
+            downtime).
+          </p>
+          <p>
+            <strong>Think India Portal:</strong> Dynamic club CMS &amp; interactive executive directory.
+          </p>
+          <p>
+            <strong>24KMedia Platform:</strong> CTO &amp; AI analytics infrastructure for creator marketing.
+          </p>
+          <p>
+            <strong>Appetizer App:</strong> Campus food discovery &amp; ordering application for IIT Roorkee.
+          </p>
+          <hr className="rs-divider" />
+          <h4>EDUCATION</h4>
+          <p>
+            <strong>Class 12th:</strong> 97.60% | Swami Vivekanand Sr. Sec. School (2023–2024)
+          </p>
+          <p>
+            <strong>Class 10th:</strong> 93.67% | Swami Vivekanand Sr. Sec. School (2021–2022)
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

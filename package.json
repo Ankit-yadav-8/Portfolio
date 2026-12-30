@@ -1,20 +1,33 @@
 {
   "name": "ankit-kumar-portfolio",
-  "version": "1.0.0",
-  "description": "3D Cyber Developer Portfolio of Ankit Kumar (IIT Roorkee)",
+  "version": "2.0.0",
+  "description": "3D Glassmorphic Web Series Portfolio of Ankit Kumar (IIT Roorkee) built with React & Three.js",
+  "type": "module",
   "main": "server.js",
   "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
     "start": "node server.js"
+  },
+  "dependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "three": "^0.183.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "vite": "^8.0.0"
   },
   "keywords": [
     "portfolio",
     "3d",
+    "react",
     "threejs",
     "webgl",
-    "developer",
+    "glassmorphism",
     "iit-roorkee"
   ],
   "author": "Ankit Kumar",
   "license": "MIT"
 }
-
