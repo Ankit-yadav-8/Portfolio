@@ -1,15 +1,15 @@
 import React from 'react';
-import { NAV_SECTIONS } from '../data/portfolioData';
-import { audioEngine } from '../utils/audioEngine';
+import { EPISODE_NAV } from '../data/portfolioData';
 
 /**
- * Right-Side Vertical Glassmorphic Navigation Column
- * Always shows full readable text labels alongside each dot indicator
+ * Vertical Glass Episode Menu on the Right Side
+ * - No top navbar
+ * - Frosted #0B0709 glass, 1px silver border (#D9E1E8), soft burgundy active highlight (#8A0C24)
+ * - Compact icon bar on phones
  */
-export default function RightGlassNav({ activeSection, onOpenResume, soundEnabled, onToggleSound }) {
-  const handleJump = (e, id) => {
+export default function RightGlassNav({ activeSection, onReplayOpening }) {
+  const jumpTo = (e, id) => {
     e.preventDefault();
-    audioEngine.playClick();
     const target = document.getElementById(id);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
@@ -17,82 +17,35 @@ export default function RightGlassNav({ activeSection, onOpenResume, soundEnable
   };
 
   return (
-    <aside className="right-glass-column" id="rightNavColumn" aria-label="Primary Vertical Navigation">
-      <a
-        href="#hero"
-        className="rnav-brand"
-        title="Ankit Kumar — Top"
-        onClick={(e) => handleJump(e, 'hero')}
-      >
-        <svg className="rnav-logo-svg" width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2.5L3 21H8L12 13.5L16 21H21L12 2.5Z" fill="url(#rnavLogoGrad)" />
-          <defs>
-            <linearGradient id="rnavLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#9e1b42" />
-              <stop offset="65%" stopColor="#7a122e" />
-              <stop offset="100%" stopColor="#2a0812" />
-            </linearGradient>
-          </defs>
-        </svg>
-        <span className="rnav-brand-txt">ANKIT</span>
-      </a>
+    <aside className="episode-right-nav" id="rightNavColumn" aria-label="Episode Menu">
+      <div className="ern-head">EPISODES</div>
 
-      <nav className="rnav-links-stack">
-        {NAV_SECTIONS.map((sec) => (
+      <nav className="ern-list">
+        {EPISODE_NAV.map((item) => (
           <a
-            key={sec.id}
-            href={`#${sec.id}`}
-            className={`rnav-link ${activeSection === sec.id ? 'active' : ''}`}
-            title={sec.tag}
-            onClick={(e) => handleJump(e, sec.id)}
+            key={item.id}
+            href={`#${item.id}`}
+            className={`ern-item ${activeSection === item.id ? 'active' : ''}`}
+            onClick={(e) => jumpTo(e, item.id)}
           >
-            <span className="rnav-dot" />
-            <span className="rnav-label">{sec.label}</span>
+            <span className="ern-ep">{item.ep}</span>
+            <span className="ern-dot" />
+            <span className="ern-label">{item.label}</span>
           </a>
         ))}
       </nav>
 
-      <div className="rnav-divider" />
+      <div className="ern-divider" />
 
-      <div className="rnav-utilities">
-        <button
-          type="button"
-          className={`rnav-util-btn ${!soundEnabled ? 'muted' : ''}`}
-          id="soundToggle"
-          title="Toggle Sound FX"
-          onClick={onToggleSound}
-        >
-          <svg viewBox="0 0 24 24">
-            <path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07" />
-          </svg>
-        </button>
-
-        <button
-          type="button"
-          className="rnav-util-btn"
-          id="openResumeBtn"
-          title="View & Print Resume"
-          onClick={() => {
-            audioEngine.playClick();
-            onOpenResume();
-          }}
-        >
-          <svg viewBox="0 0 24 24">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-          </svg>
-        </button>
-
-        <a
-          href="#contact"
-          className="rnav-talk-pill"
-          id="dockContactBtn"
-          title="Let's Talk"
-          onClick={(e) => handleJump(e, 'contact')}
-        >
-          <span>↗</span>
-        </a>
-      </div>
+      <button
+        type="button"
+        className="ern-replay-btn"
+        onClick={onReplayOpening}
+        title="Watch Opening Again"
+      >
+        <span>↺</span>
+        <span className="ern-replay-txt">Intro</span>
+      </button>
     </aside>
   );
 }
