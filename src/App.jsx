@@ -50,7 +50,6 @@ export default function App() {
   const [activeProjectKey, setActiveProjectKey] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(audioEngine.enabled);
-  const [burnPulse, setBurnPulse] = useState(0);
   const [isLightweight, setIsLightweight] = useState(false);
 
   useEffect(() => {
@@ -123,7 +122,7 @@ export default function App() {
       {/* Light Warm Parchment & Ice Silver Atmospheric Backdrop + Subtle Three.js 3D */}
       <div className="liquid-glass-backdrop" aria-hidden="true" />
       <ThreeErrorBoundary>
-        <ThreeSceneCanvas burnPulse={burnPulse} />
+        <ThreeSceneCanvas />
       </ThreeErrorBoundary>
 
       <RightGlassNav
@@ -134,11 +133,7 @@ export default function App() {
         onReplayOpening={handleReplayOpening}
       />
 
-      <HeroBurnWindows
-        activeIntroLocked={introOpen}
-        onOpenProject={(key) => setActiveProjectKey(key)}
-        onBurnPulse={() => setBurnPulse((n) => n + 1)}
-      />
+      <HeroBurnWindows />
 
       <main className="page-content-wrapper spatial-series-world" id="spatialWorld">
         <SpatialChapter id="achievements">

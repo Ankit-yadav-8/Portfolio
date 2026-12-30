@@ -367,56 +367,7 @@ class AudioEngine {
   }
 
   /**
-   * Realistic Paper-Burn & Ember Bonfire Crackle (3.2s textured heat roar + 22 sharp ember snaps)
-   */
-  playPaperBurnSweep() {
-    if (!this.enabled) return;
-    this.init();
-    if (!this.ctx) return;
-    try {
-      // Soft ignition whump
-      this.playTone(96, 'sine', 0.18, 0.24, 0, 0.3);
-      // Warm diagonal flame rush
-      this._playNoiseBurst({
-        delay: 0.02,
-        duration: 3.1,
-        filterType: 'bandpass',
-        freqStart: 220,
-        freqEnd: 920,
-        q: 0.85,
-        gainVal: 0.34,
-        reverb: 0.38
-      });
-      this._playNoiseBurst({
-        delay: 0.3,
-        duration: 2.8,
-        filterType: 'lowpass',
-        freqStart: 460,
-        freqEnd: 165,
-        q: 1.15,
-        gainVal: 0.3,
-        reverb: 0.3
-      });
-
-      // Scattered organic fire crackles & sizzling ember snaps
-      for (let i = 0; i < 22; i++) {
-        const crackleDelay = 0.06 + i * 0.14 + Math.random() * 0.1;
-        this._playNoiseBurst({
-          delay: crackleDelay,
-          duration: 0.024 + Math.random() * 0.036,
-          filterType: 'highpass',
-          freqStart: 1700 + Math.random() * 2600,
-          freqEnd: 850,
-          q: 2.4,
-          gainVal: 0.24 + Math.random() * 0.2,
-          reverb: 0.32
-        });
-      }
-    } catch (_) {}
-  }
-
-  /**
-   * Liquid-Glass Droplet Plop for Hero Dots & Tactile Navigation
+   * Liquid-Glass Droplet Plop for Tactile UI Clicks & Navigation
    */
   playDotSwitch() {
     if (!this.enabled) return;

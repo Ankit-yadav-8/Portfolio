@@ -16,7 +16,7 @@ export const PROFILE = {
 };
 
 export const NAV_SECTIONS = [
-  { id: 'hero', label: 'Home', tag: 'Premiere (4 Windows)' },
+  { id: 'hero', label: 'Home', tag: 'Pilot Premiere' },
   { id: 'achievements', label: 'Accolades', tag: 'Socithon #1 & JEE AIR 4846' },
   { id: 'projects', label: 'Projects', tag: '6 Hardcover Volumes' },
   { id: 'experience', label: 'Experience', tag: 'Production Credits' },
@@ -38,90 +38,6 @@ export const HERO_WINDOWS = [
     roleLine: 'Full-Stack Developer | AI-Driven Analytics | Founder & CEO, Campus Point',
     description:
       'Full-stack engineer & founder shipping production MERN web platforms serving 1,00,000+ users, REST APIs, real-time analytics dashboards, and applied AI / computer-vision systems. 1st Place, SOCIOTHON 2026 (200+ teams).'
-  },
-  {
-    id: 1,
-    tabIndex: '02',
-    tabName: 'Campus Point',
-    episodeKicker: 'EPISODE 01 • FOUNDER & CTO SPOTLIGHT',
-    titlePrefix: 'Campus Point ',
-    titleHighlight: '— Your Complete JEE Ecosystem',
-    description:
-      "An integrated JEE preparation ecosystem uniting 1-on-1 IITian mentorship, India's best structured JEE Main & Advanced test portal, real-time analytics, intelligent college prediction, and JoSAA counselling — ranked #1 on Google with 500+ students & 100+ mentors.",
-    metrics: [
-      { value: '100+ Mentors', label: '500+ Students' },
-      { value: '#1 Google', label: '200K+ Impressions' },
-      { value: 'Rs. 2,00,000+', label: 'Organic Revenue' }
-    ],
-    previewHeader: 'CAMPUSPOINT.IN • ECOSYSTEM',
-    previewYear: 'SEP 2026 — PRESENT',
-    previewTitle: 'From Preparation to Admission, All in One Place',
-    previewBullets: [
-      '1-on-1 IITian Mentorship & centralized backlog/progress tracking',
-      "India's Best Structured JEE Test Portal & real-time performance analytics",
-      'Intelligent IIT/NIT/IIIT College Prediction & MERN + JWT Architecture'
-    ],
-    previewStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT Auth', 'SEO'],
-    projectKey: 'campuspoint',
-    ctaLabel: '▶ Open Book Volume 02',
-    secondaryHref: '#projects',
-    secondaryLabel: 'All Volumes'
-  },
-  {
-    id: 2,
-    tabIndex: '03',
-    tabName: 'EcoLoop #1',
-    episodeKicker: 'EPISODE 02 • 1ST PLACE SOCIOTHON 2026 (200+ TEAMS)',
-    titlePrefix: 'EcoLoop (LoopIIT) ',
-    titleHighlight: '1st Position',
-    description:
-      'Secured 1st Place among 200+ teams at SOCIOTHON 2026 (NSS, IIT Roorkee) with a 4-role circular waste recovery ecosystem (Volunteer → Collector → Admin → Recycler), WebRTC + Canvas Computer Vision & EPR compliance.',
-    metrics: [
-      { value: '#1 / 200+', label: 'SOCIOTHON 2026' },
-      { value: '4-Role Loop', label: 'MERN Ecosystem' },
-      { value: 'WebRTC CV', label: 'Live Waste Vision' }
-    ],
-    previewHeader: 'THE CIRCULAR JOURNEY • NSS IITR',
-    previewYear: 'OCTOBER 2026',
-    previewTitle: 'From Waste to a Better Planet',
-    previewBullets: [
-      '4 Modules: Volunteer Handover → Collector → Admin → Recycling Co.',
-      'Client-side Computer Vision (WebRTC + HTML5 Canvas) feature extraction',
-      'B2B recycling material trading workflows & EPR compliance'
-    ],
-    previewStack: ['React.js', 'Node.js', 'MongoDB', 'WebRTC', 'Canvas CV'],
-    projectKey: 'ewaste',
-    ctaLabel: '▶ Open Book Volume 01',
-    secondaryHref: '#achievements',
-    secondaryLabel: 'View Accolades'
-  },
-  {
-    id: 3,
-    tabIndex: '04',
-    tabName: '1L+ & AIR 4846',
-    episodeKicker: 'EPISODE 03 • HIGH-SCALE SYSTEMS & IITR IMPACT',
-    titlePrefix: '1,00,000+ Users ',
-    titleHighlight: 'Zero Downtime',
-    description:
-      'Engineered Cognizance IIT Roorkee web platform for 1,00,000+ users using stateless JWT & load balancing, built Hostel Wellness & Appetizer systems, and earned JEE Advanced AIR 4846.',
-    metrics: [
-      { value: '1,00,000+', label: 'Cognizance Traffic' },
-      { value: 'AIR 4846', label: 'JEE Adv 2024' },
-      { value: '484 Residents', label: 'Wellness Portal' }
-    ],
-    previewHeader: 'PRODUCTION SCALABILITY',
-    previewYear: 'IIT ROORKEE',
-    previewTitle: 'Cognizance • 24KMedia • Appetizer',
-    previewBullets: [
-      'Stateless JWT & Load Balancing sustaining 1,00,000+ festival users',
-      'Appetizer Smart Mess Rebate platform & 484-resident Wellness Portal',
-      '24KMedia real-time creator analytics pipelines & AI KPI modules'
-    ],
-    previewStack: ['Load Balancing', 'JWT Auth', 'Data Pipelines', 'MERN'],
-    projectKey: 'cognizance',
-    ctaLabel: '▶ Open Book Volume 03',
-    secondaryHref: '#experience',
-    secondaryLabel: 'View Credits'
   }
 ];
 
