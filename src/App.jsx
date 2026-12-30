@@ -1,14 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import { PROFILE } from './data/portfolioData';
+import { EPISODE_NAV, PROFILE } from './data/portfolioData';
 import OpeningSequence from './components/OpeningSequence';
+import WorldScene3D from './components/three/WorldScene3D';
 import RightGlassNav from './components/RightGlassNav';
+import HeroSection from './components/HeroSection';
+import AboutSection from './components/AboutSection';
+import SkillsSection from './components/SkillsSection';
+import ProjectsBooksSection from './components/ProjectsBooksSection';
+import ProjectBookModal from './components/ProjectBookModal';
+import FinaleSection from './components/FinaleSection';
 
 export default function App() {
   const [introDone, setIntroDone] = useState(false);
-  const [activeSection] = useState('hero');
+  const [activeSection, setActiveSection] = useState('hero');
+  const [activeProjectKey, setActiveProjectKey] = useState(null);
   const [isLightweight, setIsLightweight] = useState(false);
 
-  // Detect reduced motion preference or mobile device for lighter 3D mode
+  // Adaptive performance: lighter 3D mode on mobile & prefers-reduced-motion
   useEffect(() => {
     const checkPerf = () => {
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,13 +29,38 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.body.classList.toggle('intro-locked', !introDone);
+    document.body.classList.toggle('intro-locked', !introDone || Boolean(activeProjectKey));
     return () => document.body.classList.remove('intro-locked');
+  }, [introDone, activeProjectKey]);
+
+  // Scrollspy for vertical episode menu
+  useEffect(() => {
+    if (!introDone) return undefined;
+    const onScroll = () => {
+      const probeY = window.innerHeight * 0.42;
+      let current = 'hero';
+      for (const item of EPISODE_NAV) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom >= 80) {
+          current = item.id;
+        }
+      }
+      setActiveSection(current);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
   }, [introDone]);
+
+  const handleReplayOpening = () => {
+    window.scrollTo({ top: 0 });
+    setIntroDone(false);
+  };
 
   return (
     <div className="series-world-shell">
-      {/* Stage 1: Opening Sequence (Loading % -> Series Title Card -> Heavy 3D Doors + Walking Man -> Light Fade) */}
       {!introDone && (
         <OpeningSequence
           isLightweight={isLightweight}
@@ -35,38 +68,35 @@ export default function App() {
         />
       )}
 
-      {/* Right-Side Vertical Episode Menu (visible after opening) */}
       {introDone && (
-        <RightGlassNav
-          activeSection={activeSection}
-          onReplayOpening={() => setIntroDone(false)}
-        />
-      )}
+        <>
+          <WorldScene3D isLightweight={isLightweight} />
 
-      {/* Post-Opening Stage 1 Arrival Preview (Next: Stage 2 Home) */}
-      {introDone && (
-        <main className="stage-arrival-main" id="hero">
-          <div className="arrival-burgundy-glow" aria-hidden="true" />
-          <section className="arrival-stage-frame">
-            <div className="arrival-kicker">STAGE 01 VERIFIED • ENTERED THE WORLD</div>
-            <h1 className="arrival-giant-name">{PROFILE.name}</h1>
-            <p className="arrival-sub">
-              {PROFILE.role} — {PROFILE.tagline}
-            </p>
-            <div className="arrival-actions">
-              <button
-                type="button"
-                className="btn-series-play"
-                onClick={() => setIntroDone(false)}
-              >
-                <span>↺ Watch Opening Again</span>
-              </button>
-            </div>
-            <div className="arrival-stage-note">
-              Ready for Stage 2: Home (4 Noise-Burn Glass Windows, Giant Name &amp; Glowing Ring)
-            </div>
-          </section>
-        </main>
+          <RightGlassNav
+            activeSection={activeSection}
+            onReplayOpening={handleReplayOpening}
+          />
+
+          <main className="series-scroll-main">
+            <HeroSection isLightweight={isLightweight} />
+            <AboutSection isLightweight={isLightweight} />
+            <SkillsSection isLightweight={isLightweight} />
+            <ProjectsBooksSection
+              isLightweight={isLightweight}
+              onOpenProject={(key) => setActiveProjectKey(key)}
+            />
+            <FinaleSection onReplayOpening={handleReplayOpening} />
+          </main>
+
+          <footer className="series-footer">
+            <span>© 2026 {PROFILE.displayName} • IIT Roorkee</span>
+          </footer>
+
+          <ProjectBookModal
+            projectKey={activeProjectKey}
+            onClose={() => setActiveProjectKey(null)}
+          />
+        </>
       )}
     </div>
   );

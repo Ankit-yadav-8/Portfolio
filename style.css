@@ -1,10 +1,10 @@
 /* ===================================================================
-   ANKIT KUMAR — CINEMATIC STREAMING-SERIES PORTFOLIO
-   Colors:
-     - Ink Black: #0B0709
-     - Burgundy:  #8A0C24
-     - Ice Silver: #D9E1E8
-     - Crimson Light / Glow: #E0244A
+   ANKIT KUMAR — CINEMATIC 3D WEB SERIES PORTFOLIO
+   Strict Palette:
+     - Ink Black:   #0B0709
+     - Burgundy:    #8A0C24
+     - Ice Silver:  #D9E1E8
+     - Crimson Glow (lights & burn embers only): #E0244A
    Type:
      - Tall condensed headlines: 'Anton'
      - Clean body text: 'Manrope'
@@ -16,9 +16,9 @@
   --crimson-glow: #e0244a;
   --ice-silver: #d9e1e8;
   --ice-silver-soft: rgba(217, 225, 232, 0.72);
-  --silver-border: rgba(217, 225, 232, 0.24);
-  --glass-bg: rgba(14, 9, 12, 0.68);
-  --burgundy-shadow: 0 0 40px rgba(138, 12, 36, 0.38);
+  --silver-border: rgba(217, 225, 232, 0.25);
+  --glass-bg: rgba(16, 10, 14, 0.68);
+  --burgundy-shadow: 0 0 42px rgba(138, 12, 36, 0.36);
 
   --font-display: 'Anton', Impact, sans-serif;
   --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -48,6 +48,17 @@ body.intro-locked {
   overflow: hidden;
 }
 
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink-black);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--ice-silver), var(--burgundy));
+  border-radius: 9999px;
+}
+
 button, a {
   font-family: inherit;
 }
@@ -59,12 +70,12 @@ a:focus-visible {
 }
 
 /* ===================================================================
-   STAGE 1: OPENING SEQUENCE & REACT THREE FIBER CANVAS
+   1. OPENING SEQUENCE (ICE SILVER + DEEP BURGUNDY GLASS)
    =================================================================== */
 .opening-stage-root {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 2000;
   background-color: var(--ink-black);
   transition: opacity 0.65s ease;
 }
@@ -81,12 +92,13 @@ a:focus-visible {
   height: 100%;
 }
 
-/* Step 1: Thin Loading Line + Large Anton Percentage */
 .opening-loader-hud {
   position: absolute;
   inset: 0;
   z-index: 10;
-  background: radial-gradient(circle at 50% 50%, rgba(138, 12, 36, 0.14) 0%, rgba(11, 7, 9, 0.96) 70%);
+  background:
+    radial-gradient(circle at 30% 35%, rgba(217, 225, 232, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 68% 60%, rgba(138, 12, 36, 0.28) 0%, rgba(11, 7, 9, 0.96) 72%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -97,11 +109,12 @@ a:focus-visible {
 
 .ol-pct {
   font-family: var(--font-display);
-  font-size: clamp(64px, 10vw, 118px);
+  font-size: clamp(68px, 11vw, 124px);
   line-height: 0.92;
   letter-spacing: 0.04em;
-  color: var(--ice-silver);
-  text-shadow: 0 0 32px rgba(224, 36, 74, 0.35);
+  background: linear-gradient(165deg, #ffffff 25%, var(--ice-silver) 68%, #b67584 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .ol-track {
@@ -113,18 +126,17 @@ a:focus-visible {
 
 .ol-line {
   height: 100%;
-  background: linear-gradient(90deg, var(--burgundy), var(--crimson-glow), var(--ice-silver));
-  box-shadow: 0 0 12px var(--crimson-glow);
+  background: linear-gradient(90deg, var(--burgundy), var(--ice-silver));
+  box-shadow: 0 0 14px rgba(217, 225, 232, 0.65);
 }
 
 .ol-caption {
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.28em;
-  color: var(--ice-silver-soft);
+  color: var(--ice-silver);
 }
 
-/* Step 2: Original Series Title Card */
 .opening-title-hud {
   position: absolute;
   inset: 0;
@@ -133,13 +145,7 @@ a:focus-visible {
   align-items: center;
   justify-content: center;
   padding: 28px;
-  background: radial-gradient(circle at 50% 50%, rgba(11, 7, 9, 0.35) 0%, rgba(11, 7, 9, 0.85) 100%);
-  animation: fadeSlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+  background: radial-gradient(circle at 50% 50%, rgba(138, 12, 36, 0.16) 0%, rgba(11, 7, 9, 0.86) 100%);
 }
 
 .ot-glass-card {
@@ -149,20 +155,20 @@ a:focus-visible {
   gap: 38px;
   align-items: center;
   padding: 36px 40px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid var(--silver-border);
+  background: linear-gradient(145deg, rgba(217, 225, 232, 0.08) 0%, rgba(138, 12, 36, 0.22) 55%, rgba(11, 7, 9, 0.82) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(217, 225, 232, 0.36);
   border-radius: 18px;
-  box-shadow: var(--burgundy-shadow), 0 30px 80px rgba(0, 0, 0, 0.82);
+  box-shadow: var(--burgundy-shadow), 0 30px 80px rgba(0, 0, 0, 0.84), inset 0 1px 0 rgba(217, 225, 232, 0.35);
 }
 
 .ot-photo-col {
   position: relative;
-  height: 360px;
+  height: 350px;
   border-radius: 14px;
-  border: 1px solid var(--silver-border);
-  background: radial-gradient(circle at 50% 60%, rgba(138, 12, 36, 0.34), #0b0709 78%);
+  border: 1px solid rgba(217, 225, 232, 0.34);
+  background: radial-gradient(circle at 50% 45%, rgba(217, 225, 232, 0.16) 0%, rgba(138, 12, 36, 0.32) 60%, #0b0709 95%);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -172,7 +178,7 @@ a:focus-visible {
 .ot-photo-rim {
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 42px rgba(224, 36, 74, 0.22);
+  box-shadow: inset 0 0 36px rgba(217, 225, 232, 0.18);
   pointer-events: none;
 }
 
@@ -181,7 +187,7 @@ a:focus-visible {
   width: auto;
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.9));
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.85));
 }
 
 .ot-info-col {
@@ -195,15 +201,21 @@ a:focus-visible {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.24em;
-  color: var(--crimson-glow);
+  color: var(--ice-silver);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(138, 12, 36, 0.45);
+  border: 1px solid rgba(217, 225, 232, 0.3);
 }
 
 .ot-name {
   font-family: var(--font-display);
-  font-size: clamp(54px, 6.2vw, 84px);
+  font-size: clamp(54px, 6vw, 84px);
   line-height: 0.94;
   letter-spacing: 0.03em;
-  color: var(--ice-silver);
+  background: linear-gradient(155deg, #ffffff 30%, var(--ice-silver) 85%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .ot-role {
@@ -216,7 +228,7 @@ a:focus-visible {
   font-size: 14px;
   color: var(--ice-silver-soft);
   max-width: 440px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .ot-actions {
@@ -231,19 +243,20 @@ a:focus-visible {
   padding: 13px 32px;
   border-radius: 9999px;
   border: 1px solid var(--ice-silver);
-  background: linear-gradient(135deg, var(--crimson-glow), var(--burgundy));
+  background: linear-gradient(135deg, var(--burgundy), #560716);
   color: var(--ice-silver);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.06em;
   cursor: pointer;
-  box-shadow: 0 0 28px rgba(224, 36, 74, 0.45);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 28px rgba(138, 12, 36, 0.55), inset 0 1px 0 rgba(217, 225, 232, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .btn-series-play:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 38px rgba(224, 36, 74, 0.72);
+  background: linear-gradient(135deg, var(--crimson-glow), var(--burgundy));
+  box-shadow: 0 0 38px rgba(224, 36, 74, 0.6);
 }
 
 .btn-series-skip {
@@ -251,29 +264,87 @@ a:focus-visible {
   padding: 13px 22px;
   border-radius: 9999px;
   border: 1px solid var(--silver-border);
-  background: rgba(217, 225, 232, 0.06);
-  color: var(--ice-silver-soft);
+  background: rgba(217, 225, 232, 0.08);
+  color: var(--ice-silver);
   font-size: 13px;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .btn-series-skip:hover {
   border-color: var(--ice-silver);
-  color: var(--ice-silver);
+  background: rgba(217, 225, 232, 0.16);
 }
 
-/* Step 5: Light Bloom Filling Screen */
 .opening-light-bloom {
   position: absolute;
   inset: 0;
   z-index: 20;
-  background: radial-gradient(circle at 50% 48%, #f8f0f2 0%, #e0244a 42%, #8a0c24 80%, #0b0709 100%);
+  background: radial-gradient(circle at 50% 48%, #f4f7fa 0%, #d9e1e8 32%, #8a0c24 72%, #0b0709 100%);
 }
 
 /* ===================================================================
-   RIGHT-SIDE VERTICAL EPISODE MENU (NO TOP NAVBAR)
+   CONTINUOUS 3D WORLD BACKDROP + MAIN SCROLL CONTAINER
+   =================================================================== */
+.world-r3f-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.series-scroll-main {
+  position: relative;
+  z-index: 5;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 170px 40px 42px;
+}
+
+.world-section {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 76px 0;
+}
+
+.ws-header {
+  margin-bottom: 34px;
+}
+
+.ws-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--ice-silver);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(138, 12, 36, 0.42);
+  border: 1px solid var(--silver-border);
+  margin-bottom: 10px;
+}
+
+.ws-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  color: var(--ice-silver);
+}
+
+.ws-sub {
+  font-size: 14.5px;
+  color: var(--ice-silver-soft);
+  max-width: 560px;
+  margin-top: 8px;
+}
+
+/* ===================================================================
+   RIGHT-SIDE VERTICAL GLASS EPISODE MENU (NO TOP NAVBAR)
    =================================================================== */
 .episode-right-nav {
   position: fixed;
@@ -285,8 +356,8 @@ a:focus-visible {
   padding: 14px 10px;
   border-radius: 18px;
   background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border: 1px solid var(--silver-border);
   box-shadow: var(--burgundy-shadow), 0 18px 44px rgba(0, 0, 0, 0.72);
   display: flex;
@@ -297,7 +368,7 @@ a:focus-visible {
 .ern-head {
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   color: var(--ice-silver-soft);
   text-align: center;
   padding-bottom: 4px;
@@ -313,7 +384,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 10px;
+  padding: 8px 10px;
   border-radius: 10px;
   text-decoration: none;
   color: var(--ice-silver-soft);
@@ -324,7 +395,7 @@ a:focus-visible {
 
 .ern-ep {
   font-size: 10px;
-  opacity: 0.6;
+  opacity: 0.65;
   width: 16px;
 }
 
@@ -343,7 +414,7 @@ a:focus-visible {
 
 .ern-item.active {
   color: var(--ice-silver);
-  background: rgba(138, 12, 36, 0.55);
+  background: rgba(138, 12, 36, 0.58);
   border: 1px solid var(--silver-border);
 }
 
@@ -364,10 +435,10 @@ a:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 7px 10px;
+  padding: 8px 10px;
   border-radius: 10px;
   border: 1px solid var(--silver-border);
-  background: rgba(217, 225, 232, 0.06);
+  background: rgba(217, 225, 232, 0.07);
   color: var(--ice-silver);
   font-size: 12px;
   font-weight: 600;
@@ -376,96 +447,894 @@ a:focus-visible {
 
 .ern-replay-btn:hover {
   border-color: var(--crimson-glow);
-  background: rgba(138, 12, 36, 0.4);
+  background: rgba(138, 12, 36, 0.42);
 }
 
 /* ===================================================================
-   POST-OPENING ARRIVAL PLACEHOLDER (STAGE 1 -> READY FOR STAGE 2)
+   STAGE 2: HOME (GIANT NAME BEHIND PHOTO + RING + 4 BURN WINDOWS)
    =================================================================== */
-.stage-arrival-main {
-  position: relative;
+.hero-series-section {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 40px 172px 40px 48px;
-  overflow: hidden;
+  padding: 36px 0;
 }
 
-.arrival-burgundy-glow {
+.hero-stage-container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.hero-centerpiece {
+  position: relative;
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 18px;
+}
+
+.hero-burgundy-panel {
   position: absolute;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(138, 12, 36, 0.34), transparent 70%);
-  filter: blur(60px);
+  inset: 28px 14px 36px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(138, 12, 36, 0.36) 0%, rgba(11, 7, 9, 0.72) 78%);
+  border: 1px solid var(--silver-border);
+  box-shadow: var(--burgundy-shadow);
+  z-index: 1;
+}
+
+.hero-giant-backdrop-name {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 7.6vw, 108px);
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  color: rgba(217, 225, 232, 0.16);
+  -webkit-text-stroke: 1px rgba(217, 225, 232, 0.28);
+  z-index: 2;
+  user-select: none;
   pointer-events: none;
 }
 
-.arrival-stage-frame {
+.hero-glow-ring {
+  position: absolute;
+  top: 76px;
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(217, 225, 232, 0.38);
+  box-shadow: 0 0 48px rgba(224, 36, 74, 0.38), inset 0 0 36px rgba(138, 12, 36, 0.35);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-photo-stage {
   position: relative;
-  max-width: 760px;
+  z-index: 3;
+  height: 370px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.hero-clear-photo {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.9));
+}
+
+.hero-identity-caption {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--silver-border);
+  max-width: 92%;
+}
+
+.hic-role {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ice-silver);
+}
+
+.hic-tag {
+  font-size: 12.5px;
+  color: var(--ice-silver-soft);
+  margin-top: 2px;
+}
+
+/* 4 Drifting Paper-Burn Windows (About, Skills, Projects, Contact) */
+.hero-burn-windows-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hbw-deck {
+  position: relative;
+  min-height: 335px;
+  border-radius: 18px;
+}
+
+.hbw-card {
+  appearance: none;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  padding: 46px;
+  text-align: left;
+  padding: 30px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(22, 13, 18, 0.84), rgba(138, 12, 36, 0.24));
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--silver-border);
+  box-shadow: var(--burgundy-shadow), 0 24px 60px rgba(0, 0, 0, 0.78);
+  color: var(--ice-silver);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hbw-card.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 3;
+}
+
+.hbw-card.is-under {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.hbw-card.is-burning {
+  opacity: 1;
+  visibility: visible;
+  z-index: 4;
+}
+
+.hbw-burn-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: 18px;
+}
+
+.hbw-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ice-silver-soft);
+}
+
+.hbw-title {
+  font-family: var(--font-display);
+  font-size: 54px;
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  margin: 10px 0 6px;
+}
+
+.hbw-headline {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--crimson-glow);
+  margin-bottom: 8px;
+}
+
+.hbw-summary {
+  font-size: 14px;
+  color: var(--ice-silver-soft);
+}
+
+.hbw-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--silver-border);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ice-silver);
+}
+
+.hbw-paused {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--burgundy);
+}
+
+.hbw-tabs-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.hbw-tab-dot {
+  position: relative;
+  appearance: none;
+  padding: 9px 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--silver-border);
+  background: var(--glass-bg);
+  color: var(--ice-silver-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.hbw-tab-dot.active {
+  border-color: var(--ice-silver);
+  color: var(--ice-silver);
+  background: rgba(138, 12, 36, 0.38);
+}
+
+.hbw-tab-dot i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--crimson-glow), var(--ice-silver));
+}
+
+/* ===================================================================
+   STAGE 3A: ABOUT (SILHOUETTE + 3 STATEMENTS)
+   =================================================================== */
+.about-silhouette-grid {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.about-silhouette-stage {
+  --silhouette-mix: 0.65;
+  position: relative;
+  height: 390px;
+  border-radius: 18px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--silver-border);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: var(--burgundy-shadow);
+}
+
+.as-rim-aura {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  top: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 36, 74, 0.42), rgba(138, 12, 36, 0.14) 55%, transparent 72%);
+  filter: blur(20px);
+}
+
+.as-silhouette-img {
+  position: relative;
+  z-index: 2;
+  height: 92%;
+  width: auto;
+  object-fit: contain;
+  filter:
+    brightness(calc(0.9 - var(--silhouette-mix) * 0.62))
+    contrast(1.35)
+    drop-shadow(0 0 18px rgba(224, 36, 74, 0.55))
+    drop-shadow(0 0 6px rgba(217, 225, 232, 0.45));
+}
+
+.as-badge {
+  position: absolute;
+  bottom: 14px;
+  z-index: 3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: rgba(11, 7, 9, 0.85);
+  border: 1px solid var(--silver-border);
+}
+
+.about-statements-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-statement-item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--silver-border);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+.asi-num {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--crimson-glow);
+}
+
+.asi-text {
+  font-size: 15px;
+  color: var(--ice-silver);
+}
+
+/* ===================================================================
+   STAGE 3B: SKILLS (3D TILTING FROSTED GLASS TILES)
+   =================================================================== */
+.skills-tilt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.skill-tilt-tile {
+  padding: 26px;
+  border-radius: 16px;
+  border: 1px solid var(--silver-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+  transition: transform 0.18s ease-out, border-color 0.2s ease;
+  will-change: transform;
+}
+
+.skill-tilt-tile:hover {
+  border-color: var(--ice-silver);
+}
+
+.stt-cat {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--crimson-glow);
+  margin-bottom: 8px;
+}
+
+.stt-name {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.05;
+  color: var(--ice-silver);
+  margin-bottom: 10px;
+}
+
+.stt-desc {
+  font-size: 13.5px;
+  color: var(--ice-silver-soft);
+}
+
+/* ===================================================================
+   STAGE 4: PROJECTS — 3D CLOSED HARDCOVER BOOKS (NO CROSSHAIRS/DOTS!)
+   =================================================================== */
+.books-corridor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  align-items: stretch;
+  perspective: 1400px;
+}
+
+.closed-book-slot {
+  transform: translateY(var(--corridor-shift, 0px));
+}
+
+.closed-book-trigger {
+  appearance: none;
+  position: relative;
+  width: 100%;
+  height: 390px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  perspective: 1200px;
+}
+
+/* Inner open pages shown briefly as hardcover swings open */
+.book-inner-pages {
+  position: absolute;
+  inset: 4px 8px 8px 18px;
+  border-radius: 6px 12px 12px 6px;
+  background: linear-gradient(135deg, #1b1216, #0b0709);
+  border: 1px solid var(--silver-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--ice-silver);
+}
+
+.bip-tag {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ice-silver-soft);
+}
+
+.bip-enter {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--crimson-glow);
+}
+
+/* Right & bottom stacked book page ridges */
+.book-edge-right {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  bottom: 10px;
+  width: 10px;
+  border-radius: 0 8px 8px 0;
+  background: repeating-linear-gradient(
+    to right,
+    #d9e1e8 0px,
+    #d9e1e8 1px,
+    #251a1f 2px,
+    #d9e1e8 3px
+  );
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.book-edge-bottom {
+  position: absolute;
+  left: 16px;
+  right: 6px;
+  bottom: 0;
+  height: 10px;
+  border-radius: 0 0 8px 8px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #d9e1e8 0px,
+    #d9e1e8 1px,
+    #251a1f 2px,
+    #d9e1e8 3px
+  );
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* Swinging Front Hardcover (Clean title & details on top!) */
+.book-front-cover {
+  position: relative;
+  z-index: 3;
+  height: calc(100% - 8px);
+  width: calc(100% - 8px);
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  border-radius: 6px 14px 14px 6px;
+  background: linear-gradient(145deg, rgba(22, 12, 17, 0.94) 0%, rgba(11, 7, 9, 0.98) 100%);
+  border: 1px solid var(--silver-border);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(217, 225, 232, 0.28);
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.closed-book-trigger:hover .book-front-cover {
+  transform: rotateY(-14deg);
+  border-color: var(--ice-silver);
+  box-shadow: var(--burgundy-shadow), 10px 24px 48px rgba(0, 0, 0, 0.88);
+}
+
+.closed-book-slot.is-opening .book-front-cover {
+  transform: rotateY(-120deg);
+}
+
+.book-spine-left {
+  background: linear-gradient(180deg, #560716 0%, var(--burgundy) 50%, #3a040e 100%);
+  border-right: 1px solid rgba(217, 225, 232, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+
+.bs-band {
+  width: 100%;
+  height: 2px;
+  background: rgba(217, 225, 232, 0.45);
+}
+
+.bs-vol {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--ice-silver);
+}
+
+.book-cover-face {
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bcf-top-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.bcf-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: rgba(138, 12, 36, 0.45);
+  border: 1px solid rgba(217, 225, 232, 0.28);
+  color: var(--ice-silver);
+}
+
+.bcf-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--ice-silver);
+}
+
+.bcf-desc {
+  font-size: 12.5px;
+  color: var(--ice-silver-soft);
+  line-height: 1.5;
+}
+
+.bcf-bottom-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bcf-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.bcf-tools span {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(217, 225, 232, 0.07);
+  border: 1px solid var(--silver-border);
+  color: var(--ice-silver);
+}
+
+.bcf-cta {
+  padding-top: 8px;
+  border-top: 1px solid var(--silver-border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--crimson-glow);
+}
+
+/* Open Project Room Modal */
+.book-room-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(11, 7, 9, 0.88);
+  backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.book-room-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.book-room-panel {
+  width: min(920px, 95vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px 34px;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(22, 12, 17, 0.96), rgba(11, 7, 9, 0.98));
+  border: 1px solid rgba(217, 225, 232, 0.32);
+  box-shadow: var(--burgundy-shadow), 0 32px 90px rgba(0, 0, 0, 0.92);
+}
+
+.brp-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--silver-border);
+}
+
+.brp-back-btn {
+  appearance: none;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  border: 1px solid var(--silver-border);
+  background: rgba(138, 12, 36, 0.45);
+  color: var(--ice-silver);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.brp-vol {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ice-silver-soft);
+}
+
+.brp-content-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.brp-image-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--silver-border);
+  margin-bottom: 14px;
+}
+
+.brp-image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.brp-links-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brp-link-btn {
+  text-decoration: none;
+  padding: 10px 20px;
+  font-size: 13px;
+}
+
+.brp-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(138, 12, 36, 0.45);
+  border: 1px solid var(--silver-border);
+  margin-bottom: 10px;
+}
+
+.brp-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.02;
+  margin-bottom: 10px;
+}
+
+.brp-desc {
+  font-size: 14px;
+  color: var(--ice-silver-soft);
+  margin-bottom: 18px;
+}
+
+.brp-subhead {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--crimson-glow);
+  margin-bottom: 8px;
+}
+
+.brp-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.brp-highlights li {
+  font-size: 13.5px;
+  padding-left: 16px;
+  position: relative;
+}
+
+.brp-highlights li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--crimson-glow);
+}
+
+.brp-tools-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.brp-tool-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(217, 225, 232, 0.08);
+  border: 1px solid var(--silver-border);
+}
+
+/* ===================================================================
+   STAGE 5: FINALE ("LET'S BUILD" + LINKS + WATCH AGAIN)
+   =================================================================== */
+.finale-series-section {
+  min-height: 85vh;
+  align-items: center;
+  text-align: center;
+}
+
+.finale-glass-card {
+  width: min(820px, 100%);
+  padding: 44px 36px;
   border-radius: 20px;
   background: var(--glass-bg);
   backdrop-filter: blur(22px);
   border: 1px solid var(--silver-border);
-  box-shadow: var(--burgundy-shadow), 0 28px 70px rgba(0, 0, 0, 0.8);
+  box-shadow: var(--burgundy-shadow), 0 28px 80px rgba(0, 0, 0, 0.85);
 }
 
-.arrival-kicker {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  color: var(--crimson-glow);
-  margin-bottom: 10px;
-}
-
-.arrival-giant-name {
+.finale-headline {
   font-family: var(--font-display);
-  font-size: clamp(56px, 8vw, 108px);
-  line-height: 0.94;
+  font-size: clamp(58px, 8vw, 108px);
+  line-height: 0.92;
   letter-spacing: 0.03em;
   color: var(--ice-silver);
-  margin-bottom: 14px;
+  margin: 8px 0 12px;
 }
 
-.arrival-sub {
-  font-size: 16px;
+.finale-subline {
+  font-size: 15px;
   color: var(--ice-silver-soft);
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
-.arrival-stage-note {
-  margin-top: 22px;
+.finale-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 26px;
+  text-align: left;
+}
+
+.finale-link-tile {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(217, 225, 232, 0.05);
+  border: 1px solid var(--silver-border);
+  text-decoration: none;
+  color: var(--ice-silver);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.finale-link-tile:hover {
+  border-color: var(--ice-silver);
+  background: rgba(138, 12, 36, 0.36);
+}
+
+.flt-lbl {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--ice-silver-soft);
+}
+
+.flt-val {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.finale-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.series-footer {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 20px 170px 30px 42px;
   font-size: 12px;
-  color: rgba(217, 225, 232, 0.56);
-  letter-spacing: 0.04em;
+  color: var(--ice-silver-soft);
 }
 
 /* ===================================================================
    RESPONSIVE & REDUCED MOTION
    =================================================================== */
-@media (max-width: 820px) {
-  .ot-glass-card {
+@media (max-width: 1120px) {
+  .books-corridor-grid { grid-template-columns: repeat(2, 1fr); }
+  .closed-book-slot { transform: none; }
+}
+
+@media (max-width: 880px) {
+  .series-scroll-main,
+  .series-footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .series-scroll-main { padding-bottom: 88px; }
+
+  .ot-glass-card,
+  .hero-stage-container,
+  .about-silhouette-grid,
+  .skills-tilt-grid,
+  .brp-content-grid,
+  .finale-links-grid {
     grid-template-columns: 1fr;
-    padding: 24px;
-    gap: 20px;
-    text-align: center;
   }
 
-  .ot-photo-col {
-    height: 240px;
-  }
-
-  .ot-info-col {
-    align-items: center;
-  }
-
-  .stage-arrival-main {
-    padding: 28px 18px 90px;
-  }
+  .books-corridor-grid { grid-template-columns: 1fr; }
 
   .episode-right-nav {
     top: auto;
