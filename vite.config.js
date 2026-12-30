@@ -6,9 +6,15 @@ export default defineConfig({
   base: './',
   build: {
     outDir: 'dist',
-    assetsDir: 'assets-bundle'
+    assetsDir: 'assets-bundle',
+    rollupOptions: {
+      input: {
+        index: 'dev.html'
+      }
+    }
   },
   server: {
-    port: 5173
+    port: 5173,
+    open: '/dev.html'
   }
 });

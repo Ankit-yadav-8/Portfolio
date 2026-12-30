@@ -25,9 +25,24 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2'
 };
 
+const ASSET_EXTS = new Set(Object.keys(MIME_TYPES).filter((ext) => ext !== '.html'));
+
 const server = http.createServer((req, res) => {
-  const reqUrl = (req.url || '/').split('?')[0];
-  let filePath = path.join(ROOT_DIR, reqUrl === '/' ? 'index.html' : reqUrl);
+  let reqUrl = decodeURIComponent((req.url || '/').split('?')[0]);
+
+  // Support /Portfolio base subpath cleanly
+  if (reqUrl === '/Portfolio' || reqUrl === '/Portfolio/') {
+    reqUrl = '/';
+  } else if (reqUrl.startsWith('/Portfolio/')) {
+    reqUrl = reqUrl.slice('/Portfolio'.length);
+  }
+
+  if (reqUrl === '/favicon.ico') {
+    reqUrl = '/assets/favicon.svg';
+  }
+
+  const normalized = reqUrl === '/' ? '/index.html' : reqUrl;
+  let filePath = path.join(ROOT_DIR, normalized);
 
   if (!filePath.startsWith(ROOT_DIR)) {
     res.writeHead(403, { 'Content-Type': 'text/plain' });
@@ -36,10 +51,24 @@ const server = http.createServer((req, res) => {
   }
 
   const ext = path.extname(filePath).toLowerCase();
-  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
   fs.readFile(filePath, (err, content) => {
     if (err) {
+      // SPA / clean route fallback to index.html for non-asset URLs
+      if (err.code === 'ENOENT' && !ASSET_EXTS.has(ext)) {
+        const fallbackIndex = path.join(ROOT_DIR, 'index.html');
+        fs.readFile(fallbackIndex, (idxErr, idxContent) => {
+          if (idxErr) {
+            res.writeHead(404, { 'Content-Type': 'text/plain' });
+            res.end('404 Not Found');
+          } else {
+            res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+            res.end(idxContent);
+          }
+        });
+        return;
+      }
+
       if (err.code === 'ENOENT') {
         res.writeHead(404, { 'Content-Type': 'text/plain' });
         res.end('404 Not Found');
@@ -47,10 +76,12 @@ const server = http.createServer((req, res) => {
         res.writeHead(500, { 'Content-Type': 'text/plain' });
         res.end(`Server Error: ${err.code}`);
       }
-    } else {
-      res.writeHead(200, { 'Content-Type': contentType });
-      res.end(content);
+      return;
     }
+
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    res.writeHead(200, { 'Content-Type': contentType });
+    res.end(content);
   });
 });
 
