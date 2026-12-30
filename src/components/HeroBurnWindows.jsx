@@ -327,19 +327,6 @@ export default function HeroBurnWindows({ activeIntroLocked, onOpenProject, onBu
   return (
     <section className="hero-burn-showcase" id="hero">
       <div className="hero-series-stage">
-        <div className="hero-series-topbar">
-          <div className="cinematic-status-chip">
-            <span className="status-pulse-dot" />
-            <span>IIT ROORKEE • FULL-STACK &amp; AI DEVELOPER • FOUNDER &amp; CEO</span>
-          </div>
-          <div className="hero-window-counter">
-            <span className="hw-tag">WINDOW</span>
-            <span className="hw-num">0{activeIdx + 1}</span>
-            <span className="hw-sep">/</span>
-            <span className="hw-tot">04</span>
-          </div>
-        </div>
-
         <div
           className="hero-burn-deck"
           id="heroBurnDeck"

@@ -65,47 +65,47 @@ export default function ThreeSceneCanvas({ burnPulse = 0 }) {
 
     // High-gloss translucent 3D liquid glass materials (warm pearl silver & soft rose burgundy)
     const pearlLiquidMat = new THREE.MeshPhysicalMaterial({
-      color: 0xf4ece1,
-      metalness: 0.04,
-      roughness: 0.08,
-      transmission: 0.78,
-      thickness: 2.4,
-      ior: 1.48,
+      color: 0xf6efe6,
+      metalness: 0.02,
+      roughness: 0.06,
+      transmission: 0.84,
+      thickness: 2.2,
+      ior: 1.44,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.04,
+      clearcoatRoughness: 0.03,
       transparent: true,
-      opacity: 0.55
+      opacity: 0.28
     });
 
     const iceSilverLiquidMat = new THREE.MeshPhysicalMaterial({
-      color: 0xd9e3ee,
-      metalness: 0.08,
-      roughness: 0.07,
-      transmission: 0.75,
+      color: 0xe3ebf4,
+      metalness: 0.04,
+      roughness: 0.06,
+      transmission: 0.82,
       thickness: 2.0,
-      ior: 1.45,
+      ior: 1.43,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
+      clearcoatRoughness: 0.04,
       transparent: true,
-      opacity: 0.5
+      opacity: 0.26
     });
 
     const burgundyLiquidMat = new THREE.MeshPhysicalMaterial({
       color: 0x9e1b42,
-      metalness: 0.06,
-      roughness: 0.1,
-      transmission: 0.68,
+      metalness: 0.04,
+      roughness: 0.08,
+      transmission: 0.76,
       thickness: 1.8,
-      ior: 1.44,
+      ior: 1.42,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
+      clearcoatRoughness: 0.04,
       transparent: true,
-      opacity: 0.24
+      opacity: 0.14
     });
 
-    // Helper to build a smoothly morphing organic 3D liquid droplet
+    // Helper to build a smoothly morphing organic 3D liquid droplet (high-segment smooth sphere, zero facets)
     const createLiquidBlob = (radius, material, basePos, phaseOffset) => {
-      const geo = new THREE.IcosahedronGeometry(radius, 4);
+      const geo = new THREE.SphereGeometry(radius, 48, 48);
       const posAttr = geo.attributes.position;
       const basePositions = new Float32Array(posAttr.array.length);
       basePositions.set(posAttr.array);
