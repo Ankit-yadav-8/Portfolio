@@ -40,7 +40,12 @@ export default function HeroBurnWindows({ onNavigateSection }) {
 
           <h1 className="cinematic-name-title">
             <span className="name-gradient-text">
-              <WaterText text={win.title} mode="char" />
+              <span className="name-first">
+                <WaterText text="Ankit" mode="char" />
+              </span>{' '}
+              <span className="name-last">
+                <WaterText text="Kumar" mode="char" />
+              </span>
             </span>
             <svg className="name-dynamic-swoosh" viewBox="0 0 280 24" fill="none">
               <path

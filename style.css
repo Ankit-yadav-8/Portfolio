@@ -576,9 +576,14 @@ button, a { font-family: inherit; }
 .skill-card,
 .honor-card,
 .grand-spotlight-card,
+.podium-rank-card,
+.pms-card,
 .timeline-row,
+.about-story-card,
 .edu-card,
-.direct-link-card {
+.direct-link-card,
+.contact-form-card,
+.resume-sheet {
   position: relative;
   overflow: hidden;
 }
@@ -587,18 +592,23 @@ button, a { font-family: inherit; }
 .skill-card::before,
 .honor-card::before,
 .grand-spotlight-card::before,
+.podium-rank-card::before,
+.pms-card::before,
 .timeline-row::before,
+.about-story-card::before,
 .edu-card::before,
-.direct-link-card::before {
+.direct-link-card::before,
+.contact-form-card::before,
+.resume-sheet::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    circle 190px at var(--lx, 50%) var(--ly, 50%),
-    rgba(255, 255, 255, 0.65) 0%,
-    rgba(232, 180, 198, 0.18) 42%,
+    circle 210px at var(--lx, 50%) var(--ly, 50%),
+    rgba(196, 30, 74, 0.16) 0%,
+    rgba(142, 18, 51, 0.08) 44%,
     transparent 76%
   );
   transition: opacity 0.24s ease;
@@ -609,10 +619,36 @@ button, a { font-family: inherit; }
 .skill-card.is-liquid-hover::before,
 .honor-card.is-liquid-hover::before,
 .grand-spotlight-card.is-liquid-hover::before,
+.podium-rank-card.is-liquid-hover::before,
+.pms-card.is-liquid-hover::before,
 .timeline-row.is-liquid-hover::before,
+.about-story-card.is-liquid-hover::before,
 .edu-card.is-liquid-hover::before,
-.direct-link-card.is-liquid-hover::before {
+.direct-link-card.is-liquid-hover::before,
+.contact-form-card.is-liquid-hover::before,
+.resume-sheet.is-liquid-hover::before {
   opacity: 1;
+}
+
+.lb-front-cover::after,
+.skill-card::after,
+.honor-card::after,
+.timeline-row::after,
+.edu-card::after,
+.direct-link-card::after {
+  content: '';
+  position: absolute;
+  left: var(--lx, 50%);
+  top: var(--ly, 50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(196, 30, 74, 0.48);
+  background: radial-gradient(circle, rgba(196, 30, 74, 0.18), transparent 72%);
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
 }
 
 /* ===================================================================
@@ -977,16 +1013,25 @@ button, a { font-family: inherit; }
   font-family: var(--font-opening);
   font-size: clamp(50px, 5.8vw, 78px);
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 1.08;
   letter-spacing: 0.02em;
+  margin-top: 6px;
   margin-bottom: 10px;
 }
 
-.name-gradient-text,
-.name-gradient-text .water-char {
-  background: linear-gradient(155deg, #161014 28%, #5a0920 68%, #c41e4a 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.name-gradient-text {
+  background: none;
+  display: inline-block;
+}
+
+.name-first,
+.name-first .water-char {
+  color: #161014;
+}
+
+.name-last,
+.name-last .water-char {
+  color: #9e1238;
 }
 
 .name-dynamic-swoosh { display: block; width: 230px; height: 18px; margin-top: 2px; }
@@ -1292,7 +1337,7 @@ button, a { font-family: inherit; }
 .lbc-cover-thumb {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center center;
   display: block;
   transition: transform 0.6s ease;

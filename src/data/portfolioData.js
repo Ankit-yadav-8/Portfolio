@@ -14,7 +14,7 @@ export const PROFILE = {
   tagline:
     'Full-stack engineer & founder shipping MERN web platforms serving 1,00,000+ users, REST APIs, real-time analytics dashboards & applied computer vision.',
   photo: 'assets/ankit_portrait_cutout.png',
-  seriesTag: "ANKIT'S JOURNEY OF BECOMING A DEVELOPER",
+  seriesTag: "ANKIT'S JOURNEY • FROM CODE TO CREATION",
   location: 'Indian Institute of Technology (IIT) Roorkee • Electrical Engineering'
 };
 
@@ -35,7 +35,7 @@ export const HERO_WINDOWS = [
     id: 0,
     tabIndex: '01',
     tabName: 'Pilot • Ankit',
-    episodeKicker: "ANKIT'S JOURNEY OF BECOMING A DEVELOPER",
+    episodeKicker: "ANKIT'S JOURNEY • ENGINEER · FOUNDER · BUILDER",
     title: 'Ankit Kumar',
     subtitle: 'Indian Institute of Technology (IIT) Roorkee',
     roleLine: 'Full-Stack Developer | AI-Driven Analytics | Founder & CEO, Campus Point',
@@ -246,7 +246,8 @@ export const PROJECTS_LIST = [
     snippet:
       'Dynamic web ecosystem for Think India IIT Roorkee featuring live event schedules, directories, and student RSVPs.',
     stack: ['Node.js', 'Express', 'Responsive UI', 'CMS'],
-    previewImage: 'assets/room_clean.jpg',
+    previewImage: 'assets/thinkindia_preview.jpg',
+    showCoverPhoto: true,
     liveUrl: 'https://ankit-yadav-8.github.io/Portfolio/#projects',
     githubUrl: 'https://github.com/Ankit-yadav-8',
     deepDive: {
@@ -288,7 +289,8 @@ export const PROJECTS_LIST = [
     snippet:
       'End-to-end creator marketing & campaign analytics platform uniting multi-source data pipelines, live ROI dashboards & AI optimisation insights.',
     stack: ['AI Modules', 'Data Pipelines', 'Dashboards', 'MERN'],
-    previewImage: 'assets/cinematic_hero_concept.jpg',
+    previewImage: 'assets/24kmedia_preview.jpg',
+    showCoverPhoto: true,
     liveUrl: 'https://ankit-yadav-8.github.io/Portfolio/#projects',
     githubUrl: 'https://github.com/Ankit-yadav-8',
     deepDive: {
@@ -330,7 +332,8 @@ export const PROJECTS_LIST = [
     snippet:
       'Digitised IIT Roorkee hostel mess rebate platform replacing manual paperwork with automated opt-out validation, approval pipelines & role-based access.',
     stack: ['React.js', 'Node.js', 'Role-Based Auth', 'Workflows'],
-    previewImage: 'assets/room_concept.jpg',
+    previewImage: 'assets/appetizer_preview.jpg',
+    showCoverPhoto: true,
     liveUrl: 'https://ankit-yadav-8.github.io/Portfolio/#projects',
     githubUrl: 'https://github.com/Ankit-yadav-8',
     deepDive: {

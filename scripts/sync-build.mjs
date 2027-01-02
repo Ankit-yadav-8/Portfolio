@@ -26,6 +26,13 @@ if (fs.existsSync(distBundle)) {
   fs.cpSync(distBundle, rootBundle, { recursive: true });
 }
 
+// Sync `assets` -> `dist/assets` so static project previews & resume PDFs stay current in `dist/`
+const srcAssets = path.join(rootDir, 'assets');
+const distAssets = path.join(distDir, 'assets');
+if (fs.existsSync(srcAssets)) {
+  fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
+}
+
 // Ensure .nojekyll exists for GitHub Pages
 fs.writeFileSync(path.join(rootDir, '.nojekyll'), '');
 console.log('Synced production bundle to dist/index.html, root index.html, and assets-bundle/.');

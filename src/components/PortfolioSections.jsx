@@ -42,7 +42,7 @@ export function AchievementsSection() {
         <div className="spotlight-content-layout">
           <div className="spotlight-left">
             <h3 className="spotlight-title">
-              EcoLoop (LoopIIT) — Digital Waste Recovery &amp; Circular Recycling Platform
+              <WaterText text="EcoLoop (LoopIIT) — Digital Waste Recovery & Circular Recycling Platform" />
             </h3>
             <p className="spotlight-lead">
               Secured <strong>1st Place at SOCIOTHON 2026 (NSS, IIT Roorkee)</strong> among <strong>200+
@@ -102,7 +102,9 @@ export function AchievementsSection() {
             <span className="honor-org">⚡ National Engineering Entrance Examination</span>
             <span className="honor-year">2024</span>
           </div>
-          <h4 className="honor-name">JEE Advanced 2024 — AIR 4846</h4>
+          <h4 className="honor-name">
+            <WaterText text="JEE Advanced 2024 — AIR 4846" />
+          </h4>
           <p className="honor-desc">
             Secured <strong>All India Rank (AIR) 4846</strong> in <strong>JEE Advanced 2024</strong> among over
             250,000 top-qualifying engineering aspirants nationwide, earning admission into the prestigious{' '}
@@ -117,7 +119,9 @@ export function AchievementsSection() {
             <span className="honor-org">Board Examinations</span>
             <span className="honor-year">Academic Distinction</span>
           </div>
-          <h4 className="honor-name">Class 12th: 97.60% | Class 10th: 93.67%</h4>
+          <h4 className="honor-name">
+            <WaterText text="Class 12th: 97.60% | Class 10th: 93.67%" />
+          </h4>
           <p className="honor-desc">
             Achieved top 0.1% academic rank at Swami Vivekanand Senior Secondary School (Alwar, Rajasthan) with{' '}
             <strong>97.60% aggregate</strong> in Class 12th Board examinations and <strong>93.67% aggregate</strong>{' '}
@@ -150,14 +154,14 @@ export function ExperienceSection() {
         {EXPERIENCE_ROLES.map((item) => (
           <div key={item.org + item.role} className="timeline-row stagger-3d">
             <div className="tl-left">
-              <span className="tl-role">{item.role}</span>
+              <span className="tl-role"><WaterText text={item.role} /></span>
               <span className="tl-period">{item.period}</span>
             </div>
             <div className="tl-center">
               <div className={`tl-dot ${item.dotClass}`} />
             </div>
             <div className="tl-right">
-              <h3 className="tl-org">{item.org}</h3>
+              <h3 className="tl-org"><WaterText text={item.org} /></h3>
               <ul className="tl-list">
                 {item.bullets.map((b) => (
                   <li key={b.text}>
@@ -196,16 +200,16 @@ function TiltSkillCard({ cat, index = 0 }) {
     >
       <div className="sc-head">
         <span className="sc-icon">{cat.icon}</span>
-        <h4>{cat.title}</h4>
+        <h4><WaterText text={cat.title} /></h4>
       </div>
       <div className="skill-desc-list">
         {cat.items.map((skill) => (
           <div key={skill.name} className="skill-desc-item">
             <div className="sdi-header">
               <span className="sdi-bullet" />
-              <span className="sdi-name">{skill.name}</span>
+              <span className="sdi-name"><WaterText text={skill.name} /></span>
             </div>
-            <p className="sdi-desc">{skill.desc}</p>
+            <p className="sdi-desc"><WaterText text={skill.desc} /></p>
           </div>
         ))}
       </div>
@@ -271,7 +275,7 @@ export function AboutSection() {
       <div className="about-grid-layout">
         <div className="about-left-col">
           <div className="about-story-card">
-            <h3>Full-Stack Engineering, Applied AI &amp; Founder Ownership</h3>
+            <h3><WaterText text="Full-Stack Engineering, Applied AI & Founder Ownership" /></h3>
             <p>
               I’m <strong>Ankit Kumar</strong>, a student at <strong>IIT Roorkee</strong> and a full-stack engineer who
               builds and ships production web platforms on the <strong>MERN stack</strong> — including systems serving{' '}
@@ -969,10 +973,10 @@ export function ResumeSection({ onOpenModal }) {
           <span>CURRICULUM VITAE • CHAPTER 06</span>
         </div>
         <h2 className="section-heading">
-          Official <span className="highlight-burgundy">Resume</span>
+          <WaterText text="Official" /> <span className="highlight-burgundy"><WaterText text="Resume" /></span>
         </h2>
         <p className="section-subtext">
-          Full-Stack Developer, Founder &amp; IIT Roorkee Engineer — inspect inline or download the 1-page PDF.
+          <WaterText text="Full-Stack Developer, Founder & IIT Roorkee Engineer — inspect inline or download the 1-page PDF." />
         </p>
       </div>
 

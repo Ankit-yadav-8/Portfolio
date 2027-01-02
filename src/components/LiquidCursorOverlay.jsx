@@ -13,15 +13,21 @@ const LIQUID_TARGET_SELECTOR = [
   '.su-node-pill',
   '.lbc-external-pill',
   '.chamber-close-btn',
+  '.dph-btn',
   '.luxury-book-trigger',
   '.lb-front-cover',
   '.skill-card',
   '.honor-card',
   '.grand-spotlight-card',
+  '.podium-rank-card',
+  '.pms-card',
   '.timeline-row',
   '.direct-link-card',
+  '.contact-form-card',
+  '.about-story-card',
   '.edu-card',
-  '.terminal-cli-window'
+  '.terminal-cli-window',
+  '.resume-sheet'
 ].join(', ');
 
 /**
@@ -209,8 +215,8 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
       pointer.ringR += (pointer.targetRingR - pointer.ringR) * 0.16;
 
       if (pointer.active) {
-        // Subtle fine silk filament hairline when moving swiftly
-        if (pointer.speed > 4) {
+        // Subtle fine silk filament hairline trailing smoothly
+        if (pointer.speed > 2) {
           ctx.save();
           ctx.beginPath();
           ctx.moveTo(trail[0].x, trail[0].y);
@@ -219,41 +225,50 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
             const yc = (trail[i].y + trail[i + 1].y) * 0.5;
             ctx.quadraticCurveTo(trail[i].x, trail[i].y, xc, yc);
           }
-          ctx.strokeStyle = `rgba(142, 18, 51, ${Math.min(0.26, pointer.speed * 0.009)})`;
-          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = `rgba(196, 30, 74, ${Math.min(0.42, 0.14 + pointer.speed * 0.012)})`;
+          ctx.lineWidth = 2.4;
           ctx.lineCap = 'round';
           ctx.stroke();
           ctx.restore();
         }
 
-        // Translucent frosted glass outer halo around cursor
+        // Translucent Rose-Pearl Refractive Water Lens Halo around cursor (clearly visible on ALL light pages)
         ctx.save();
         const halo = ctx.createRadialGradient(
-          pointer.ringX - pointer.ringR * 0.3,
-          pointer.ringY - pointer.ringR * 0.3,
+          pointer.ringX - pointer.ringR * 0.28,
+          pointer.ringY - pointer.ringR * 0.28,
           1,
           pointer.ringX,
           pointer.ringY,
           pointer.ringR
         );
-        halo.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
-        halo.addColorStop(0.65, 'rgba(232, 180, 194, 0.12)');
-        halo.addColorStop(1, 'rgba(142, 18, 51, 0.06)');
+        halo.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
+        halo.addColorStop(0.55, 'rgba(196, 30, 74, 0.16)');
+        halo.addColorStop(1, 'rgba(142, 18, 51, 0.08)');
         ctx.fillStyle = halo;
         ctx.beginPath();
         ctx.arc(pointer.ringX, pointer.ringY, pointer.ringR, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.strokeStyle = pointer.hoveringTarget
-          ? 'rgba(196, 30, 74, 0.62)'
-          : 'rgba(142, 18, 51, 0.34)';
-        ctx.lineWidth = pointer.hoveringTarget ? 1.5 : 1.1;
+          ? 'rgba(196, 30, 74, 0.76)'
+          : 'rgba(142, 18, 51, 0.45)';
+        ctx.lineWidth = pointer.hoveringTarget ? 1.8 : 1.25;
         ctx.stroke();
 
-        // Precision center burgundy dot
+        // Outer soft meniscus ring when hovering cards/buttons/text
+        if (pointer.hoveringTarget) {
+          ctx.beginPath();
+          ctx.arc(pointer.ringX, pointer.ringY, pointer.ringR + 7, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(196, 30, 74, 0.24)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        // Precision center burgundy drop dot
         ctx.beginPath();
-        ctx.arc(pointer.x, pointer.y, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#8e1233';
+        ctx.arc(pointer.x, pointer.y, 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#9e1238';
         ctx.fill();
         ctx.restore();
       }
