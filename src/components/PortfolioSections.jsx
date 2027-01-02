@@ -6,7 +6,6 @@ import {
   SKILLS_CATEGORIES
 } from '../data/portfolioData';
 import { audioEngine } from '../utils/audioEngine';
-import SkillsUniverse from './SkillsUniverse';
 
 export function AchievementsSection() {
   return (
@@ -219,21 +218,17 @@ export function SkillsSection() {
       <div className="section-header-center">
         <div className="header-pill">
           <span className="pill-ico">⚙️</span>
-          <span>TECHNICAL UNIVERSE • CHAPTER 04</span>
+          <span>TECHNICAL ARSENAL • CHAPTER 04</span>
         </div>
         <h2 className="section-heading">
-          Interactive <span className="highlight-silver">3D Tech Constellation</span>
+          Skills &amp; <span className="highlight-silver">Competencies</span>
         </h2>
         <p className="section-subtext">
-          Hover or tap any connected node below to inspect skills &amp; engineering architecture live.
+          Embedded 3D interactive skill columns — the core stack powering every product and system.
         </p>
       </div>
 
-      <div className="stagger-3d">
-        <SkillsUniverse />
-      </div>
-
-      <div className="skills-grid-quad">
+      <div className="skills-grid-quad stagger-3d">
         {SKILLS_CATEGORIES.map((cat, idx) => (
           <TiltSkillCard key={cat.title} cat={cat} index={idx} />
         ))}
