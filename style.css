@@ -855,12 +855,112 @@ button, a { font-family: inherit; }
   perspective: 1600px;
 }
 
+.liquid-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
 .section-container.spatial-chapter {
+  position: relative;
   margin-bottom: 108px;
   padding-bottom: 64px;
   border-bottom: 1px solid rgba(217, 225, 232, 0.08);
   perspective: 1400px;
+  overflow: hidden;
 }
+
+/* Optical Scroll-Triggered Chapter Transition Layers */
+.sc-effect-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sc-effect-tag {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: rgba(217, 225, 232, 0.42);
+  border-right: 2px solid var(--burgundy-ruby);
+  padding-right: 8px;
+}
+
+/* 1. Glass Shutter Blades */
+.sc-shutter-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  perspective: 1200px;
+}
+
+.sc-shutter-blade {
+  height: 100%;
+  background: linear-gradient(180deg, rgba(217, 225, 232, 0.14) 0%, rgba(138, 12, 36, 0.24) 55%, rgba(11, 7, 9, 0.65) 100%);
+  border-left: 1px solid rgba(217, 225, 232, 0.28);
+  transform-origin: left center;
+}
+
+/* 2 & 6. Silk Page & Liquid Glass Diagonal Specular Sweep */
+.sc-sweep-sheen {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  height: 46%;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+.sc-sweep-sheen.silk-page {
+  background: linear-gradient(180deg, transparent 0%, rgba(217, 225, 232, 0.16) 46%, rgba(216, 43, 82, 0.28) 54%, transparent 100%);
+  filter: blur(8px);
+}
+
+.sc-sweep-sheen.liquid-glass {
+  height: 36%;
+  background: linear-gradient(180deg, transparent 0%, rgba(217, 225, 232, 0.24) 50%, rgba(138, 12, 36, 0.18) 65%, transparent 100%);
+  border-top: 1px solid rgba(217, 225, 232, 0.35);
+  border-bottom: 1px solid rgba(216, 43, 82, 0.35);
+  backdrop-filter: blur(8px);
+}
+
+/* 3, 4, 5. Pond Ripple, Portal Zoom & Ink Reveal Radial Bursts */
+.sc-burst-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sc-burst-ring {
+  position: absolute;
+  border-radius: 50%;
+  transform-origin: center center;
+}
+
+.sc-burst-wrap.pond-ripple .sc-burst-ring.r1 { width: 280px; height: 280px; border: 2px solid rgba(217, 225, 232, 0.55); box-shadow: 0 0 28px rgba(217, 225, 232, 0.3); }
+.sc-burst-wrap.pond-ripple .sc-burst-ring.r2 { width: 210px; height: 210px; border: 1.5px solid rgba(216, 43, 82, 0.65); }
+.sc-burst-wrap.pond-ripple .sc-burst-ring.r3 { width: 140px; height: 140px; border: 1px solid rgba(217, 225, 232, 0.7); }
+
+.sc-burst-wrap.portal-zoom .sc-burst-ring.r1 { width: 320px; height: 320px; border: 3px solid var(--burgundy-ruby); box-shadow: 0 0 55px rgba(184, 20, 54, 0.65), inset 0 0 40px rgba(217, 225, 232, 0.25); }
+.sc-burst-wrap.portal-zoom .sc-burst-ring.r2 { width: 220px; height: 220px; border: 1.5px dashed var(--ice-silver); }
+.sc-burst-wrap.portal-zoom .sc-burst-ring.r3 { width: 130px; height: 130px; background: radial-gradient(circle, rgba(217, 225, 232, 0.28) 0%, transparent 72%); }
+
+.sc-burst-wrap.ink-reveal .sc-burst-ring.r1 { width: 340px; height: 260px; border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%; background: radial-gradient(circle, rgba(138, 12, 36, 0.44) 0%, rgba(11, 7, 9, 0.78) 55%, transparent 78%); }
+.sc-burst-wrap.ink-reveal .sc-burst-ring.r2 { width: 240px; height: 200px; border-radius: 58% 42% 45% 55%; border: 1.5px solid rgba(216, 43, 82, 0.45); }
+.sc-burst-wrap.ink-reveal .sc-burst-ring.r3 { width: 160px; height: 160px; border: 1px solid rgba(217, 225, 232, 0.25); }
 
 .section-container.spatial-chapter:last-child {
   border-bottom: none;
@@ -1562,6 +1662,8 @@ button, a { font-family: inherit; }
   .opening-stage-root,
   .liquid-glass-backdrop,
   .three-bg-canvas,
+  .liquid-cursor-canvas,
+  .sc-effect-overlay,
   .scene-transition-veil,
   .right-glass-column,
   .mobile-glass-topbar,

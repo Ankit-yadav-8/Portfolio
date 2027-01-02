@@ -3,6 +3,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ThreeSceneCanvas from './components/ThreeSceneCanvas';
+import LiquidCursorOverlay from './components/LiquidCursorOverlay';
 import OpeningSequence from './components/OpeningSequence';
 import RightGlassNav from './components/RightGlassNav';
 import HeroBurnWindows from './components/HeroBurnWindows';
@@ -74,6 +75,14 @@ export default function App() {
 
   const scrollRatioRef = useRef(0);
   const lenisRef = useRef(null);
+  const prevSectionRef = useRef('hero');
+  const veilTimerRef = useRef(null);
+
+  const triggerHorizonVeil = () => {
+    if (veilTimerRef.current) clearTimeout(veilTimerRef.current);
+    setTransitionActive(true);
+    veilTimerRef.current = setTimeout(() => setTransitionActive(false), 320);
+  };
 
   useEffect(() => {
     setWebGLSupported(detectWebGL());
@@ -118,6 +127,10 @@ export default function App() {
         if (rect.top <= mid && rect.bottom >= 80) {
           current = sec.id;
         }
+      }
+      if (prevSectionRef.current !== current) {
+        prevSectionRef.current = current;
+        if (!reducedMotion) triggerHorizonVeil();
       }
       setActiveSection(current);
     };
@@ -214,6 +227,9 @@ export default function App() {
         aria-hidden="true"
       />
 
+      {/* Viscous Liquid Flow & Pond Ripple Cursor Canvas */}
+      <LiquidCursorOverlay reducedMotion={reducedMotion} />
+
       <RightGlassNav
         activeSection={activeSection}
         soundEnabled={soundEnabled}
@@ -226,38 +242,38 @@ export default function App() {
       <HeroBurnWindows onNavigateSection={handleNavigateSection} />
 
       <main className="page-content-wrapper spatial-series-world" id="spatialWorld">
-        <SpatialChapter id="achievements">
+        <SpatialChapter id="achievements" effect="glass-shutter">
           <AchievementsSection />
         </SpatialChapter>
 
-        <SpatialChapter id="projects">
+        <SpatialChapter id="projects" effect="silk-page">
           <ProjectsBooksSection
             isLightweight={isLightweight}
             onOpenProject={(key) => setActiveProjectKey(key)}
           />
         </SpatialChapter>
 
-        <SpatialChapter id="experience">
+        <SpatialChapter id="experience" effect="pond-ripple">
           <ExperienceSection />
         </SpatialChapter>
 
-        <SpatialChapter id="skills">
+        <SpatialChapter id="skills" effect="portal-zoom">
           <SkillsSection />
         </SpatialChapter>
 
-        <SpatialChapter id="about">
+        <SpatialChapter id="about" effect="ink-reveal">
           <AboutSection />
         </SpatialChapter>
 
-        <SpatialChapter id="resume">
+        <SpatialChapter id="resume" effect="liquid-glass">
           <ResumeSection onOpenModal={() => setResumeOpen(true)} />
         </SpatialChapter>
 
-        <SpatialChapter id="terminal-section">
+        <SpatialChapter id="terminal-section" effect="glass-shutter">
           <TerminalConsole onOpenProject={(key) => setActiveProjectKey(key)} />
         </SpatialChapter>
 
-        <SpatialChapter id="contact">
+        <SpatialChapter id="contact" effect="portal-zoom">
           <ContactSection onReplayOpening={handleReplayOpening} />
         </SpatialChapter>
       </main>
