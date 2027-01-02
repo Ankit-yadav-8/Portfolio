@@ -350,7 +350,7 @@ export function AboutSection() {
   );
 }
 
-export function TerminalConsole({ onOpenProject }) {
+export function TerminalConsole({ onOpenProject, onNavigateSection }) {
   const [input, setInput] = useState('');
   const [logs, setLogs] = useState([
     { type: 'silver', html: 'System initialized: Ankit Kumar Spatial Series Console v4.0 (React + Three.js)' },
@@ -367,12 +367,14 @@ export function TerminalConsole({ onOpenProject }) {
     }
   }, [logs]);
 
-  const teleport = (targetId, highlightGold = false) => {
+  const teleport = (secId, targetId = null, highlightGold = false) => {
     audioEngine.playWarpTeleport();
-    const el = document.getElementById(targetId);
+    if (onNavigateSection) {
+      onNavigateSection(secId, targetId);
+      return;
+    }
+    const el = document.getElementById(targetId || secId);
     if (!el) return;
-    const y = el.getBoundingClientRect().top + window.pageYOffset - 70;
-    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
     const cls = highlightGold ? 'terminal-nav-highlight-gold' : 'terminal-nav-highlight';
     el.classList.remove('terminal-nav-highlight', 'terminal-nav-highlight-gold');
     void el.offsetWidth;
@@ -410,7 +412,7 @@ export function TerminalConsole({ onOpenProject }) {
         { type: 'info', html: '[BOOK SPREAD] Opening Campus Point Volume 02...' }
       );
       setTimeout(() => {
-        teleport('project-campuspoint');
+        teleport('projects', 'project-campuspoint');
         if (onOpenProject) onOpenProject('campuspoint');
       }, 320);
     } else if (cmd === 'socithon' || cmd === 'ewaste' || cmd === 'winner') {
@@ -418,17 +420,17 @@ export function TerminalConsole({ onOpenProject }) {
         { type: 'code', html: "SocithonGrandWinner.verify({ place: '#1', partner: 'IITR NSS x ElevenLabs' });" },
         { type: 'gold', html: '[1ST POSITION] Teleporting to Socithon Spotlight...' }
       );
-      setTimeout(() => teleport('spotlight-socithon', true), 220);
+      setTimeout(() => teleport('achievements', 'spotlight-socithon', true), 220);
     } else if (cmd === 'jee' || cmd === 'rank' || cmd === 'air') {
       nextEntries.push(
         { type: 'code', html: "{ exam: 'JEE Advanced 2024', rank: 4846, dept: 'Electrical Engineering @ IIT Roorkee' }" },
         { type: 'gold', html: '[VERIFIED] Jumping to JEE Advanced AIR 4846 credential...' }
       );
-      setTimeout(() => teleport('card-jee', true), 220);
+      setTimeout(() => teleport('achievements', 'card-jee', true), 220);
     } else if (cmd === 'skills' || cmd === 'stack') {
       nextEntries.push(
         { type: 'code', html: "const stack = ['React', 'Three.js', 'Node.js', 'Express.js', 'C++', 'Python'];" },
-        { type: 'info', html: '[WARP TELEPORT] Scrolling inside Skills Arsenal...' }
+        { type: 'info', html: '[WARP TELEPORT] Switching to Skills Arsenal...' }
       );
       setTimeout(() => teleport('skills'), 220);
     } else if (cmd === 'about' || cmd === 'whoami') {
@@ -458,7 +460,7 @@ export function TerminalConsole({ onOpenProject }) {
         if (onOpenProject) onOpenProject(cmd);
       }, 280);
     } else if (cmd === 'home' || cmd === 'top') {
-      nextEntries.push({ type: 'info', html: '[WARP TELEPORT] Returning to Hero 4-Window Premiere...' });
+      nextEntries.push({ type: 'info', html: '[WARP TELEPORT] Returning to Hero Premiere...' });
       setTimeout(() => teleport('hero'), 180);
     } else {
       nextEntries.push({

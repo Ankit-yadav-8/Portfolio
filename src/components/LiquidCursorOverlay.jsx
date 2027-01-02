@@ -24,22 +24,11 @@ const LIQUID_TARGET_SELECTOR = [
   '.terminal-cli-window'
 ].join(', ');
 
-const CARD_SCROLL_SELECTOR = [
-  '.luxury-book-slot',
-  '.skill-card',
-  '.honor-card',
-  '.grand-spotlight-card',
-  '.timeline-row',
-  '.edu-card',
-  '.terminal-cli-window'
-].join(', ');
-
 /**
- * Interactive Fluid Cursor, Inside-Element Liquid Pool & Scroll-Wave Overlay
- * - Renders multi-strand Ice Silver & Burgundy silk ribbons + drifting droplets + scroll wakes
- * - Morphs magnetic cursor halo when hovering interactive buttons & cards
- * - Drives internal CSS liquid refraction (`--lx`, `--ly`, `.is-liquid-hover`, `.is-liquid-burst`)
- *   and scroll-velocity wave sheen (`--scroll-wave`) across cards during scrolling
+ * Refined Light-Theme Liquid Silk & Floating Bubbles Cursor + Interactive Surface Pool
+ * - Precision burgundy cursor dot + lag-damped translucent pearl glass ring
+ * - Buoyant 3D-shaded translucent liquid bubbles drifting gently off fast movement & clicks
+ * - Subtle inside-button / inside-card liquid specular pool (`--lx`, `--ly`) + click ripple ring
  */
 export default function LiquidCursorOverlay({ reducedMotion = false }) {
   const canvasRef = useRef(null);
@@ -60,54 +49,51 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
     };
     window.addEventListener('resize', onResize);
 
-    // Fluid chain nodes + expanding pond ripples + flowing droplets
-    const trail = Array.from({ length: 22 }, () => ({
+    const trail = Array.from({ length: 12 }, () => ({
       x: width * 0.5,
-      y: height * 0.5,
-      vx: 0,
-      vy: 0
+      y: height * 0.5
     }));
+    const bubbles = [];
     const ripples = [];
-    const droplets = [];
+
     const pointer = {
       x: width * 0.5,
       y: height * 0.5,
+      ringX: width * 0.5,
+      ringY: height * 0.5,
+      ringR: 16,
+      targetRingR: 16,
       active: false,
       speed: 0,
       hoveringTarget: false
     };
 
-    let lastRippleAt = 0;
-    let lastScrollY = window.scrollY;
-    let scrollEnergy = 0;
-    let scrollRafPending = false;
+    let lastBubbleAt = 0;
     let activeHoverEl = null;
 
-    const spawnRipple = (x, y, maxR = 115, intensity = 1) => {
+    const spawnBubble = (x, y, vx = 0, vy = 0, sizeScale = 1) => {
+      bubbles.push({
+        x: x + (Math.random() - 0.5) * 18,
+        y: y + (Math.random() - 0.5) * 14,
+        vx: vx * 0.08 + (Math.random() - 0.5) * 0.7,
+        vy: -0.55 - Math.random() * 0.95 + vy * 0.04,
+        r: (4 + Math.random() * 8.5) * sizeScale,
+        alpha: 0.78,
+        rose: Math.random() > 0.55,
+        wobblePhase: Math.random() * Math.PI * 2
+      });
+      if (bubbles.length > 34) bubbles.shift();
+    };
+
+    const spawnRipple = (x, y, maxR = 76) => {
       ripples.push({
         x,
         y,
-        r: 8,
+        r: 6,
         maxR,
-        alpha: 0.58 * intensity,
-        lineWidth: 2.4 * intensity
+        alpha: 0.55
       });
-      if (ripples.length > 22) ripples.shift();
-    };
-
-    const spawnDroplets = (x, y, vx, vy, count = 2) => {
-      for (let i = 0; i < count; i++) {
-        droplets.push({
-          x: x + (Math.random() - 0.5) * 14,
-          y: y + (Math.random() - 0.5) * 14,
-          vx: vx * 0.16 + (Math.random() - 0.5) * 1.4,
-          vy: vy * 0.16 + (Math.random() - 0.5) * 1.4,
-          r: 1.8 + Math.random() * 2.8,
-          alpha: 0.72,
-          burgundy: i % 2 === 0
-        });
-      }
-      if (droplets.length > 48) droplets.splice(0, droplets.length - 48);
+      if (ripples.length > 10) ripples.shift();
     };
 
     const updateTargetCoords = (target, clientX, clientY) => {
@@ -126,6 +112,7 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
         activeHoverEl = null;
       }
       pointer.hoveringTarget = false;
+      pointer.targetRingR = 16;
     };
 
     const onMouseMove = (e) => {
@@ -136,7 +123,6 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
       pointer.y = e.clientY;
       pointer.active = true;
 
-      // Track inside-button / inside-card liquid coordinates
       const matched = e.target && e.target.closest ? e.target.closest(LIQUID_TARGET_SELECTOR) : null;
       if (matched !== activeHoverEl) {
         clearHoverTarget();
@@ -144,7 +130,8 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
           activeHoverEl = matched;
           activeHoverEl.classList.add('is-liquid-hover');
           pointer.hoveringTarget = true;
-          spawnRipple(e.clientX, e.clientY, 85, 0.8);
+          pointer.targetRingR = 23;
+          spawnBubble(e.clientX, e.clientY, 0, -1, 0.9);
         }
       }
       if (activeHoverEl) {
@@ -152,30 +139,27 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
       }
 
       const now = performance.now();
-      if (pointer.speed > 18) {
-        spawnDroplets(e.clientX, e.clientY, dx, dy, pointer.speed > 36 ? 3 : 1);
-      }
-      if (pointer.speed > 24 && now - lastRippleAt > 130) {
-        lastRippleAt = now;
-        spawnRipple(e.clientX, e.clientY, 70 + Math.min(95, pointer.speed), 0.78);
+      if (pointer.speed > 10 && now - lastBubbleAt > 68) {
+        lastBubbleAt = now;
+        spawnBubble(e.clientX, e.clientY, dx, dy, pointer.speed > 28 ? 1.15 : 0.85);
       }
     };
 
     const onPointerDown = (e) => {
-      spawnRipple(e.clientX, e.clientY, 165, 1.2);
-      spawnRipple(e.clientX, e.clientY, 105, 0.9);
-      spawnDroplets(e.clientX, e.clientY, 0, 0, 5);
+      spawnRipple(e.clientX, e.clientY, 82);
+      for (let i = 0; i < 4; i++) {
+        spawnBubble(e.clientX, e.clientY, (Math.random() - 0.5) * 6, -2, 1.05);
+      }
 
       const matched = e.target && e.target.closest ? e.target.closest(LIQUID_TARGET_SELECTOR) : null;
       if (matched) {
         updateTargetCoords(matched, e.clientX, e.clientY);
         matched.classList.remove('is-liquid-burst');
-        // Force animation restart for internal click ripple
         void matched.offsetWidth;
         matched.classList.add('is-liquid-burst');
         setTimeout(() => {
           if (matched) matched.classList.remove('is-liquid-burst');
-        }, 620);
+        }, 560);
       }
     };
 
@@ -184,126 +168,33 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
       clearHoverTarget();
     };
 
-    const updateCardsDuringScroll = () => {
-      scrollRafPending = false;
-      const vh = window.innerHeight || 800;
-      const cards = document.querySelectorAll(CARD_SCROLL_SELECTOR);
-      cards.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.bottom < -40 || rect.top > vh + 40) return;
-        const progress = Math.max(0, Math.min(1, 1 - rect.top / vh));
-        const wavePct = Math.round(progress * 125);
-        el.style.setProperty('--scroll-wave', `${wavePct}%`);
-      });
-    };
-
-    const onScroll = () => {
-      const currentY = window.scrollY;
-      const dy = currentY - lastScrollY;
-      lastScrollY = currentY;
-      scrollEnergy = Math.min(1, scrollEnergy + Math.min(0.45, Math.abs(dy) / 140));
-
-      const now = performance.now();
-      if (now - lastRippleAt > 210) {
-        lastRippleAt = now;
-        spawnRipple(
-          width * (0.22 + Math.random() * 0.56),
-          height * (0.28 + Math.random() * 0.44),
-          140,
-          0.65
-        );
-      }
-
-      if (!scrollRafPending) {
-        scrollRafPending = true;
-        requestAnimationFrame(updateCardsDuringScroll);
-      }
-    };
-
     window.addEventListener('mousemove', onMouseMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     document.addEventListener('mouseleave', onMouseLeave);
-    window.addEventListener('scroll', onScroll, { passive: true });
 
     let frameId = 0;
 
     const render = () => {
       frameId = requestAnimationFrame(render);
       ctx.clearRect(0, 0, width, height);
+      const t = performance.now() * 0.003;
 
-      // Update viscous fluid spring trail
-      let targetX = pointer.x;
-      let targetY = pointer.y;
-      for (let i = 0; i < trail.length; i++) {
-        const node = trail[i];
-        const stiffness = i === 0 ? 0.34 : 0.44;
-        const damping = 0.61;
-        node.vx = (node.vx + (targetX - node.x) * stiffness) * damping;
-        node.vy = (node.vy + (targetY - node.y) * stiffness) * damping;
-        node.x += node.vx;
-        node.y += node.vy;
-        targetX = node.x;
-        targetY = node.y;
+      // Update precision silk trail points cleanly
+      trail[0].x += (pointer.x - trail[0].x) * 0.45;
+      trail[0].y += (pointer.y - trail[0].y) * 0.45;
+      for (let i = 1; i < trail.length; i++) {
+        trail[i].x += (trail[i - 1].x - trail[i].x) * 0.36;
+        trail[i].y += (trail[i - 1].y - trail[i].y) * 0.36;
       }
 
-      // Vertical scroll liquid current wakes along left & right edges during scrolling
-      if (scrollEnergy > 0.02) {
-        ctx.save();
-        ctx.globalCompositeOperation = 'screen';
-        const lanes = [width * 0.08, width * 0.9];
-        const t = performance.now() * 0.004;
-        lanes.forEach((lx, idx) => {
-          ctx.beginPath();
-          for (let y = 0; y <= height; y += 28) {
-            const xOff = Math.sin(y * 0.012 + t * (idx === 0 ? 1 : -1)) * (14 * scrollEnergy);
-            if (y === 0) ctx.moveTo(lx + xOff, y);
-            else ctx.lineTo(lx + xOff, y);
-          }
-          ctx.strokeStyle =
-            idx === 0
-              ? `rgba(217, 225, 232, ${0.18 * scrollEnergy})`
-              : `rgba(216, 43, 82, ${0.24 * scrollEnergy})`;
-          ctx.lineWidth = 3.5;
-          ctx.lineCap = 'round';
-          ctx.stroke();
-        });
-        ctx.restore();
-      }
+      pointer.ringX += (pointer.x - pointer.ringX) * 0.18;
+      pointer.ringY += (pointer.y - pointer.ringY) * 0.18;
+      pointer.ringR += (pointer.targetRingR - pointer.ringR) * 0.16;
 
       if (pointer.active) {
-        ctx.save();
-        ctx.globalCompositeOperation = 'screen';
-
-        // Soft liquid cursor halo (stronger meniscus glow on hovered buttons/cards)
-        const haloRadius = pointer.hoveringTarget ? 148 : 124;
-        const aura = ctx.createRadialGradient(
-          trail[0].x,
-          trail[0].y,
-          2,
-          trail[0].x,
-          trail[0].y,
-          haloRadius
-        );
-        aura.addColorStop(0, pointer.hoveringTarget ? 'rgba(217, 225, 232, 0.24)' : 'rgba(217, 225, 232, 0.17)');
-        aura.addColorStop(0.42, pointer.hoveringTarget ? 'rgba(216, 43, 82, 0.2)' : 'rgba(216, 43, 82, 0.12)');
-        aura.addColorStop(1, 'rgba(138, 12, 36, 0)');
-        ctx.fillStyle = aura;
-        ctx.beginPath();
-        ctx.arc(trail[0].x, trail[0].y, haloRadius, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Magnetic meniscus ring when locked onto buttons or cards
-        if (pointer.hoveringTarget) {
-          ctx.beginPath();
-          ctx.arc(trail[0].x, trail[0].y, 22, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(217, 225, 232, 0.45)';
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
-        }
-
-        // Flowing dual silk fluid ribbons along cursor path
-        const boost = Math.min(8, pointer.speed * 0.14);
-        for (let pass = 0; pass < 2; pass++) {
+        // Subtle fine silk filament hairline when moving swiftly
+        if (pointer.speed > 4) {
+          ctx.save();
           ctx.beginPath();
           ctx.moveTo(trail[0].x, trail[0].y);
           for (let i = 1; i < trail.length - 1; i++) {
@@ -311,70 +202,110 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
             const yc = (trail[i].y + trail[i + 1].y) * 0.5;
             ctx.quadraticCurveTo(trail[i].x, trail[i].y, xc, yc);
           }
+          ctx.strokeStyle = `rgba(142, 18, 51, ${Math.min(0.26, pointer.speed * 0.009)})`;
+          ctx.lineWidth = 1.6;
           ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          if (pass === 0) {
-            ctx.strokeStyle = 'rgba(216, 43, 82, 0.28)';
-            ctx.lineWidth = 20 + boost;
-            ctx.shadowBlur = 24;
-            ctx.shadowColor = 'rgba(184, 20, 54, 0.55)';
-          } else {
-            ctx.strokeStyle = 'rgba(217, 225, 232, 0.4)';
-            ctx.lineWidth = 4.5 + boost * 0.25;
-            ctx.shadowBlur = 14;
-            ctx.shadowColor = 'rgba(217, 225, 232, 0.6)';
-          }
           ctx.stroke();
+          ctx.restore();
         }
+
+        // Translucent frosted glass outer halo around cursor
+        ctx.save();
+        const halo = ctx.createRadialGradient(
+          pointer.ringX - pointer.ringR * 0.3,
+          pointer.ringY - pointer.ringR * 0.3,
+          1,
+          pointer.ringX,
+          pointer.ringY,
+          pointer.ringR
+        );
+        halo.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+        halo.addColorStop(0.65, 'rgba(232, 180, 194, 0.12)');
+        halo.addColorStop(1, 'rgba(142, 18, 51, 0.06)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(pointer.ringX, pointer.ringY, pointer.ringR, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = pointer.hoveringTarget
+          ? 'rgba(196, 30, 74, 0.62)'
+          : 'rgba(142, 18, 51, 0.34)';
+        ctx.lineWidth = pointer.hoveringTarget ? 1.5 : 1.1;
+        ctx.stroke();
+
+        // Precision center burgundy dot
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#8e1233';
+        ctx.fill();
         ctx.restore();
       }
 
-      // Draw trailing fluid micro-droplets
-      for (let i = droplets.length - 1; i >= 0; i--) {
-        const dp = droplets[i];
-        dp.x += dp.vx;
-        dp.y += dp.vy;
-        dp.alpha *= 0.93;
-        dp.r *= 0.97;
-        if (dp.alpha <= 0.04 || dp.r <= 0.35) {
-          droplets.splice(i, 1);
-          continue;
-        }
-        ctx.beginPath();
-        ctx.arc(dp.x, dp.y, dp.r, 0, Math.PI * 2);
-        ctx.fillStyle = dp.burgundy
-          ? `rgba(216, 43, 82, ${dp.alpha})`
-          : `rgba(217, 225, 232, ${dp.alpha})`;
-        ctx.fill();
-      }
-
-      // Draw expanding concentric Pond Ripples
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.r += (rp.maxR - rp.r) * 0.065 + 1.35;
-        rp.alpha *= 0.935;
-        if (rp.alpha <= 0.015 || rp.r >= rp.maxR) {
-          ripples.splice(i, 1);
+      // Draw buoyant translucent liquid glass bubbles
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        b.x += b.vx + Math.sin(t + b.wobblePhase) * 0.25;
+        b.y += b.vy;
+        b.alpha *= 0.962;
+        if (b.alpha <= 0.04 || b.y < -30) {
+          bubbles.splice(i, 1);
           continue;
         }
 
         ctx.save();
-        ctx.beginPath();
-        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(217, 225, 232, ${rp.alpha * 0.72})`;
-        ctx.lineWidth = rp.lineWidth;
-        ctx.stroke();
+        const grad = ctx.createRadialGradient(
+          b.x - b.r * 0.32,
+          b.y - b.r * 0.32,
+          b.r * 0.08,
+          b.x,
+          b.y,
+          b.r
+        );
+        grad.addColorStop(0, `rgba(255, 255, 255, ${0.85 * b.alpha})`);
+        grad.addColorStop(
+          0.55,
+          b.rose ? `rgba(236, 175, 195, ${0.24 * b.alpha})` : `rgba(255, 245, 238, ${0.2 * b.alpha})`
+        );
+        grad.addColorStop(1, `rgba(142, 18, 51, ${0.38 * b.alpha})`);
 
         ctx.beginPath();
-        ctx.arc(rp.x, rp.y, rp.r * 0.76, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(216, 43, 82, ${rp.alpha * 0.5})`;
-        ctx.lineWidth = Math.max(0.8, rp.lineWidth * 0.72);
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.strokeStyle = b.rose
+          ? `rgba(196, 30, 74, ${0.42 * b.alpha})`
+          : `rgba(255, 255, 255, ${0.75 * b.alpha})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Crisp specular bubble glint
+        ctx.beginPath();
+        ctx.arc(b.x - b.r * 0.34, b.y - b.r * 0.34, Math.max(1, b.r * 0.22), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.9 * b.alpha})`;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Draw crisp water ripple rings on click
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += (rp.maxR - rp.r) * 0.08 + 1.2;
+        rp.alpha *= 0.92;
+        if (rp.alpha <= 0.02 || rp.r >= rp.maxR) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(142, 18, 51, ${rp.alpha * 0.52})`;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
         ctx.restore();
       }
 
-      pointer.speed *= 0.85;
-      scrollEnergy *= 0.92;
+      pointer.speed *= 0.82;
     };
 
     render();
@@ -386,7 +317,6 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('mouseleave', onMouseLeave);
-      window.removeEventListener('scroll', onScroll);
     };
   }, [reducedMotion]);
 

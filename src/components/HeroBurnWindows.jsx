@@ -46,9 +46,9 @@ export default function HeroBurnWindows({ onNavigateSection }) {
               />
               <defs>
                 <linearGradient id="nameSwooshGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#d9e1e8" stopOpacity="0.95" />
-                  <stop offset="52%" stopColor="#d82b52" stopOpacity="1" />
-                  <stop offset="100%" stopColor="#8a0c24" stopOpacity="0.85" />
+                  <stop offset="0%" stopColor="#161014" stopOpacity="0.88" />
+                  <stop offset="52%" stopColor="#c41e4a" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#8e1233" stopOpacity="0.72" />
                 </linearGradient>
               </defs>
             </svg>
