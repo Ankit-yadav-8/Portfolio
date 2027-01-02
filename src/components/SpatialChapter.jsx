@@ -15,13 +15,22 @@ const EFFECT_LABELS = {
 
 /**
  * Scroll-Driven Spatial Chapter Reveal
- * Each chapter uses a distinct optical + 3D GSAP ScrollTrigger transition:
+ * Supports 6 optical & 3D GSAP ScrollTrigger transitions:
  * glass-shutter | silk-page | pond-ripple | portal-zoom | ink-reveal | liquid-glass
  */
-export default function SpatialChapter({ id, effect = 'liquid-glass', children, className = '' }) {
+export default function SpatialChapter({
+  id,
+  chapterNum = '',
+  effect = 'liquid-glass',
+  onEnterChapter,
+  children,
+  className = ''
+}) {
   const secRef = useRef(null);
   const stageRef = useRef(null);
   const overlayRef = useRef(null);
+  const enterCbRef = useRef(onEnterChapter);
+  enterCbRef.current = onEnterChapter;
   const [inChamber, setInChamber] = useState(false);
 
   useEffect(() => {
@@ -40,22 +49,29 @@ export default function SpatialChapter({ id, effect = 'liquid-glass', children, 
       return undefined;
     }
 
+    const notifyEnter = () => {
+      setInChamber(true);
+      if (enterCbRef.current) {
+        enterCbRef.current(id, effect, chapterNum);
+      }
+    };
+
     const ctx = gsap.context(() => {
-      // Configure distinct entry transform & clip-path per transition mode
-      let fromProps = { y: 46, opacity: 0.15, scale: 0.94, rotateX: 5 };
+      // Configure vivid, unmistakable 3D entry transform & clip-path per transition mode
+      let fromProps = { y: 64, opacity: 0.08, scale: 0.92, rotateX: 7 };
       let toProps = { y: 0, opacity: 1, scale: 1, rotateX: 0 };
 
       if (effect === 'glass-shutter') {
-        fromProps = { y: 36, opacity: 0.1, rotateY: -6, scale: 0.95 };
+        fromProps = { y: 48, opacity: 0.06, rotateY: -9, scale: 0.93 };
         toProps = { y: 0, opacity: 1, rotateY: 0, scale: 1 };
       } else if (effect === 'silk-page') {
         fromProps = {
-          y: 52,
-          opacity: 0.12,
-          rotateX: 12,
-          rotateY: -5,
-          skewY: 1.5,
-          clipPath: 'polygon(0% 0%, 100% 0%, 100% 18%, 0% 42%)'
+          y: 68,
+          opacity: 0.08,
+          rotateX: 15,
+          rotateY: -8,
+          skewY: 2.2,
+          clipPath: 'polygon(0% 0%, 100% 0%, 100% 12%, 0% 36%)'
         };
         toProps = {
           y: 0,
@@ -67,21 +83,21 @@ export default function SpatialChapter({ id, effect = 'liquid-glass', children, 
         };
       } else if (effect === 'pond-ripple') {
         fromProps = {
-          scale: 0.92,
-          opacity: 0.15,
-          clipPath: 'circle(14% at 50% 18%)'
+          scale: 0.88,
+          opacity: 0.08,
+          clipPath: 'circle(8% at 50% 16%)'
         };
         toProps = {
           scale: 1,
           opacity: 1,
-          clipPath: 'circle(150% at 50% 18%)'
+          clipPath: 'circle(155% at 50% 16%)'
         };
       } else if (effect === 'portal-zoom') {
         fromProps = {
-          scale: 0.78,
-          z: -220,
-          opacity: 0.08,
-          rotateX: 6
+          scale: 0.72,
+          z: -320,
+          opacity: 0.05,
+          rotateX: 9
         };
         toProps = {
           scale: 1,
@@ -91,21 +107,21 @@ export default function SpatialChapter({ id, effect = 'liquid-glass', children, 
         };
       } else if (effect === 'ink-reveal') {
         fromProps = {
-          y: 30,
-          opacity: 0.1,
-          clipPath: 'ellipse(22% 14% at 50% 25%)'
+          y: 42,
+          opacity: 0.06,
+          clipPath: 'ellipse(16% 10% at 50% 22%)'
         };
         toProps = {
           y: 0,
           opacity: 1,
-          clipPath: 'ellipse(140% 140% at 50% 25%)'
+          clipPath: 'ellipse(150% 150% at 50% 22%)'
         };
       } else if (effect === 'liquid-glass') {
         fromProps = {
-          y: 55,
-          opacity: 0.12,
-          scale: 0.96,
-          filter: 'blur(8px)'
+          y: 70,
+          opacity: 0.08,
+          scale: 0.94,
+          filter: 'blur(11px)'
         };
         toProps = {
           y: 0,
@@ -120,11 +136,11 @@ export default function SpatialChapter({ id, effect = 'liquid-glass', children, 
         ease: 'power2.out',
         scrollTrigger: {
           trigger: sec,
-          start: 'top 92%',
-          end: 'top 28%',
+          start: 'top 95%',
+          end: 'top 30%',
           scrub: 0.55,
-          onEnter: () => setInChamber(true),
-          onEnterBack: () => setInChamber(true),
+          onEnter: notifyEnter,
+          onEnterBack: notifyEnter,
           onLeaveBack: () => setInChamber(false)
         }
       });
@@ -135,18 +151,18 @@ export default function SpatialChapter({ id, effect = 'liquid-glass', children, 
           const blades = overlay.querySelectorAll('.sc-shutter-blade');
           gsap.fromTo(
             blades,
-            { scaleX: 1, rotateY: 0, opacity: 0.92 },
+            { scaleX: 1, rotateY: 0, opacity: 0.96 },
             {
               scaleX: 0,
-              rotateY: 85,
+              rotateY: 88,
               opacity: 0,
               stagger: 0.06,
               ease: 'power2.inOut',
               scrollTrigger: {
                 trigger: sec,
-                start: 'top 88%',
+                start: 'top 92%',
                 end: 'top 25%',
-                scrub: 0.5
+                scrub: 0.45
               }
             }
           );
@@ -155,16 +171,16 @@ export default function SpatialChapter({ id, effect = 'liquid-glass', children, 
           if (sheen) {
             gsap.fromTo(
               sheen,
-              { yPercent: -35, opacity: 0.85 },
+              { yPercent: -45, opacity: 0.95 },
               {
-                yPercent: 145,
+                yPercent: 155,
                 opacity: 0,
                 ease: 'none',
                 scrollTrigger: {
                   trigger: sec,
-                  start: 'top 90%',
+                  start: 'top 92%',
                   end: 'top 18%',
-                  scrub: 0.5
+                  scrub: 0.45
                 }
               }
             );
@@ -173,17 +189,17 @@ export default function SpatialChapter({ id, effect = 'liquid-glass', children, 
           const rings = overlay.querySelectorAll('.sc-burst-ring');
           gsap.fromTo(
             rings,
-            { scale: 0.15, opacity: 0.95 },
+            { scale: 0.12, opacity: 1 },
             {
-              scale: 2.35,
+              scale: 2.6,
               opacity: 0,
-              stagger: 0.08,
+              stagger: 0.09,
               ease: 'power2.out',
               scrollTrigger: {
                 trigger: sec,
-                start: 'top 90%',
-                end: 'top 22%',
-                scrub: 0.5
+                start: 'top 92%',
+                end: 'top 20%',
+                scrub: 0.45
               }
             }
           );
@@ -195,16 +211,17 @@ export default function SpatialChapter({ id, effect = 'liquid-glass', children, 
       if (reveals.length > 0) {
         gsap.fromTo(
           reveals,
-          { y: 24, opacity: 0 },
+          { y: 28, opacity: 0, rotateX: 4 },
           {
             y: 0,
             opacity: 1,
-            stagger: 0.07,
+            rotateX: 0,
+            stagger: 0.08,
             duration: 0.65,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: sec,
-              start: 'top 78%',
+              start: 'top 80%',
               toggleActions: 'play none none reverse'
             }
           }
@@ -213,7 +230,7 @@ export default function SpatialChapter({ id, effect = 'liquid-glass', children, 
     }, secRef);
 
     return () => ctx.revert();
-  }, [effect]);
+  }, [effect, id, chapterNum]);
 
   return (
     <section
@@ -224,7 +241,10 @@ export default function SpatialChapter({ id, effect = 'liquid-glass', children, 
     >
       {/* Visual Optical Scroll Transition Curtain Layer */}
       <div ref={overlayRef} className="sc-effect-overlay" aria-hidden="true">
-        <span className="sc-effect-tag">{EFFECT_LABELS[effect]}</span>
+        <span className="sc-effect-tag">
+          {chapterNum ? `CH ${chapterNum} • ` : ''}
+          {EFFECT_LABELS[effect]}
+        </span>
 
         {effect === 'glass-shutter' && (
           <div className="sc-shutter-grid">

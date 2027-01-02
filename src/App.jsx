@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ThreeSceneCanvas from './components/ThreeSceneCanvas';
 import LiquidCursorOverlay from './components/LiquidCursorOverlay';
+import PageTransitionCurtain from './components/PageTransitionCurtain';
 import OpeningSequence from './components/OpeningSequence';
 import RightGlassNav from './components/RightGlassNav';
 import HeroBurnWindows from './components/HeroBurnWindows';
@@ -57,6 +58,18 @@ function detectWebGL() {
   }
 }
 
+const SECTION_TRANSITIONS = {
+  hero: { effect: 'liquid-glass', label: '00 • HERO PORTAL' },
+  achievements: { effect: 'glass-shutter', label: '01 • ACHIEVEMENTS' },
+  projects: { effect: 'silk-page', label: '02 • PROJECT VOLUMES' },
+  experience: { effect: 'pond-ripple', label: '03 • EXPERIENCE' },
+  skills: { effect: 'portal-zoom', label: '04 • TECH UNIVERSE' },
+  about: { effect: 'ink-reveal', label: '05 • ABOUT & IITR' },
+  resume: { effect: 'liquid-glass', label: '06 • RESUME' },
+  'terminal-section': { effect: 'glass-shutter', label: '07 • TERMINAL' },
+  contact: { effect: 'portal-zoom', label: '08 • CONTACT PORTAL' }
+};
+
 export default function App() {
   const shouldSkipInitially =
     typeof window !== 'undefined' &&
@@ -72,16 +85,32 @@ export default function App() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [webGLSupported, setWebGLSupported] = useState(true);
   const [transitionActive, setTransitionActive] = useState(false);
+  const [pageTransition, setPageTransition] = useState({ effect: 'liquid-glass', label: '', tick: 0 });
 
   const scrollRatioRef = useRef(0);
   const lenisRef = useRef(null);
   const prevSectionRef = useRef('hero');
   const veilTimerRef = useRef(null);
+  const lastCurtainAtRef = useRef(0);
 
-  const triggerHorizonVeil = () => {
+  const triggerHorizonVeil = (targetSectionId = 'hero', force = false) => {
+    const now = performance.now();
+    if (!force && now - lastCurtainAtRef.current < 420) return;
+    lastCurtainAtRef.current = now;
+
+    const meta = SECTION_TRANSITIONS[targetSectionId] || {
+      effect: 'liquid-glass',
+      label: ''
+    };
+    setPageTransition((prev) => ({
+      effect: meta.effect,
+      label: meta.label,
+      tick: prev.tick + 1
+    }));
+
     if (veilTimerRef.current) clearTimeout(veilTimerRef.current);
     setTransitionActive(true);
-    veilTimerRef.current = setTimeout(() => setTransitionActive(false), 320);
+    veilTimerRef.current = setTimeout(() => setTransitionActive(false), 520);
   };
 
   useEffect(() => {
@@ -130,7 +159,7 @@ export default function App() {
       }
       if (prevSectionRef.current !== current) {
         prevSectionRef.current = current;
-        if (!reducedMotion) triggerHorizonVeil();
+        if (!reducedMotion) triggerHorizonVeil(current);
       }
       setActiveSection(current);
     };
@@ -187,8 +216,8 @@ export default function App() {
     if (!el) return;
 
     if (!reducedMotion) {
-      setTransitionActive(true);
-      setTimeout(() => setTransitionActive(false), 380);
+      prevSectionRef.current = id;
+      triggerHorizonVeil(id, true);
     }
 
     if (lenisRef.current) {
@@ -221,11 +250,12 @@ export default function App() {
         </ThreeErrorBoundary>
       )}
 
-      {/* Dimensional 3D Horizon Page Transition Veil */}
+      {/* Dimensional 3D Horizon Page Transition Veil & Active Mode Curtain */}
       <div
         className={`scene-transition-veil ${transitionActive ? 'is-sweeping' : ''}`}
         aria-hidden="true"
       />
+      <PageTransitionCurtain transitionState={pageTransition} reducedMotion={reducedMotion} />
 
       {/* Viscous Liquid Flow & Pond Ripple Cursor Canvas */}
       <LiquidCursorOverlay reducedMotion={reducedMotion} />
@@ -242,38 +272,38 @@ export default function App() {
       <HeroBurnWindows onNavigateSection={handleNavigateSection} />
 
       <main className="page-content-wrapper spatial-series-world" id="spatialWorld">
-        <SpatialChapter id="achievements" effect="glass-shutter">
+        <SpatialChapter id="achievements" chapterNum="01" effect="glass-shutter">
           <AchievementsSection />
         </SpatialChapter>
 
-        <SpatialChapter id="projects" effect="silk-page">
+        <SpatialChapter id="projects" chapterNum="02" effect="silk-page">
           <ProjectsBooksSection
             isLightweight={isLightweight}
             onOpenProject={(key) => setActiveProjectKey(key)}
           />
         </SpatialChapter>
 
-        <SpatialChapter id="experience" effect="pond-ripple">
+        <SpatialChapter id="experience" chapterNum="03" effect="pond-ripple">
           <ExperienceSection />
         </SpatialChapter>
 
-        <SpatialChapter id="skills" effect="portal-zoom">
+        <SpatialChapter id="skills" chapterNum="04" effect="portal-zoom">
           <SkillsSection />
         </SpatialChapter>
 
-        <SpatialChapter id="about" effect="ink-reveal">
+        <SpatialChapter id="about" chapterNum="05" effect="ink-reveal">
           <AboutSection />
         </SpatialChapter>
 
-        <SpatialChapter id="resume" effect="liquid-glass">
+        <SpatialChapter id="resume" chapterNum="06" effect="liquid-glass">
           <ResumeSection onOpenModal={() => setResumeOpen(true)} />
         </SpatialChapter>
 
-        <SpatialChapter id="terminal-section" effect="glass-shutter">
+        <SpatialChapter id="terminal-section" chapterNum="07" effect="glass-shutter">
           <TerminalConsole onOpenProject={(key) => setActiveProjectKey(key)} />
         </SpatialChapter>
 
-        <SpatialChapter id="contact" effect="portal-zoom">
+        <SpatialChapter id="contact" chapterNum="08" effect="portal-zoom">
           <ContactSection onReplayOpening={handleReplayOpening} />
         </SpatialChapter>
       </main>
