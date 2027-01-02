@@ -36,11 +36,12 @@ const LIQUID_TARGET_SELECTOR = [
  * - Buoyant 3D-shaded translucent liquid bubbles drifting gently off fast movement & clicks
  * - Subtle inside-button / inside-card liquid specular pool (`--lx`, `--ly`) + click ripple ring
  */
-export default function LiquidCursorOverlay({ reducedMotion = false }) {
+export default function LiquidCursorOverlay({ reducedMotion = false, disabled = false }) {
   const canvasRef = useRef(null);
+  const off = reducedMotion || disabled;
 
   useEffect(() => {
-    if (reducedMotion) return undefined;
+    if (off) return undefined;
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
     const ctx = canvas.getContext('2d');
@@ -350,9 +351,9 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
       window.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('mouseleave', onMouseLeave);
     };
-  }, [reducedMotion]);
+  }, [off]);
 
-  if (reducedMotion) return null;
+  if (off) return null;
 
   return <canvas ref={canvasRef} className="liquid-cursor-canvas" aria-hidden="true" />;
 }

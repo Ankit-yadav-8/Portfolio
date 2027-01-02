@@ -56,6 +56,7 @@ export default function App() {
   const [soundEnabled, setSoundEnabled] = useState(audioEngine.enabled);
   const [isLightweight, setIsLightweight] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [disableCursorFx, setDisableCursorFx] = useState(false);
 
   const lenisRef = useRef(null);
 
@@ -63,8 +64,12 @@ export default function App() {
     const checkPerf = () => {
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const small = window.innerWidth < 768;
+      const coarse =
+        window.innerWidth <= 860 ||
+        (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
       setReducedMotion(Boolean(reduced));
       setIsLightweight(Boolean(reduced || small));
+      setDisableCursorFx(Boolean(reduced || coarse));
     };
     checkPerf();
     window.addEventListener('resize', checkPerf);
@@ -193,8 +198,8 @@ export default function App() {
       {/* Clean Light Pearl Glass Backdrop (No Background Objects/Circles) */}
       <div className="liquid-glass-backdrop" aria-hidden="true" />
 
-      {/* Liquid Cursor & Inside-Element Surface Sheen */}
-      <LiquidCursorOverlay reducedMotion={reducedMotion} />
+      {/* Liquid Cursor & Inside-Element Surface Sheen (Desktop Fine Pointer Only) */}
+      <LiquidCursorOverlay reducedMotion={reducedMotion} disabled={disableCursorFx} />
 
       <RightGlassNav
         activeSection={activeSection}

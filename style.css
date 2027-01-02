@@ -1412,6 +1412,21 @@ button, a { font-family: inherit; }
   .right-glass-column { display: none; }
   .mobile-glass-topbar { display: block; position: fixed; top: 10px; left: 12px; right: 12px; z-index: 1200; }
 
+  .liquid-cursor-canvas,
+  .is-liquid-hover::before,
+  .is-liquid-burst::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .water-word:hover,
+  .water-word.is-water-disturbed,
+  .water-char:hover,
+  .water-char.is-water-disturbed {
+    transform: none !important;
+    filter: none !important;
+  }
+
   .hero-embedded-stage { min-height: auto; padding: 88px 16px 36px; }
   .hero-embedded-grid { grid-template-columns: 1fr; gap: 24px; }
   .page-content-wrapper { padding: 10px 16px 48px; }
@@ -1463,6 +1478,23 @@ button, a { font-family: inherit; }
   .school-scores-split, .chamber-metrics-grid, .podium-mini-stats { grid-template-columns: 1fr; }
   .mobile-drawer-utils { justify-content: space-between; }
   .mobile-drawer-utils .hw-ctrl-btn { flex: 1 1 auto; justify-content: center; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .liquid-cursor-canvas,
+  .is-liquid-hover::before,
+  .is-liquid-burst::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .water-word:hover,
+  .water-word.is-water-disturbed,
+  .water-char:hover,
+  .water-char.is-water-disturbed {
+    transform: none !important;
+    filter: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
