@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  CORE_STRENGTHS,
   EXPERIENCE_ROLES,
   RESUME_DATA,
   SKILLS_CATEGORIES
@@ -225,20 +224,6 @@ export function SkillsSection() {
         {SKILLS_CATEGORIES.map((cat, idx) => (
           <TiltSkillCard key={cat.title} cat={cat} index={idx} />
         ))}
-      </div>
-
-      <div className="core-strengths-container">
-        <div className="cs-label-badge">
-          <span className="cs-badge-dot" />
-          <span>CORE STRENGTHS</span>
-        </div>
-        <div className="core-strengths-strip">
-          {CORE_STRENGTHS.map((str) => (
-            <div key={str} className="css-pill">
-              <span>{str}</span>
-            </div>
-          ))}
-        </div>
       </div>
     </>
   );

@@ -16,8 +16,7 @@ import {
   ExperienceSection,
   ResumeModal,
   ResumeSection,
-  SkillsSection,
-  TerminalConsole
+  SkillsSection
 } from './components/PortfolioSections';
 import { NAV_SECTIONS } from './data/portfolioData';
 import { audioEngine } from './utils/audioEngine';
@@ -234,13 +233,6 @@ export default function App() {
 
         <SpatialChapter id="resume">
           <ResumeSection onOpenModal={() => setResumeOpen(true)} />
-        </SpatialChapter>
-
-        <SpatialChapter id="terminal-section">
-          <TerminalConsole
-            onOpenProject={(key) => setActiveProjectKey(key)}
-            onNavigateSection={handleNavigateSection}
-          />
         </SpatialChapter>
 
         <SpatialChapter id="contact">

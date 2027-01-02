@@ -26,8 +26,7 @@ export const NAV_SECTIONS = [
   { id: 'skills', label: 'Skills', tag: '05 • Tech Universe' },
   { id: 'about', label: 'About', tag: '06 • Mindset & IITR' },
   { id: 'resume', label: 'Resume', tag: '07 • CV & PDF' },
-  { id: 'terminal-section', label: 'Console', tag: '08 • Terminal' },
-  { id: 'contact', label: 'Contact', tag: '09 • Portal Finale' }
+  { id: 'contact', label: 'Contact', tag: '08 • Portal Finale' }
 ];
 
 export const HERO_WINDOWS = [
