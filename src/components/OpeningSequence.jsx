@@ -80,22 +80,11 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
     return () => ctx.revert();
   }, [step]);
 
-  // Step 3-5: Play -> Bot opens doors while letters appear -> Walks into light
+  // Step 3-5: Play -> Bot opens doors while letters appear -> Walks into light (identical on Mobile & Laptop)
   const handlePlay = () => {
     if (step !== 'title') return;
     setStep('sequence');
     audioEngine.playCinemaEntry();
-
-    if (isLightweight) {
-      doorProgressRef.current = 1;
-      walkProgressRef.current = 0.72;
-      pushProgressRef.current = 0.5;
-      setTimeout(() => {
-        setBloomOpacity(1);
-        setTimeout(finishOpening, 500);
-      }, 1600);
-      return;
-    }
 
     const safetyTimer = setTimeout(finishOpening, 5800);
 

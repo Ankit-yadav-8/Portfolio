@@ -35,10 +35,6 @@ export default function ProjectsBooksSection({ onOpenProject, isLightweight }) {
   return (
     <>
       <div className="section-header-center">
-        <div className="header-pill">
-          <span className="pill-ico">📖</span>
-          <span>ANKIT&apos;S JOURNEY • HARDCOVER VOLUMES</span>
-        </div>
         <h2 className="section-heading">
           <WaterText text="Featured" /> <span className="highlight-burgundy"><WaterText text="Projects" /></span>
         </h2>

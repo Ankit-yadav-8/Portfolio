@@ -1,7 +1,8 @@
 import React, { Component, useCallback, useEffect, useRef, useState } from 'react';
-import ThreeSceneCanvas from './components/ThreeSceneCanvas';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import LiquidCursorOverlay from './components/LiquidCursorOverlay';
-import PageTransitionCurtain from './components/PageTransitionCurtain';
 import OpeningSequence from './components/OpeningSequence';
 import RightGlassNav from './components/RightGlassNav';
 import HeroBurnWindows from './components/HeroBurnWindows';
@@ -21,7 +22,9 @@ import {
 import { NAV_SECTIONS } from './data/portfolioData';
 import { audioEngine } from './utils/audioEngine';
 
-class ThreeErrorBoundary extends Component {
+gsap.registerPlugin(ScrollTrigger);
+
+class OpeningErrorBoundary extends Component {
   constructor(props) {
     super(props);
     this.state = { hasError: false };
@@ -41,62 +44,23 @@ class ThreeErrorBoundary extends Component {
   }
 }
 
-function detectWebGL() {
-  try {
-    const canvas = document.createElement('canvas');
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
-    );
-  } catch (_) {
-    return false;
-  }
-}
-
-const SECTION_TRANSITIONS = {
-  hero: { effect: 'silk-page', label: '01 • HERO STAGE' },
-  achievements: { effect: 'glass-shutter', label: '02 • ACCOLADES' },
-  projects: { effect: 'silk-page', label: '03 • PROJECT VOLUMES' },
-  experience: { effect: 'pond-ripple', label: '04 • EXPERIENCE' },
-  skills: { effect: 'portal-zoom', label: '05 • SKILLS ARSENAL' },
-  about: { effect: 'ink-reveal', label: '06 • ABOUT & IITR' },
-  resume: { effect: 'liquid-glass', label: '07 • RESUME & PDF' },
-  'terminal-section': { effect: 'glass-shutter', label: '08 • TERMINAL' },
-  contact: { effect: 'pond-ripple', label: '09 • CONTACT DESK' }
-};
-
-const PAGE_IDS = NAV_SECTIONS.map((s) => s.id);
-
 export default function App() {
-  const initialHashId =
-    typeof window !== 'undefined' && window.location.hash
-      ? window.location.hash.replace('#', '')
-      : '';
-  const initialSection = PAGE_IDS.includes(initialHashId) ? initialHashId : 'hero';
   const shouldSkipInitially =
     typeof window !== 'undefined' &&
-    (window.location.search.includes('skip=1') || initialSection !== 'hero');
+    (window.location.search.includes('skip=1') ||
+      (window.location.hash && window.location.hash !== '#hero'));
 
   const [introOpen, setIntroOpen] = useState(!shouldSkipInitially);
-  const [activeSection, setActiveSection] = useState(initialSection);
-  const [pageDirection, setPageDirection] = useState(1);
+  const [activeSection, setActiveSection] = useState('hero');
   const [activeProjectKey, setActiveProjectKey] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(audioEngine.enabled);
   const [isLightweight, setIsLightweight] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [webGLSupported, setWebGLSupported] = useState(true);
-  const [pageTransition, setPageTransition] = useState({ effect: 'silk-page', label: '', tick: 0 });
-  const [scrollCharge, setScrollCharge] = useState(0);
 
-  const scrollRatioRef = useRef(0);
-  const lastSwitchAtRef = useRef(0);
-  const touchStartYRef = useRef(null);
-  const wheelAccumRef = useRef(0);
-  const wheelResetTimerRef = useRef(null);
+  const lenisRef = useRef(null);
 
   useEffect(() => {
-    setWebGLSupported(detectWebGL());
     const checkPerf = () => {
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const small = window.innerWidth < 768;
@@ -123,172 +87,53 @@ export default function App() {
     };
   }, []);
 
-  // Keep 3D camera progress synced directly with active chapter index (no vertical scroll)
+  // Standard Vertical Smooth Scroll + Active Section Tracking
   useEffect(() => {
-    const idx = Math.max(0, PAGE_IDS.indexOf(activeSection));
-    scrollRatioRef.current = idx / Math.max(1, PAGE_IDS.length - 1);
-  }, [activeSection]);
-
-  const switchToPage = useCallback(
-    (targetId, highlightElementId = null) => {
-      if (!PAGE_IDS.includes(targetId)) return;
-      const nextIdx = PAGE_IDS.indexOf(targetId);
-      const currIdx = PAGE_IDS.indexOf(activeSection);
-
-      if (targetId === activeSection) {
-        if (highlightElementId) {
-          const el = document.getElementById(highlightElementId);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        return;
-      }
-
-      setPageDirection(nextIdx >= currIdx ? 1 : -1);
-      lastSwitchAtRef.current = performance.now();
-
-      if (!reducedMotion) {
-        const meta = SECTION_TRANSITIONS[targetId] || { effect: 'silk-page', label: '' };
-        setPageTransition((prev) => ({
-          effect: meta.effect,
-          label: meta.label,
-          tick: prev.tick + 1
-        }));
-      }
-
-      setActiveSection(targetId);
-
-      if (highlightElementId) {
-        setTimeout(() => {
-          const el = document.getElementById(highlightElementId);
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            el.classList.remove('terminal-nav-highlight', 'terminal-nav-highlight-gold');
-            void el.offsetWidth;
-            el.classList.add('terminal-nav-highlight');
-            setTimeout(() => el.classList.remove('terminal-nav-highlight'), 3000);
-          }
-        }, 160);
-      }
-    },
-    [activeSection, reducedMotion]
-  );
-
-  // In-Place Scroll / Swipe / Keyboard Chapter Deck Controller (Zero Outer Vertical Scroll)
-  useEffect(() => {
-    if (introOpen || activeProjectKey || resumeOpen) return undefined;
-
-    const WHEEL_THRESHOLD = 165;
-    const STEP_COOLDOWN_MS = 980;
-
-    const tryStep = (dir) => {
-      const now = performance.now();
-      if (now - lastSwitchAtRef.current < STEP_COOLDOWN_MS) return false;
-
-      const currPanel = document.getElementById(activeSection);
-      if (currPanel) {
-        const canScrollDown =
-          dir > 0 && currPanel.scrollTop + currPanel.clientHeight < currPanel.scrollHeight - 10;
-        const canScrollUp = dir < 0 && currPanel.scrollTop > 10;
-        if (canScrollDown || canScrollUp) {
-          wheelAccumRef.current = 0;
-          setScrollCharge(0);
-          return false;
+    const updateActiveSection = () => {
+      const mid = window.innerHeight * 0.38;
+      let current = 'hero';
+      for (const sec of NAV_SECTIONS) {
+        const el = document.getElementById(sec.id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= mid && rect.bottom >= 80) {
+          current = sec.id;
         }
       }
-
-      const currIdx = PAGE_IDS.indexOf(activeSection);
-      const nextIdx = currIdx + dir;
-      if (nextIdx >= 0 && nextIdx < PAGE_IDS.length) {
-        wheelAccumRef.current = 0;
-        setScrollCharge(0);
-        audioEngine.playFilterSwitch();
-        switchToPage(PAGE_IDS[nextIdx]);
-        return true;
-      }
-      return false;
+      setActiveSection(current);
     };
 
-    const onWheel = (e) => {
-      const now = performance.now();
-      if (now - lastSwitchAtRef.current < STEP_COOLDOWN_MS) {
-        wheelAccumRef.current = 0;
-        setScrollCharge(0);
-        return;
-      }
+    if (reducedMotion) {
+      window.addEventListener('scroll', updateActiveSection, { passive: true });
+      updateActiveSection();
+      return () => window.removeEventListener('scroll', updateActiveSection);
+    }
 
-      const currPanel = document.getElementById(activeSection);
-      if (currPanel) {
-        const dir = e.deltaY > 0 ? 1 : -1;
-        const canScrollDown =
-          dir > 0 && currPanel.scrollTop + currPanel.clientHeight < currPanel.scrollHeight - 10;
-        const canScrollUp = dir < 0 && currPanel.scrollTop > 10;
-        if (canScrollDown || canScrollUp) {
-          wheelAccumRef.current = 0;
-          setScrollCharge(0);
-          return;
-        }
-      }
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+    lenisRef.current = lenis;
 
-      // Reset accumulator if wheel direction reverses
-      if (wheelAccumRef.current !== 0 && Math.sign(wheelAccumRef.current) !== Math.sign(e.deltaY)) {
-        wheelAccumRef.current = 0;
-      }
+    lenis.on('scroll', () => {
+      ScrollTrigger.update();
+      updateActiveSection();
+    });
 
-      wheelAccumRef.current += e.deltaY;
-      setScrollCharge(Math.min(1, Math.abs(wheelAccumRef.current) / WHEEL_THRESHOLD));
-
-      if (wheelResetTimerRef.current) clearTimeout(wheelResetTimerRef.current);
-      wheelResetTimerRef.current = setTimeout(() => {
-        wheelAccumRef.current = 0;
-        setScrollCharge(0);
-      }, 360);
-
-      if (Math.abs(wheelAccumRef.current) >= WHEEL_THRESHOLD) {
-        const dir = wheelAccumRef.current > 0 ? 1 : -1;
-        tryStep(dir);
-      }
+    const tick = (time) => {
+      lenis.raf(time * 1000);
     };
-
-    const onTouchStart = (e) => {
-      if (e.touches && e.touches[0]) {
-        touchStartYRef.current = e.touches[0].clientY;
-      }
-    };
-
-    const onTouchEnd = (e) => {
-      if (touchStartYRef.current == null || !e.changedTouches || !e.changedTouches[0]) return;
-      const dy = touchStartYRef.current - e.changedTouches[0].clientY;
-      touchStartYRef.current = null;
-      if (Math.abs(dy) > 78) {
-        tryStep(dy > 0 ? 1 : -1);
-      }
-    };
-
-    const onKeyDown = (e) => {
-      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
-      if (tag === 'input' || tag === 'textarea') return;
-      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-        e.preventDefault();
-        tryStep(1);
-      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-        e.preventDefault();
-        tryStep(-1);
-      }
-    };
-
-    window.addEventListener('wheel', onWheel, { passive: true });
-    window.addEventListener('touchstart', onTouchStart, { passive: true });
-    window.addEventListener('touchend', onTouchEnd, { passive: true });
-    window.addEventListener('keydown', onKeyDown);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+    updateActiveSection();
 
     return () => {
-      if (wheelResetTimerRef.current) clearTimeout(wheelResetTimerRef.current);
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('touchstart', onTouchStart);
-      window.removeEventListener('touchend', onTouchEnd);
-      window.removeEventListener('keydown', onKeyDown);
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+      lenisRef.current = null;
     };
-  }, [activeSection, introOpen, activeProjectKey, resumeOpen, switchToPage]);
+  }, [reducedMotion]);
 
   const handleToggleSound = () => {
     const next = audioEngine.toggle();
@@ -296,39 +141,50 @@ export default function App() {
   };
 
   const handleReplayOpening = () => {
-    switchToPage('hero');
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0 });
+    }
     setIntroOpen(true);
   };
 
-  const activeIdx = Math.max(0, PAGE_IDS.indexOf(activeSection));
+  const handleNavigateSection = useCallback((sectionId, highlightElementId = null) => {
+    const target = document.getElementById(highlightElementId || sectionId);
+    if (!target) return;
+
+    const offset = window.innerWidth <= 860 ? -76 : -28;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset, duration: 1.05 });
+    } else {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    if (highlightElementId) {
+      setTimeout(() => {
+        target.classList.remove('terminal-nav-highlight', 'terminal-nav-highlight-gold');
+        void target.offsetWidth;
+        target.classList.add('terminal-nav-highlight');
+        setTimeout(() => target.classList.remove('terminal-nav-highlight'), 3200);
+      }, 280);
+    }
+  }, []);
 
   return (
     <>
       {introOpen && (
-        <ThreeErrorBoundary>
+        <OpeningErrorBoundary>
           <OpeningSequence
             isLightweight={isLightweight}
             onComplete={() => setIntroOpen(false)}
           />
-        </ThreeErrorBoundary>
+        </OpeningErrorBoundary>
       )}
 
-      {/* Light Alabaster Silk + 3D Liquid Glass Bubbles Background Universe */}
+      {/* Clean Light Pearl Glass Backdrop (No Background Objects/Circles) */}
       <div className="liquid-glass-backdrop" aria-hidden="true" />
-      {webGLSupported && (
-        <ThreeErrorBoundary>
-          <ThreeSceneCanvas
-            scrollRatioRef={scrollRatioRef}
-            isLightweight={isLightweight}
-            reducedMotion={reducedMotion}
-          />
-        </ThreeErrorBoundary>
-      )}
 
-      {/* Full-Viewport 6-Mode Silk / Glass Optical Page Transition Curtain */}
-      <PageTransitionCurtain transitionState={pageTransition} reducedMotion={reducedMotion} />
-
-      {/* Light-Theme Liquid Silk & Rising Bubbles Mouse Overlay */}
+      {/* Liquid Cursor & Inside-Element Surface Sheen */}
       <LiquidCursorOverlay reducedMotion={reducedMotion} />
 
       <RightGlassNav
@@ -337,139 +193,50 @@ export default function App() {
         onToggleSound={handleToggleSound}
         onOpenResume={() => setResumeOpen(true)}
         onReplayOpening={handleReplayOpening}
-        onNavigateSection={(id) => switchToPage(id)}
+        onNavigateSection={handleNavigateSection}
       />
 
-      {/* Locked 100vh In-Place Viewport Stage (No Outer Vertical Scrolling) */}
-      <main className="viewport-deck-root" id="viewportDeck">
-        <SpatialChapter
-          id="hero"
-          chapterNum="01"
-          effect="silk-page"
-          isActive={activeSection === 'hero'}
-          direction={pageDirection}
-          className="deck-hero-chapter"
-        >
-          <HeroBurnWindows onNavigateSection={(id) => switchToPage(id)} />
-        </SpatialChapter>
+      <HeroBurnWindows onNavigateSection={handleNavigateSection} />
 
-        <SpatialChapter
-          id="achievements"
-          chapterNum="02"
-          effect="glass-shutter"
-          isActive={activeSection === 'achievements'}
-          direction={pageDirection}
-        >
+      <main className="page-content-wrapper" id="mainScrollContent">
+        <SpatialChapter id="achievements">
           <AchievementsSection />
         </SpatialChapter>
 
-        <SpatialChapter
-          id="projects"
-          chapterNum="03"
-          effect="silk-page"
-          isActive={activeSection === 'projects'}
-          direction={pageDirection}
-        >
+        <SpatialChapter id="projects">
           <ProjectsBooksSection
             isLightweight={isLightweight}
             onOpenProject={(key) => setActiveProjectKey(key)}
           />
         </SpatialChapter>
 
-        <SpatialChapter
-          id="experience"
-          chapterNum="04"
-          effect="pond-ripple"
-          isActive={activeSection === 'experience'}
-          direction={pageDirection}
-        >
+        <SpatialChapter id="experience">
           <ExperienceSection />
         </SpatialChapter>
 
-        <SpatialChapter
-          id="skills"
-          chapterNum="05"
-          effect="portal-zoom"
-          isActive={activeSection === 'skills'}
-          direction={pageDirection}
-        >
+        <SpatialChapter id="skills">
           <SkillsSection />
         </SpatialChapter>
 
-        <SpatialChapter
-          id="about"
-          chapterNum="06"
-          effect="ink-reveal"
-          isActive={activeSection === 'about'}
-          direction={pageDirection}
-        >
+        <SpatialChapter id="about">
           <AboutSection />
         </SpatialChapter>
 
-        <SpatialChapter
-          id="resume"
-          chapterNum="07"
-          effect="liquid-glass"
-          isActive={activeSection === 'resume'}
-          direction={pageDirection}
-        >
+        <SpatialChapter id="resume">
           <ResumeSection onOpenModal={() => setResumeOpen(true)} />
         </SpatialChapter>
 
-        <SpatialChapter
-          id="terminal-section"
-          chapterNum="08"
-          effect="glass-shutter"
-          isActive={activeSection === 'terminal-section'}
-          direction={pageDirection}
-        >
+        <SpatialChapter id="terminal-section">
           <TerminalConsole
             onOpenProject={(key) => setActiveProjectKey(key)}
-            onNavigateSection={(secId, highlightId) => switchToPage(secId, highlightId)}
+            onNavigateSection={handleNavigateSection}
           />
         </SpatialChapter>
 
-        <SpatialChapter
-          id="contact"
-          chapterNum="09"
-          effect="pond-ripple"
-          isActive={activeSection === 'contact'}
-          direction={pageDirection}
-        >
+        <SpatialChapter id="contact">
           <ContactSection onReplayOpening={handleReplayOpening} />
         </SpatialChapter>
       </main>
-
-      {/* Bottom In-Place Page Switcher HUD */}
-      <div className="deck-pager-hud" aria-label="Chapter Deck Controls">
-        <button
-          type="button"
-          className="dph-btn"
-          disabled={activeIdx <= 0}
-          onClick={() => switchToPage(PAGE_IDS[activeIdx - 1])}
-          aria-label="Previous chapter"
-        >
-          ↑
-        </button>
-        <div className="dph-center-col">
-          <span className="dph-status">
-            CH {String(activeIdx + 1).padStart(2, '0')} / {String(PAGE_IDS.length).padStart(2, '0')} •{' '}
-            {NAV_SECTIONS[activeIdx]?.label.toUpperCase()} · SCROLL TO SWITCH
-          </span>
-          <div className="dph-charge-track" aria-hidden="true">
-            <div className="dph-charge-fill" style={{ width: `${Math.round(scrollCharge * 100)}%` }} />
-          </div>
-        </div>
-        <button
-          type="button"
-          className="dph-btn"
-          disabled={activeIdx >= PAGE_IDS.length - 1}
-          onClick={() => switchToPage(PAGE_IDS[activeIdx + 1])}
-          aria-label="Next chapter"
-        >
-          ↓
-        </button>
-      </div>
 
       <ProjectBookModal
         projectKey={activeProjectKey}

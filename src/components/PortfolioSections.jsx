@@ -12,10 +12,6 @@ export function AchievementsSection() {
   return (
     <>
       <div className="section-header-center">
-        <div className="header-pill">
-          <span className="pill-ico">🏆</span>
-          <span>ANKIT&apos;S JOURNEY • CHAPTER 02 ACCOLADES</span>
-        </div>
         <h2 className="section-heading">
           <WaterText text="Major" /> <span className="highlight-burgundy"><WaterText text="Achievements" /></span>
         </h2>
@@ -138,10 +134,6 @@ export function ExperienceSection() {
   return (
     <>
       <div className="section-header-center">
-        <div className="header-pill">
-          <span className="pill-ico">🎬</span>
-          <span>ANKIT&apos;S JOURNEY • CHAPTER 04 CREDITS</span>
-        </div>
         <h2 className="section-heading">
           <WaterText text="Leadership &" /> <span className="highlight-burgundy"><WaterText text="Experience" /></span>
         </h2>
@@ -221,10 +213,6 @@ export function SkillsSection() {
   return (
     <>
       <div className="section-header-center">
-        <div className="header-pill">
-          <span className="pill-ico">⚙️</span>
-          <span>TECHNICAL ARSENAL • CHAPTER 05</span>
-        </div>
         <h2 className="section-heading">
           <WaterText text="Skills &" /> <span className="highlight-silver"><WaterText text="Competencies" /></span>
         </h2>
@@ -260,10 +248,6 @@ export function AboutSection() {
   return (
     <>
       <div className="section-header-center">
-        <div className="header-pill">
-          <span className="pill-ico">🎓</span>
-          <span>ORIGIN STORY • CHAPTER 06</span>
-        </div>
         <h2 className="section-heading">
           <WaterText text="About" /> <span className="highlight-burgundy"><WaterText text="Ankit Kumar" /></span>
         </h2>
@@ -374,17 +358,21 @@ export function TerminalConsole({ onOpenProject, onNavigateSection }) {
 
   const teleport = (secId, targetId = null, highlightGold = false) => {
     audioEngine.playWarpTeleport();
-    if (onNavigateSection) {
-      onNavigateSection(secId, targetId);
-      return;
-    }
     const el = document.getElementById(targetId || secId);
     if (!el) return;
-    const cls = highlightGold ? 'terminal-nav-highlight-gold' : 'terminal-nav-highlight';
-    el.classList.remove('terminal-nav-highlight', 'terminal-nav-highlight-gold');
-    void el.offsetWidth;
-    el.classList.add(cls);
-    setTimeout(() => el.classList.remove(cls), 3600);
+    if (onNavigateSection) {
+      onNavigateSection(secId, targetId);
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (highlightGold) {
+      setTimeout(() => {
+        el.classList.remove('terminal-nav-highlight', 'terminal-nav-highlight-gold');
+        void el.offsetWidth;
+        el.classList.add('terminal-nav-highlight-gold');
+        setTimeout(() => el.classList.remove('terminal-nav-highlight-gold'), 3200);
+      }, 280);
+    }
   };
 
   const runCmd = (raw) => {
@@ -480,10 +468,6 @@ export function TerminalConsole({ onOpenProject, onNavigateSection }) {
   return (
     <>
       <div className="section-header-center">
-        <div className="header-pill">
-          <span className="pill-ico">&lt;/&gt;</span>
-          <span>DIRECTOR&apos;S CONSOLE • CHAPTER 06</span>
-        </div>
         <h2 className="section-heading">
           Interactive <span className="highlight-silver">Terminal</span>
         </h2>
@@ -660,10 +644,6 @@ export function ContactSection({ onReplayOpening }) {
   return (
     <>
       <div className="section-header-center">
-        <div className="header-pill">
-          <span className="pill-ico">✉️</span>
-          <span>ANKIT&apos;S JOURNEY • GET IN TOUCH</span>
-        </div>
         <h2 className="section-heading">
           <WaterText text="Have an idea?" /> <span className="highlight-burgundy"><WaterText text="Let’s build it." /></span>
         </h2>
@@ -968,10 +948,6 @@ export function ResumeSection({ onOpenModal }) {
   return (
     <>
       <div className="section-header-center">
-        <div className="header-pill">
-          <span className="pill-ico">📄</span>
-          <span>CURRICULUM VITAE • CHAPTER 06</span>
-        </div>
         <h2 className="section-heading">
           <WaterText text="Official" /> <span className="highlight-burgundy"><WaterText text="Resume" /></span>
         </h2>
