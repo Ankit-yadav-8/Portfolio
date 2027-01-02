@@ -73,16 +73,16 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
 
     const spawnBubble = (x, y, vx = 0, vy = 0, sizeScale = 1) => {
       bubbles.push({
-        x: x + (Math.random() - 0.5) * 18,
-        y: y + (Math.random() - 0.5) * 14,
-        vx: vx * 0.08 + (Math.random() - 0.5) * 0.7,
-        vy: -0.55 - Math.random() * 0.95 + vy * 0.04,
-        r: (4 + Math.random() * 8.5) * sizeScale,
-        alpha: 0.78,
+        x: x + (Math.random() - 0.5) * 14,
+        y: y + (Math.random() - 0.5) * 12,
+        vx: vx * 0.06 + (Math.random() - 0.5) * 0.5,
+        vy: -0.45 - Math.random() * 0.75 + vy * 0.04,
+        r: (3.2 + Math.random() * 6.0) * sizeScale,
+        alpha: 0.68,
         rose: Math.random() > 0.55,
         wobblePhase: Math.random() * Math.PI * 2
       });
-      if (bubbles.length > 34) bubbles.shift();
+      if (bubbles.length > 14) bubbles.shift();
     };
 
     const spawnRipple = (x, y, maxR = 76) => {

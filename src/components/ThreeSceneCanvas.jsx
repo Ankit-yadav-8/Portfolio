@@ -85,25 +85,26 @@ function LightSilkBackdrop({ pageProgressRef }) {
 /**
  * 3D Buoyant Liquid Glass Bubbles + Translucent Soap-Pearl Spheres
  */
-function LiquidBubblesField({ pageProgressRef, count = 42, reducedMotion = false }) {
+function LiquidBubblesField({ pageProgressRef, count = 12, reducedMotion = false }) {
   const groupRef = useRef();
   const { pointer } = useThree();
 
   const bubbles = useMemo(() => {
     const items = [];
     for (let i = 0; i < count; i++) {
-      const spreadX = (Math.random() - 0.5) * 20;
-      const spreadY = (Math.random() - 0.5) * 13;
-      const spreadZ = -10 + Math.random() * 14;
-      const radius = 0.24 + Math.random() * 0.78;
+      const side = i % 2 === 0 ? 1 : -1;
+      const spreadX = side * (4.4 + Math.random() * 6.4);
+      const spreadY = (Math.random() - 0.5) * 11;
+      const spreadZ = -9 + Math.random() * 11;
+      const radius = 0.18 + Math.random() * 0.3;
       items.push({
         base: [spreadX, spreadY, spreadZ],
         radius,
-        speed: 0.28 + Math.random() * 0.45,
+        speed: 0.24 + Math.random() * 0.35,
         phase: Math.random() * Math.PI * 2,
-        wobbleAmp: 0.28 + Math.random() * 0.42,
+        wobbleAmp: 0.22 + Math.random() * 0.32,
         isTinted: i % 3 === 0,
-        isWireOrb: i % 7 === 0
+        isWireOrb: i % 5 === 0
       });
     }
     return items;
@@ -158,7 +159,7 @@ function LiquidBubblesField({ pageProgressRef, count = 42, reducedMotion = false
               clearcoat={1}
               clearcoatRoughness={0.05}
               transparent
-              opacity={0.55}
+              opacity={0.38}
               iridescence={0.85}
             />
           ) : (
@@ -170,7 +171,7 @@ function LiquidBubblesField({ pageProgressRef, count = 42, reducedMotion = false
               clearcoatRoughness={0.04}
               reflectivity={0.95}
               transparent
-              opacity={b.isTinted ? 0.48 : 0.62}
+              opacity={b.isTinted ? 0.34 : 0.44}
               iridescence={1}
               iridescenceIOR={1.35}
             />
@@ -267,7 +268,7 @@ export default function ThreeSceneCanvas({ scrollRatioRef, isLightweight = false
         <LightSilkBackdrop pageProgressRef={activeProgressRef} />
         <LiquidBubblesField
           pageProgressRef={activeProgressRef}
-          count={isLightweight ? 20 : 42}
+          count={isLightweight ? 6 : 12}
           reducedMotion={reducedMotion}
         />
         <OrbitalSilkRings pageProgressRef={activeProgressRef} reducedMotion={reducedMotion} />
