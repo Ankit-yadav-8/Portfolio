@@ -10,6 +10,10 @@ export default function ProjectBookModal({ projectKey, onClose }) {
   const isOpen = Boolean(project);
 
   useEffect(() => {
+    if (isOpen) {
+      const frame = document.getElementById('doorChamberFrame');
+      if (frame) frame.scrollTop = 0;
+    }
     const onKeyDown = (e) => {
       if (e.key === 'Escape' && isOpen) {
         onClose();
@@ -17,7 +21,7 @@ export default function ProjectBookModal({ projectKey, onClose }) {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, projectKey, onClose]);
 
   const handleClose = () => {
     audioEngine.playTone(420, 'sine', 0.1, 0.12);
@@ -28,6 +32,7 @@ export default function ProjectBookModal({ projectKey, onClose }) {
     <div
       className={`door-chamber-backdrop ${isOpen ? 'open' : ''}`}
       id="projectModalBackdrop"
+      data-lenis-prevent
       aria-hidden={!isOpen}
       role="dialog"
       aria-modal="true"
@@ -35,7 +40,7 @@ export default function ProjectBookModal({ projectKey, onClose }) {
         if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="door-chamber-frame book-spread-frame" id="doorChamberFrame">
+      <div className="door-chamber-frame book-spread-frame" id="doorChamberFrame" data-lenis-prevent>
         <div className="chamber-top-bar">
           <span className="chamber-breadcrumb">
             {project ? `${project.volNum} • OPEN ARCHITECTURE SPREAD` : ''}

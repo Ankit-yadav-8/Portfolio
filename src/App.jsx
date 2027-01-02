@@ -78,6 +78,16 @@ export default function App() {
   }, [introOpen]);
 
   useEffect(() => {
+    const isModalOpen = Boolean(activeProjectKey || resumeOpen);
+    document.body.classList.toggle('modal-open', isModalOpen);
+    if (lenisRef.current) {
+      if (isModalOpen) lenisRef.current.stop();
+      else lenisRef.current.start();
+    }
+    return () => document.body.classList.remove('modal-open');
+  }, [activeProjectKey, resumeOpen]);
+
+  useEffect(() => {
     const unlock = () => audioEngine.init();
     window.addEventListener('click', unlock, { once: true });
     window.addEventListener('keydown', unlock, { once: true });

@@ -1010,11 +1010,12 @@ export function ResumeModal({ isOpen, onClose }) {
     <div
       className={`glass-modal-backdrop ${isOpen ? 'open' : ''}`}
       id="resumeModalBackdrop"
+      data-lenis-prevent
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="glass-modal-panel modal-lg">
+      <div className="glass-modal-panel modal-lg" data-lenis-prevent>
         <button type="button" className="modal-close" id="resumeModalCloseBtn" onClick={onClose}>
           ✕
         </button>
