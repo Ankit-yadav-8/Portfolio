@@ -87,10 +87,13 @@ export default function App() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [webGLSupported, setWebGLSupported] = useState(true);
   const [pageTransition, setPageTransition] = useState({ effect: 'silk-page', label: '', tick: 0 });
+  const [scrollCharge, setScrollCharge] = useState(0);
 
   const scrollRatioRef = useRef(0);
   const lastSwitchAtRef = useRef(0);
   const touchStartYRef = useRef(null);
+  const wheelAccumRef = useRef(0);
+  const wheelResetTimerRef = useRef(null);
 
   useEffect(() => {
     setWebGLSupported(detectWebGL());
@@ -174,9 +177,12 @@ export default function App() {
   useEffect(() => {
     if (introOpen || activeProjectKey || resumeOpen) return undefined;
 
+    const WHEEL_THRESHOLD = 165;
+    const STEP_COOLDOWN_MS = 980;
+
     const tryStep = (dir) => {
       const now = performance.now();
-      if (now - lastSwitchAtRef.current < 680) return;
+      if (now - lastSwitchAtRef.current < STEP_COOLDOWN_MS) return false;
 
       const currPanel = document.getElementById(activeSection);
       if (currPanel) {
@@ -184,21 +190,63 @@ export default function App() {
           dir > 0 && currPanel.scrollTop + currPanel.clientHeight < currPanel.scrollHeight - 10;
         const canScrollUp = dir < 0 && currPanel.scrollTop > 10;
         if (canScrollDown || canScrollUp) {
-          return;
+          wheelAccumRef.current = 0;
+          setScrollCharge(0);
+          return false;
         }
       }
 
       const currIdx = PAGE_IDS.indexOf(activeSection);
       const nextIdx = currIdx + dir;
       if (nextIdx >= 0 && nextIdx < PAGE_IDS.length) {
+        wheelAccumRef.current = 0;
+        setScrollCharge(0);
         audioEngine.playFilterSwitch();
         switchToPage(PAGE_IDS[nextIdx]);
+        return true;
       }
+      return false;
     };
 
     const onWheel = (e) => {
-      if (Math.abs(e.deltaY) < 16) return;
-      tryStep(e.deltaY > 0 ? 1 : -1);
+      const now = performance.now();
+      if (now - lastSwitchAtRef.current < STEP_COOLDOWN_MS) {
+        wheelAccumRef.current = 0;
+        setScrollCharge(0);
+        return;
+      }
+
+      const currPanel = document.getElementById(activeSection);
+      if (currPanel) {
+        const dir = e.deltaY > 0 ? 1 : -1;
+        const canScrollDown =
+          dir > 0 && currPanel.scrollTop + currPanel.clientHeight < currPanel.scrollHeight - 10;
+        const canScrollUp = dir < 0 && currPanel.scrollTop > 10;
+        if (canScrollDown || canScrollUp) {
+          wheelAccumRef.current = 0;
+          setScrollCharge(0);
+          return;
+        }
+      }
+
+      // Reset accumulator if wheel direction reverses
+      if (wheelAccumRef.current !== 0 && Math.sign(wheelAccumRef.current) !== Math.sign(e.deltaY)) {
+        wheelAccumRef.current = 0;
+      }
+
+      wheelAccumRef.current += e.deltaY;
+      setScrollCharge(Math.min(1, Math.abs(wheelAccumRef.current) / WHEEL_THRESHOLD));
+
+      if (wheelResetTimerRef.current) clearTimeout(wheelResetTimerRef.current);
+      wheelResetTimerRef.current = setTimeout(() => {
+        wheelAccumRef.current = 0;
+        setScrollCharge(0);
+      }, 360);
+
+      if (Math.abs(wheelAccumRef.current) >= WHEEL_THRESHOLD) {
+        const dir = wheelAccumRef.current > 0 ? 1 : -1;
+        tryStep(dir);
+      }
     };
 
     const onTouchStart = (e) => {
@@ -211,7 +259,7 @@ export default function App() {
       if (touchStartYRef.current == null || !e.changedTouches || !e.changedTouches[0]) return;
       const dy = touchStartYRef.current - e.changedTouches[0].clientY;
       touchStartYRef.current = null;
-      if (Math.abs(dy) > 48) {
+      if (Math.abs(dy) > 78) {
         tryStep(dy > 0 ? 1 : -1);
       }
     };
@@ -234,6 +282,7 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
+      if (wheelResetTimerRef.current) clearTimeout(wheelResetTimerRef.current);
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchend', onTouchEnd);
@@ -402,10 +451,15 @@ export default function App() {
         >
           ↑
         </button>
-        <span className="dph-status">
-          CH {String(activeIdx + 1).padStart(2, '0')} / {String(PAGE_IDS.length).padStart(2, '0')} •{' '}
-          {NAV_SECTIONS[activeIdx]?.label.toUpperCase()} · SCROLL TO SWITCH
-        </span>
+        <div className="dph-center-col">
+          <span className="dph-status">
+            CH {String(activeIdx + 1).padStart(2, '0')} / {String(PAGE_IDS.length).padStart(2, '0')} •{' '}
+            {NAV_SECTIONS[activeIdx]?.label.toUpperCase()} · SCROLL TO SWITCH
+          </span>
+          <div className="dph-charge-track" aria-hidden="true">
+            <div className="dph-charge-fill" style={{ width: `${Math.round(scrollCharge * 100)}%` }} />
+          </div>
+        </div>
         <button
           type="button"
           className="dph-btn"

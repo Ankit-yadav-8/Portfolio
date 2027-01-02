@@ -84,7 +84,8 @@ export default function SpatialChapter({
 
       gsap.fromTo(stage, fromProps, {
         ...toProps,
-        duration: 0.72,
+        duration: 0.9,
+        delay: 0.2,
         ease: 'power3.out'
       });
 
@@ -93,24 +94,24 @@ export default function SpatialChapter({
           const blades = overlay.querySelectorAll('.sc-shutter-blade');
           gsap.fromTo(
             blades,
-            { scaleX: 1, rotateY: 0, opacity: 0.9 },
-            { scaleX: 0, rotateY: 85, opacity: 0, duration: 0.65, stagger: 0.045, ease: 'power2.inOut' }
+            { scaleX: 1, rotateY: 0, opacity: 0.92 },
+            { scaleX: 0, rotateY: 85, opacity: 0, duration: 0.85, delay: 0.14, stagger: 0.055, ease: 'power2.inOut' }
           );
         } else if (effect === 'silk-page' || effect === 'liquid-glass') {
           const sheen = overlay.querySelector('.sc-sweep-sheen');
           if (sheen) {
             gsap.fromTo(
               sheen,
-              { yPercent: -40, opacity: 0.9 },
-              { yPercent: 145, opacity: 0, duration: 0.76, ease: 'power2.inOut' }
+              { yPercent: -40, opacity: 0.92 },
+              { yPercent: 145, opacity: 0, duration: 0.96, delay: 0.14, ease: 'power2.inOut' }
             );
           }
         } else if (effect === 'pond-ripple' || effect === 'portal-zoom' || effect === 'ink-reveal') {
           const rings = overlay.querySelectorAll('.sc-burst-ring');
           gsap.fromTo(
             rings,
-            { scale: 0.14, opacity: 0.92 },
-            { scale: 2.35, opacity: 0, duration: 0.74, stagger: 0.07, ease: 'power2.out' }
+            { scale: 0.14, opacity: 0.94 },
+            { scale: 2.4, opacity: 0, duration: 0.94, delay: 0.14, stagger: 0.09, ease: 'power2.out' }
           );
         }
       }
@@ -119,8 +120,8 @@ export default function SpatialChapter({
       if (reveals.length > 0) {
         gsap.fromTo(
           reveals,
-          { y: 22 * dir, opacity: 0 },
-          { y: 0, opacity: 1, stagger: 0.065, duration: 0.58, delay: 0.12, ease: 'power2.out' }
+          { y: 24 * dir, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.075, duration: 0.68, delay: 0.28, ease: 'power2.out' }
         );
       }
     }, secRef);

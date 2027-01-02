@@ -7,12 +7,12 @@ const TRANSITION_TITLES = {
   'pond-ripple': 'LIQUID POND RIPPLE',
   'portal-zoom': '3D PORTAL ZOOM',
   'ink-reveal': 'INK REVEAL',
-  'liquid-glass': 'LIQUID BUBBLES FLOW'
+  'liquid-glass': 'LIQUID GLASS FLOW'
 };
 
 /**
- * Full-Viewport Optical Page Transition Curtain
- * Sweeps cleanly across the locked 100vh stage whenever chapters switch in place.
+ * Full-Viewport Optical Page Transition Curtain (~1.08s lush choreography)
+ * Sweeps deliberately across the locked 100vh stage whenever chapters switch in place.
  */
 export default function PageTransitionCurtain({
   transitionState,
@@ -44,44 +44,44 @@ export default function PageTransitionCurtain({
         tl.fromTo(
           veil,
           { opacity: 0 },
-          { opacity: 1, duration: 0.16, ease: 'power2.out' },
+          { opacity: 1, duration: 0.28, ease: 'power2.out' },
           0
-        ).to(veil, { opacity: 0, duration: 0.42, ease: 'power2.inOut' }, 0.22);
+        ).to(veil, { opacity: 0, duration: 0.56, ease: 'power2.inOut' }, 0.44);
       }
 
       if (badge) {
         tl.fromTo(
           badge,
-          { opacity: 0, y: 12, scale: 0.94 },
-          { opacity: 1, y: 0, scale: 1, duration: 0.2, ease: 'power3.out' },
-          0.02
-        ).to(badge, { opacity: 0, y: -10, duration: 0.26, ease: 'power2.in' }, 0.44);
+          { opacity: 0, y: 16, scale: 0.92 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: 'power3.out' },
+          0.04
+        ).to(badge, { opacity: 0, y: -12, duration: 0.34, ease: 'power2.in' }, 0.68);
       }
 
       if (effect === 'glass-shutter') {
         const blades = root.querySelectorAll('.ptc-blade');
         tl.fromTo(
           blades,
-          { scaleX: 0, rotateY: -72, opacity: 0 },
-          { scaleX: 1, rotateY: 0, opacity: 0.92, duration: 0.22, stagger: 0.024, ease: 'power3.out' },
+          { scaleX: 0, rotateY: -78, opacity: 0 },
+          { scaleX: 1, rotateY: 0, opacity: 0.94, duration: 0.36, stagger: 0.036, ease: 'power3.out' },
           0
         ).to(
           blades,
-          { scaleX: 0, rotateY: 82, opacity: 0, duration: 0.34, stagger: 0.024, ease: 'power2.inOut' },
-          0.25
+          { scaleX: 0, rotateY: 86, opacity: 0, duration: 0.48, stagger: 0.036, ease: 'power2.inOut' },
+          0.42
         );
       } else if (effect === 'silk-page') {
         const sheets = root.querySelectorAll('.ptc-silk-sheet, .ptc-silk-trail');
         tl.fromTo(
           sheets,
-          { xPercent: 105, yPercent: 45, rotate: -12, opacity: 0.96 },
+          { xPercent: 112, yPercent: 52, rotate: -14, opacity: 0.98 },
           {
-            xPercent: -115,
-            yPercent: -55,
-            rotate: 6,
+            xPercent: -120,
+            yPercent: -60,
+            rotate: 7,
             opacity: 0,
-            duration: 0.68,
-            stagger: 0.06,
+            duration: 1.05,
+            stagger: 0.1,
             ease: 'power2.inOut'
           },
           0
@@ -90,8 +90,8 @@ export default function PageTransitionCurtain({
         const rings = root.querySelectorAll('.ptc-ripple-ring');
         tl.fromTo(
           rings,
-          { scale: 0.08, opacity: 0.95 },
-          { scale: 2.5, opacity: 0, duration: 0.72, stagger: 0.07, ease: 'power2.out' },
+          { scale: 0.08, opacity: 0.96 },
+          { scale: 2.6, opacity: 0, duration: 1.05, stagger: 0.11, ease: 'power2.out' },
           0
         );
       } else if (effect === 'portal-zoom') {
@@ -100,25 +100,25 @@ export default function PageTransitionCurtain({
         if (iris) {
           tl.fromTo(
             iris,
-            { scale: 0.2, opacity: 0.95, rotate: -14 },
-            { scale: 2.5, opacity: 0, rotate: 20, duration: 0.68, ease: 'power3.out' },
+            { scale: 0.18, opacity: 0.96, rotate: -16 },
+            { scale: 2.65, opacity: 0, rotate: 24, duration: 1.02, ease: 'power3.out' },
             0
           );
         }
         if (core) {
           tl.fromTo(
             core,
-            { scale: 0.12, opacity: 0.9 },
-            { scale: 1.9, opacity: 0, duration: 0.56, ease: 'power2.out' },
-            0.04
+            { scale: 0.1, opacity: 0.92 },
+            { scale: 2.1, opacity: 0, duration: 0.86, ease: 'power2.out' },
+            0.08
           );
         }
       } else if (effect === 'ink-reveal') {
         const blobs = root.querySelectorAll('.ptc-ink-blob');
         tl.fromTo(
           blobs,
-          { scale: 0.15, opacity: 0.94 },
-          { scale: 2.35, opacity: 0, duration: 0.7, stagger: 0.06, ease: 'power2.out' },
+          { scale: 0.14, opacity: 0.96 },
+          { scale: 2.5, opacity: 0, duration: 1.04, stagger: 0.09, ease: 'power2.out' },
           0
         );
       } else {
@@ -126,8 +126,8 @@ export default function PageTransitionCurtain({
         if (wave) {
           tl.fromTo(
             wave,
-            { yPercent: -115, opacity: 0.95 },
-            { yPercent: 120, opacity: 0, duration: 0.68, ease: 'power2.inOut' },
+            { yPercent: -115, opacity: 0.98 },
+            { yPercent: 122, opacity: 0, duration: 1.04, ease: 'power2.inOut' },
             0
           );
         }
