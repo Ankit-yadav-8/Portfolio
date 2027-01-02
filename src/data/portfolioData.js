@@ -441,14 +441,18 @@ export const EXPERIENCE_ROLES = [
     ]
   },
   {
-    role: 'NSS Innovator & Project Lead',
-    period: 'Oct 2026',
+    role: 'Executive',
+    period: '2025 — Present',
     dotClass: 'silver',
-    org: 'NSS, IIT Roorkee (SOCIOTHON 1st Place)',
+    org: 'NSS, IIT Roorkee',
     bullets: [
       {
-        lead: 'EcoLoop (LoopIIT):',
-        text: 'Secured 1st Place among 200+ teams by engineering a 4-role waste recovery MERN platform with WebRTC + Canvas computer vision and B2B EPR compliance.'
+        lead: 'EcoLoop (LoopIIT) — 1st Place SOCIOTHON 2026:',
+        text: 'Secured 1st position among 200+ participating teams by building a 4-module (Volunteer, Collector, Admin, Recycler) MERN platform with WebRTC + HTML5 Canvas computer vision and B2B EPR compliance.'
+      },
+      {
+        lead: 'Community & Technical Initiatives:',
+        text: 'Serving as Executive in National Service Scheme (NSS), IIT Roorkee, driving social-impact engineering and campus sustainability programs.'
       }
     ]
   }
@@ -662,10 +666,18 @@ export const RESUME_DATA = {
         'Worked on website architecture and frontend optimisation to keep the festival site fast, responsive and reliable for all visitors.',
         "Supported day-to-day web operations for the festival's high-traffic, zero-downtime platform, ensuring a smooth experience for users."
       ]
+    },
+    {
+      title: 'Executive | NSS, IIT Roorkee',
+      period: '2025 – Present',
+      bullets: [
+        'Secured 1st Place at SOCIOTHON 2026 (200+ teams) by building EcoLoop (LoopIIT), a 4-role waste recovery MERN platform with WebRTC + HTML5 Canvas computer vision and B2B EPR compliance.',
+        'Coordinated social-impact technical initiatives and campus sustainability activities under NSS, IIT Roorkee.'
+      ]
     }
   ],
   achievements: [
-    'All India Rank 4846, JEE Advanced – Ranked among the top performers in India’s most competitive engineering entrance exam.',
+    'All India Rank 4846, JEE Advanced 2025 – Ranked among the top performers in India’s most competitive engineering entrance exam.',
     '1st Place, SOCIOTHON 2026 (NSS, IIT Roorkee) – Secured 1st position among 200+ participating teams by developing EcoLoop; recognised for technical innovation, practical implementation and sustainable impact.'
   ],
   education: [

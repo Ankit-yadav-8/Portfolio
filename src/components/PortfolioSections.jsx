@@ -95,13 +95,13 @@ export function AchievementsSection() {
         <div className="honor-card honor-card-burgundy stagger-3d" id="card-jee">
           <div className="honor-header">
             <span className="honor-org">⚡ National Engineering Entrance Examination</span>
-            <span className="honor-year">2024</span>
+            <span className="honor-year">2025</span>
           </div>
           <h4 className="honor-name">
-            <WaterText text="JEE Advanced 2024 — AIR 4846" />
+            <WaterText text="JEE Advanced 2025 — AIR 4846" />
           </h4>
           <p className="honor-desc">
-            Secured <strong>All India Rank (AIR) 4846</strong> in <strong>JEE Advanced 2024</strong> among over
+            Secured <strong>All India Rank (AIR) 4846</strong> in <strong>JEE Advanced 2025</strong> among over
             250,000 top-qualifying engineering aspirants nationwide, earning admission into the prestigious{' '}
             <strong>B.Tech in Electrical Engineering</strong> program at the{' '}
             <strong>Indian Institute of Technology (IIT) Roorkee</strong>.
@@ -264,22 +264,20 @@ export function AboutSection() {
             </p>
           </div>
 
-          <div className="edu-card school-combined-card" id="edu-school">
+          <div className="edu-card jee-achievement" id="edu-jee">
             <div className="ec-top">
-              <span className="ec-badge">School Education • 12th &amp; 10th</span>
-              <span className="ec-year">2021 — 2024</span>
+              <span className="ec-badge burgundy-badge">⚡ National Entrance Rank</span>
+              <span className="ec-year">2025</span>
             </div>
-            <h4>Swami Vivekanand Senior Secondary School</h4>
-            <div className="school-scores-split">
-              <div className="school-score-box">
-                <span className="ssb-lbl">Intermediate (Class XII · 2024)</span>
-                <strong className="ssb-val">97.60%</strong>
-              </div>
-              <div className="school-score-box">
-                <span className="ssb-lbl">Matriculation (Class X · 2022)</span>
-                <strong className="ssb-val">93.67%</strong>
-              </div>
+            <h4>JEE Advanced 2025</h4>
+            <div className="ec-rank-highlight">
+              <span className="rank-tag">All India Rank (AIR)</span>
+              <span className="rank-number">4846</span>
             </div>
+            <p className="ec-jee-desc">
+              Secured admission to <strong>IIT Roorkee</strong> in <strong>Electrical Engineering</strong> in one of the
+              most competitive engineering entrance examinations globally.
+            </p>
           </div>
         </div>
 
@@ -303,20 +301,22 @@ export function AboutSection() {
             <p>Circuit analysis, embedded software, and scalable backend platforms.</p>
           </div>
 
-          <div className="edu-card jee-achievement" id="edu-jee">
+          <div className="edu-card school-combined-card" id="edu-school">
             <div className="ec-top">
-              <span className="ec-badge burgundy-badge">⚡ National Entrance Rank</span>
-              <span className="ec-year">2024</span>
+              <span className="ec-badge">School Education • 12th &amp; 10th</span>
+              <span className="ec-year">2021 — 2024</span>
             </div>
-            <h4>JEE Advanced 2024</h4>
-            <div className="ec-rank-highlight">
-              <span className="rank-tag">All India Rank (AIR)</span>
-              <span className="rank-number">4846</span>
+            <h4>Swami Vivekanand Senior Secondary School</h4>
+            <div className="school-scores-split">
+              <div className="school-score-box">
+                <span className="ssb-lbl">Intermediate (Class XII · 2024)</span>
+                <strong className="ssb-val">97.60%</strong>
+              </div>
+              <div className="school-score-box">
+                <span className="ssb-lbl">Matriculation (Class X · 2022)</span>
+                <strong className="ssb-val">93.67%</strong>
+              </div>
             </div>
-            <p className="ec-jee-desc">
-              Secured admission to <strong>IIT Roorkee</strong> in <strong>Electrical Engineering</strong> in one of the
-              most competitive engineering entrance examinations globally.
-            </p>
           </div>
         </div>
       </div>
