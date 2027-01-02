@@ -1429,6 +1429,7 @@ button, a { font-family: inherit; }
     filter: none !important;
   }
 
+  .ep-kicker { display: none; }
   .hero-embedded-stage { min-height: auto; padding: 88px 16px 36px; }
   .hero-embedded-grid { grid-template-columns: 1fr; gap: 24px; }
   .page-content-wrapper { padding: 10px 16px 48px; }
