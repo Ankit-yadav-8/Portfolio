@@ -1410,9 +1410,16 @@ button, a { font-family: inherit; }
 }
 
 @media (max-width: 860px) {
-  html { scroll-padding-top: 78px; }
+  html { font-size: 13px; scroll-padding-top: 68px; }
   .right-glass-column { display: none; }
-  .mobile-glass-topbar { display: block; position: fixed; top: 10px; left: 12px; right: 12px; z-index: 1200; }
+  .mobile-glass-topbar { display: block; position: fixed; top: 8px; left: 10px; right: 10px; z-index: 1200; }
+  .mobile-topbar-row { padding: 7px 12px; border-radius: 13px; }
+  .mobile-logo-badge { width: 30px; height: 30px; border-radius: 8px; }
+  .mobile-brand-name { font-size: 14.5px; }
+  .mobile-hamburger-btn { width: 36px; height: 36px; border-radius: 9px; gap: 4px; }
+  .hb-line { width: 16px; }
+  .mobile-hamburger-btn.is-open .hb-line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .mobile-hamburger-btn.is-open .hb-line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
   .liquid-cursor-canvas,
   .is-liquid-hover::before,
@@ -1430,55 +1437,104 @@ button, a { font-family: inherit; }
   }
 
   .ep-kicker { display: none; }
-  .hero-embedded-stage { min-height: auto; padding: 88px 16px 36px; }
-  .hero-embedded-grid { grid-template-columns: 1fr; gap: 24px; }
-  .page-content-wrapper { padding: 10px 16px 48px; }
-  .section-container.spatial-chapter { margin-bottom: 56px; padding-bottom: 36px; }
+  .hero-embedded-stage { min-height: auto; padding: 70px 14px 26px; }
+  .hero-embedded-grid { grid-template-columns: 1fr; gap: 18px; }
+  .hero-manifesto-line { font-size: 15px; letter-spacing: 0.08em; margin-bottom: 2px; }
+  .cinematic-name-title { font-size: clamp(36px, 9.5vw, 48px); line-height: 1.02; margin-top: 2px; margin-bottom: 6px; }
+  .name-dynamic-swoosh { width: 165px; height: 14px; }
+  .cinematic-student-sub { font-size: 14.5px; }
+  .cinematic-role-headline { font-size: 11px; line-height: 1.45; }
+  .cinematic-bio-description { font-size: 12.5px; line-height: 1.55; margin-bottom: 14px; }
+  .cinematic-cta-actions { gap: 10px; margin-bottom: 14px; }
+  .btn-cinematic-primary, .btn-cinematic-glass { padding: 9px 16px; font-size: 12px; }
+  .embedded-tech-ribbon { padding-top: 10px; gap: 5px; }
+  .etr-items { gap: 6px; }
+  .etr-items span { font-size: 10px; padding: 2px 8px; }
+  .hero-scroll-cue { margin-top: 10px; }
 
-  /* Keep Premiere Opening like Laptop layout on Mobile, scaled cleanly */
+  .embedded-portrait-field { max-width: 240px; height: 240px; }
+  .portrait-aura-ring { width: 210px; height: 210px; top: 14px; }
+  .terrain-monolith-rock { width: 76px; height: 42px; bottom: 8px; right: 2px; }
+  .rock-text-iit { font-size: 11.5px; }
+  .rock-text-roorkee { font-size: 8.5px; }
+
+  .page-content-wrapper { padding: 6px 14px 36px; }
+  .section-container.spatial-chapter { margin-bottom: 36px; padding-bottom: 28px; }
+  .section-header-center { margin-bottom: 18px; }
+  .section-heading { font-size: clamp(26px, 7.2vw, 34px); }
+  .section-subtext { font-size: 12.2px; }
+
+  /* Slim frosted mobile cards */
+  .grand-spotlight-card,
+  .honor-card,
+  .skill-card,
+  .about-story-card,
+  .edu-card,
+  .contact-form-card {
+    padding: 15px 15px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .spotlight-title { font-size: 17px; }
+  .spotlight-lead, .honor-desc, .about-story-card p { font-size: 12.2px; line-height: 1.5; }
+  .podium-rank-card { padding: 12px; border-radius: 12px; }
+  .podium-number { font-size: 38px; }
+  .honors-cards-grid, .books-shelf-grid, .skills-grid-quad, .cf-row, .about-grid-layout, .contact-grid-duo {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Sleek compact Premiere Opening on Mobile */
   .ot-glass-card {
     grid-template-columns: 0.78fr 1.22fr;
-    gap: 16px;
-    padding: 18px 16px;
+    gap: 14px;
+    padding: 16px 14px;
     text-align: left;
   }
-  .ot-photo-col { height: 200px; }
-  .ot-info-col { align-items: flex-start; gap: 10px; }
-  .ot-name { font-size: clamp(32px, 7.5vw, 48px); }
+  .ot-photo-col { height: 185px; }
+  .ot-info-col { align-items: flex-start; gap: 9px; }
+  .ot-name { font-size: clamp(30px, 7.5vw, 44px); }
   .ot-actions { justify-content: flex-start; gap: 8px; }
-  .btn-series-play, .btn-series-skip { padding: 9px 16px; font-size: 12px; }
+  .btn-series-play, .btn-series-skip { padding: 8px 14px; font-size: 11.5px; }
 
-  .books-shelf-grid, .skills-grid-quad, .honors-cards-grid, .cf-row { grid-template-columns: 1fr; gap: 18px; }
+  /* Sleek Mobile Project Books */
+  .projects-filter-bar { gap: 7px; margin-bottom: 16px; }
+  .filter-tab { padding: 6px 12px; font-size: 10px; }
+  .luxury-book-trigger { height: auto; min-height: 0; }
+  .lb-front-cover { height: auto; min-height: 0; grid-template-columns: 18px 1fr; border-radius: 5px 12px 12px 5px; }
+  .lb-cover-body { padding: 12px 12px; gap: 7px; }
+  .lbc-project-title { font-size: 14.5px; }
+  .lbc-snippet { font-size: 11px; line-height: 1.42; }
+  .about-photo-card { height: 185px; border-radius: 14px; }
 
-  .embedded-portrait-field { max-width: 290px; height: 300px; }
-  .terrain-monolith-rock { width: 84px; height: 48px; bottom: 8px; right: 2px; }
-
-  .luxury-book-trigger { height: auto; min-height: 335px; }
-  .lb-front-cover { min-height: 325px; }
-  .about-photo-card { height: 205px; }
-
-  .timeline-wrapper::before { left: 14px; }
+  /* Clean mobile timeline without left line clipping */
+  .timeline-wrapper { gap: 12px; }
+  .timeline-wrapper::before { display: none; }
   .timeline-row, .rs-skill-row, .rs-edu-row { grid-template-columns: 1fr; gap: 4px; flex-direction: column; }
-  .timeline-row { padding-left: 28px; }
+  .timeline-row { padding: 14px 15px; border-radius: 14px; border-left: 3px solid var(--burgundy-ruby); }
   .tl-left { text-align: left; }
+  .tl-role { font-size: 14px; }
+  .tl-org { font-size: 15px; margin-bottom: 4px; }
+  .tl-list li { font-size: 11.8px; }
   .tl-center { display: none; }
-  .resume-sheet { padding: 18px 16px; }
 
-  .terminal-cli-window .tc-title { font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .tc-input-row { padding: 10px 12px; gap: 8px; }
-  .tc-input { min-width: 0; font-size: 12px; }
-  .door-chamber-backdrop, .glass-modal-backdrop { padding: 12px; }
-  .door-chamber-frame.book-spread-frame, .glass-modal-panel { padding: 18px 14px; border-radius: 18px; }
-  .bs-page { padding: 14px; }
+  .direct-link-card { padding: 10px 12px; gap: 11px; border-radius: 12px; }
+  .dlc-icon { width: 32px; height: 32px; border-radius: 8px; }
+  .dlc-val { font-size: 12.5px; word-break: break-word; }
+
+  .resume-section-toolbar { gap: 8px; margin-bottom: 14px; }
+  .resume-sheet { padding: 15px 13px; border-radius: 10px; }
+
+  .door-chamber-backdrop, .glass-modal-backdrop { padding: 10px; }
+  .door-chamber-frame.book-spread-frame, .glass-modal-panel { padding: 14px 12px; border-radius: 15px; }
+  .bs-page { padding: 12px; border-radius: 11px; }
 }
 
 @media (max-width: 520px) {
   .ot-glass-card { grid-template-columns: 0.72fr 1.28fr; gap: 12px; padding: 14px 12px; }
-  .ot-photo-col { height: 165px; }
+  .ot-photo-col { height: 158px; }
   .ot-journey-tag { font-size: 8.5px; letter-spacing: 0.12em; }
-  .cinematic-cta-actions { flex-direction: column; align-items: stretch; }
-  .btn-cinematic-primary, .btn-cinematic-glass { justify-content: center; }
-  .school-scores-split, .chamber-metrics-grid, .podium-mini-stats { grid-template-columns: 1fr; }
+  .school-scores-split, .chamber-metrics-grid, .podium-mini-stats { grid-template-columns: 1fr 1fr; gap: 8px; }
   .mobile-drawer-utils { justify-content: space-between; }
   .mobile-drawer-utils .hw-ctrl-btn { flex: 1 1 auto; justify-content: center; }
 }
