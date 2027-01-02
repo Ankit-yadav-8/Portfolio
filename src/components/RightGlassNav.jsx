@@ -26,6 +26,7 @@ export default function RightGlassNav({
   activeSection,
   onOpenResume,
   onReplayOpening,
+  onNavigateSection,
   soundEnabled,
   onToggleSound
 }) {
@@ -52,9 +53,11 @@ export default function RightGlassNav({
     e.preventDefault();
     audioEngine.playClick();
     setMobileOpen(false);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+    if (onNavigateSection) {
+      onNavigateSection(id);
+    } else {
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
     }
   };
 

@@ -6,6 +6,7 @@ import {
   SKILLS_CATEGORIES
 } from '../data/portfolioData';
 import { audioEngine } from '../utils/audioEngine';
+import SkillsUniverse from './SkillsUniverse';
 
 export function AchievementsSection() {
   return (
@@ -23,7 +24,7 @@ export function AchievementsSection() {
         </p>
       </div>
 
-      <div className="grand-spotlight-card" id="spotlight-socithon">
+      <div className="grand-spotlight-card stagger-3d" id="spotlight-socithon">
         <div className="burgundy-top-border" />
         <div className="spotlight-badge-row">
           <div className="award-chip-burgundy">
@@ -96,7 +97,7 @@ export function AchievementsSection() {
       </div>
 
       <div className="honors-cards-grid">
-        <div className="honor-card honor-card-burgundy" id="card-jee">
+        <div className="honor-card honor-card-burgundy stagger-3d" id="card-jee">
           <div className="honor-header">
             <span className="honor-org">⚡ National Engineering Entrance Examination</span>
             <span className="honor-year">2024</span>
@@ -111,7 +112,7 @@ export function AchievementsSection() {
           <div className="honor-pill burgundy-pill">AIR 4846 • Secured IIT Roorkee Electrical</div>
         </div>
 
-        <div className="honor-card">
+        <div className="honor-card stagger-3d">
           <div className="honor-header">
             <span className="honor-org">Board Examinations</span>
             <span className="honor-year">Academic Distinction</span>
@@ -147,7 +148,7 @@ export function ExperienceSection() {
 
       <div className="timeline-wrapper">
         {EXPERIENCE_ROLES.map((item) => (
-          <div key={item.org + item.role} className="timeline-row">
+          <div key={item.org + item.role} className="timeline-row stagger-3d">
             <div className="tl-left">
               <span className="tl-role">{item.role}</span>
               <span className="tl-period">{item.period}</span>
@@ -218,14 +219,18 @@ export function SkillsSection() {
       <div className="section-header-center">
         <div className="header-pill">
           <span className="pill-ico">⚙️</span>
-          <span>TECHNICAL ARSENAL • CHAPTER 04</span>
+          <span>TECHNICAL UNIVERSE • CHAPTER 04</span>
         </div>
         <h2 className="section-heading">
-          Skills &amp; <span className="highlight-silver">Competencies</span>
+          Interactive <span className="highlight-silver">3D Tech Constellation</span>
         </h2>
         <p className="section-subtext">
-          Hover any frosted skill card for 3D tilt — the tools powering every episode.
+          Hover or tap any connected node below to inspect skills &amp; engineering architecture live.
         </p>
+      </div>
+
+      <div className="stagger-3d">
+        <SkillsUniverse />
       </div>
 
       <div className="skills-grid-quad">
@@ -749,6 +754,30 @@ export function ContactSection({ onReplayOpening }) {
             <div className="dlc-info">
               <span className="dlc-lbl">LinkedIn</span>
               <span className="dlc-val">linkedin.com/in/ankit-kumar-1b9a64387</span>
+            </div>
+            <svg className="dlc-arrow" viewBox="0 0 20 20">
+              <path d="M5 10h10M11 6l4 4-4 4" />
+            </svg>
+          </a>
+
+          <a
+            href={RESUME_DATA.pdfPath}
+            download={RESUME_DATA.pdfFilename}
+            className="direct-link-card"
+            id="contactResumeCard"
+            onClick={() => audioEngine.playSuccessChime()}
+          >
+            <div className="dlc-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="12" y1="18" x2="12" y2="12" />
+                <polyline points="9 15 12 18 15 15" />
+              </svg>
+            </div>
+            <div className="dlc-info">
+              <span className="dlc-lbl">Curriculum Vitae</span>
+              <span className="dlc-val">Download Resume PDF</span>
             </div>
             <svg className="dlc-arrow" viewBox="0 0 20 20">
               <path d="M5 10h10M11 6l4 4-4 4" />

@@ -1,222 +1,329 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
+const PLASMA_VERTEX = /* glsl */ `
+  varying vec2 vUv;
+  uniform float uTime;
+  uniform float uScroll;
+  void main() {
+    vUv = uv;
+    vec3 pos = position;
+    pos.z += sin(pos.x * 0.35 + uTime * 0.55 + uScroll * 4.0) * 0.45;
+    pos.z += cos(pos.y * 0.45 - uTime * 0.42) * 0.35;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+  }
+`;
+
+const PLASMA_FRAGMENT = /* glsl */ `
+  varying vec2 vUv;
+  uniform float uTime;
+  uniform float uScroll;
+  uniform vec2 uMouse;
+
+  void main() {
+    vec2 uv = vUv - 0.5;
+    uv.x *= 1.65;
+    float d = length(uv - uMouse * 0.14);
+
+    float wave1 = sin(uv.x * 5.2 + uTime * 0.45 + uScroll * 5.5) * cos(uv.y * 4.4 - uTime * 0.32);
+    float wave2 = sin((uv.x + uv.y) * 7.5 - uTime * 0.6);
+    float energy = smoothstep(0.15, 0.95, 0.5 + 0.32 * wave1 + 0.18 * wave2);
+
+    vec3 inkBlack = vec3(0.043, 0.027, 0.035);   // #0B0709
+    vec3 burgundy = vec3(0.541, 0.047, 0.141);   // #8A0C24
+    vec3 iceSilver = vec3(0.851, 0.882, 0.910);  // #D9E1E8
+
+    float radial = exp(-d * 2.1);
+    vec3 col = mix(inkBlack, burgundy * 0.52, energy * 0.55 + radial * 0.25);
+    float rim = smoothstep(0.78, 0.99, energy) * 0.14;
+    col += iceSilver * rim;
+
+    gl_FragColor = vec4(col, 0.88);
+  }
+`;
+
+function GLSLBackdrop({ scrollRef }) {
+  const matRef = useRef();
+  const meshRef = useRef();
+  const { pointer } = useThree();
+
+  const uniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uScroll: { value: 0 },
+      uMouse: { value: new THREE.Vector2(0, 0) }
+    }),
+    []
+  );
+
+  useFrame(({ clock, camera }) => {
+    if (matRef.current) {
+      matRef.current.uniforms.uTime.value = clock.getElapsedTime();
+      matRef.current.uniforms.uScroll.value = scrollRef.current;
+      matRef.current.uniforms.uMouse.value.lerp(pointer, 0.08);
+    }
+    if (meshRef.current) {
+      meshRef.current.position.z = camera.position.z - 26;
+    }
+  });
+
+  return (
+    <mesh ref={meshRef} position={[0, 0, -10]}>
+      <planeGeometry args={[68, 42, 32, 24]} />
+      <shaderMaterial
+        ref={matRef}
+        vertexShader={PLASMA_VERTEX}
+        fragmentShader={PLASMA_FRAGMENT}
+        uniforms={uniforms}
+        transparent
+        depthWrite={false}
+      />
+    </mesh>
+  );
+}
+
 /**
- * 3D Liquid Morphism Backdrop Canvas
- * - Zero wireframe rings, lines, or square particles
- * - Smooth, refractive 3D organic liquid-glass droplets undulating along outer frame depth
- * - Responds subtly to cursor parallax, scroll, and paper-burn transitions
+ * Instanced Morphing Particle Network (Ice Silver + Burgundy)
+ * Morphs continuously from orbital digital constellation into a glowing Contact Portal ring.
  */
-export default function ThreeSceneCanvas({ burnPulse = 0 }) {
-  const mountRef = useRef(null);
-  const burnPulseRef = useRef(0);
+function InstancedConstellation({ scrollRef, count = 130 }) {
+  const instRef = useRef();
+  const lineRef = useRef();
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const tmpPos = useMemo(() => new THREE.Vector3(), []);
 
-  useEffect(() => {
-    if (burnPulse > 0) {
-      burnPulseRef.current = 1.0;
-    }
-  }, [burnPulse]);
+  const nodes = useMemo(() => {
+    const arr = [];
+    const ice = new THREE.Color('#d9e1e8');
+    const burgundy = new THREE.Color('#8a0c24');
+    const brightRuby = new THREE.Color('#d82b52');
 
-  useEffect(() => {
-    const container = mountRef.current;
-    if (!container) return;
+    for (let i = 0; i < count; i++) {
+      const side = i % 2 === 0 ? 1 : -1;
+      const corridorX = side * (4.2 + Math.random() * 8.5);
+      const corridorY = (Math.random() - 0.5) * 9.5;
+      const corridorZ = 8 - (i / count) * 56;
 
-    const scene = new THREE.Scene();
+      // Target portal ring coordinates at z = -43 (Contact finale portal)
+      const angle = (i / count) * Math.PI * 2 * 3;
+      const radius = 3.2 + (i % 5) * 0.42;
+      const portalX = Math.cos(angle) * radius;
+      const portalY = Math.sin(angle) * radius;
+      const portalZ = -42.5 - (i % 4) * 0.7;
 
-    const camera = new THREE.PerspectiveCamera(
-      46,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      100
-    );
-    camera.position.set(0, 0, 18);
-
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: 'high-performance'
+      const color = i % 3 === 0 ? brightRuby : i % 2 === 0 ? ice : burgundy;
+      arr.push({
+        base: new THREE.Vector3(corridorX, corridorY, corridorZ),
+        portal: new THREE.Vector3(portalX, portalY, portalZ),
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.35 + Math.random() * 0.55,
+        scale: 0.045 + Math.random() * 0.06,
+        color,
+        current: new THREE.Vector3()
       });
-    } catch (_) {
-      return undefined;
     }
+    return arr;
+  }, [count]);
 
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
-    container.appendChild(renderer.domElement);
+  const maxLines = count * 2;
+  const linePositions = useMemo(() => new Float32Array(maxLines * 6), [maxLines]);
+  const lineGeo = useMemo(() => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+    g.setDrawRange(0, 0);
+    return g;
+  }, [linePositions]);
 
-    const ambient = new THREE.AmbientLight(0xfff9f2, 1.8);
-    scene.add(ambient);
+  useEffect(() => {
+    if (!instRef.current) return;
+    nodes.forEach((n, i) => instRef.current.setColorAt(i, n.color));
+    if (instRef.current.instanceColor) instRef.current.instanceColor.needsUpdate = true;
+  }, [nodes]);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
-    keyLight.position.set(10, 14, 16);
-    scene.add(keyLight);
+  useFrame(({ clock }) => {
+    if (!instRef.current) return;
+    const t = clock.getElapsedTime();
+    const sr = scrollRef.current;
+    // Portal morph factor kicks in cleanly in the last ~25% of scroll toward Contact
+    const portalBlend = THREE.MathUtils.smoothstep(sr, 0.72, 0.96);
 
-    const fillLight = new THREE.DirectionalLight(0xdfe8f2, 1.4);
-    fillLight.position.set(-12, 6, 10);
-    scene.add(fillLight);
+    for (let i = 0; i < count; i++) {
+      const n = nodes[i];
+      const wobbleX = Math.sin(t * n.speed + n.phase) * 0.38;
+      const wobbleY = Math.cos(t * n.speed * 0.8 + n.phase) * 0.38;
 
-    const burgundyLight = new THREE.PointLight(0x9e1b42, 14, 42, 1.3);
-    burgundyLight.position.set(-9, -6, 8);
-    scene.add(burgundyLight);
+      tmpPos.set(n.base.x + wobbleX, n.base.y + wobbleY, n.base.z);
 
-    // High-gloss translucent 3D liquid glass materials (warm pearl silver & soft rose burgundy)
-    const pearlLiquidMat = new THREE.MeshPhysicalMaterial({
-      color: 0xf6efe6,
-      metalness: 0.02,
-      roughness: 0.06,
-      transmission: 0.84,
-      thickness: 2.2,
-      ior: 1.44,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.03,
-      transparent: true,
-      opacity: 0.28
-    });
+      // Swirling rotation on portal target
+      const rotAng = t * (0.42 + (i % 3) * 0.08);
+      const px = n.portal.x * Math.cos(rotAng) - n.portal.y * Math.sin(rotAng);
+      const py = n.portal.x * Math.sin(rotAng) + n.portal.y * Math.cos(rotAng);
 
-    const iceSilverLiquidMat = new THREE.MeshPhysicalMaterial({
-      color: 0xe3ebf4,
-      metalness: 0.04,
-      roughness: 0.06,
-      transmission: 0.82,
-      thickness: 2.0,
-      ior: 1.43,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.04,
-      transparent: true,
-      opacity: 0.26
-    });
+      n.current.set(
+        THREE.MathUtils.lerp(tmpPos.x, px, portalBlend),
+        THREE.MathUtils.lerp(tmpPos.y, py, portalBlend),
+        THREE.MathUtils.lerp(tmpPos.z, n.portal.z, portalBlend)
+      );
 
-    const burgundyLiquidMat = new THREE.MeshPhysicalMaterial({
-      color: 0x9e1b42,
-      metalness: 0.04,
-      roughness: 0.08,
-      transmission: 0.76,
-      thickness: 1.8,
-      ior: 1.42,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.04,
-      transparent: true,
-      opacity: 0.14
-    });
+      dummy.position.copy(n.current);
+      const pulse = n.scale * (1 + Math.sin(t * 2.2 + n.phase) * 0.25 + portalBlend * 0.45);
+      dummy.scale.setScalar(pulse);
+      dummy.updateMatrix();
+      instRef.current.setMatrixAt(i, dummy.matrix);
+    }
+    instRef.current.instanceMatrix.needsUpdate = true;
 
-    // Helper to build a smoothly morphing organic 3D liquid droplet (high-segment smooth sphere, zero facets)
-    const createLiquidBlob = (radius, material, basePos, phaseOffset) => {
-      const geo = new THREE.SphereGeometry(radius, 48, 48);
-      const posAttr = geo.attributes.position;
-      const basePositions = new Float32Array(posAttr.array.length);
-      basePositions.set(posAttr.array);
-
-      const mesh = new THREE.Mesh(geo, material);
-      mesh.position.set(basePos[0], basePos[1], basePos[2]);
-      scene.add(mesh);
-
-      return { mesh, geo, posAttr, basePositions, basePos, phaseOffset };
-    };
-
-    const blobs = [
-      createLiquidBlob(3.1, pearlLiquidMat, [-10.8, 5.2, -3.5], 0.0),
-      createLiquidBlob(2.7, iceSilverLiquidMat, [11.2, -4.4, -2.8], 2.1),
-      createLiquidBlob(2.2, burgundyLiquidMat, [-9.6, -5.6, -5.5], 4.2)
-    ];
-
-    let mouseX = 0;
-    let mouseY = 0;
-    let scrollRatio = 0;
-
-    const onMouseMove = (e) => {
-      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-    };
-
-    const onScroll = () => {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    };
-
-    const onResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    };
-
-    window.addEventListener('mousemove', onMouseMove, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
-    onScroll();
-
-    const clock = new THREE.Clock();
-    let frameId = 0;
-
-    const animate = () => {
-      frameId = requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-
-      if (burnPulseRef.current > 0.001) {
-        burnPulseRef.current *= 0.94;
-      } else {
-        burnPulseRef.current = 0;
-      }
-
-      const targetCamX = mouseX * 0.45;
-      const targetCamY = mouseY * 0.3;
-      camera.position.x += (targetCamX - camera.position.x) * 0.04;
-      camera.position.y += (targetCamY - camera.position.y) * 0.04;
-      camera.lookAt(0, 0, -4);
-
-      const pulseAmp = 0.08 + burnPulseRef.current * 0.07;
-
-      blobs.forEach((b, bIdx) => {
-        const arr = b.posAttr.array;
-        const base = b.basePositions;
-        const ph = b.phaseOffset;
-
-        for (let i = 0; i < arr.length; i += 3) {
-          const vx = base[i];
-          const vy = base[i + 1];
-          const vz = base[i + 2];
-
-          const wave =
-            Math.sin(vx * 0.9 + t * 0.85 + ph) * 0.55 +
-            Math.cos(vy * 1.1 - t * 0.72 + ph) * 0.45 +
-            Math.sin(vz * 0.95 + t * 0.65) * 0.35;
-
-          const scale = 1 + wave * pulseAmp;
-          arr[i] = vx * scale;
-          arr[i + 1] = vy * scale;
-          arr[i + 2] = vz * scale;
+    // Build dynamic connected constellation edges (capped cleanly for 60 FPS)
+    if (lineRef.current) {
+      let ptr = 0;
+      let verts = 0;
+      const maxDistSq = portalBlend > 0.4 ? 12.5 : 18.0;
+      for (let i = 0; i < count && verts < maxLines * 2 - 2; i++) {
+        const a = nodes[i].current;
+        for (let j = i + 1; j < Math.min(count, i + 10); j++) {
+          const b = nodes[j].current;
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dz = a.z - b.z;
+          if (dx * dx + dy * dy + dz * dz < maxDistSq) {
+            linePositions[ptr++] = a.x;
+            linePositions[ptr++] = a.y;
+            linePositions[ptr++] = a.z;
+            linePositions[ptr++] = b.x;
+            linePositions[ptr++] = b.y;
+            linePositions[ptr++] = b.z;
+            verts += 2;
+            if (verts >= maxLines * 2 - 2) break;
+          }
         }
-        b.posAttr.needsUpdate = true;
-        b.geo.computeVertexNormals();
-
-        const driftY = Math.sin(t * 0.4 + ph) * 0.45 - scrollRatio * (bIdx % 2 === 0 ? 1.8 : -1.5);
-        b.mesh.position.y = b.basePos[1] + driftY;
-        b.mesh.rotation.y = t * 0.08 + bIdx;
-      });
-
-      renderer.render(scene, camera);
-    };
-
-    animate();
-
-    return () => {
-      cancelAnimationFrame(frameId);
-      window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onResize);
-      blobs.forEach((b) => b.geo.dispose());
-      pearlLiquidMat.dispose();
-      iceSilverLiquidMat.dispose();
-      burgundyLiquidMat.dispose();
-      if (renderer.domElement && renderer.domElement.parentNode === container) {
-        container.removeChild(renderer.domElement);
       }
-      renderer.dispose();
-    };
-  }, []);
+      lineGeo.attributes.position.needsUpdate = true;
+      lineGeo.setDrawRange(0, verts);
+    }
+  });
 
-  return <div ref={mountRef} className="three-bg-canvas" aria-hidden="true" />;
+  return (
+    <>
+      <instancedMesh ref={instRef} args={[undefined, undefined, count]}>
+        <icosahedronGeometry args={[1, 1]} />
+        <meshBasicMaterial toneMapped={false} />
+      </instancedMesh>
+      <lineSegments ref={lineRef} geometry={lineGeo}>
+        <lineBasicMaterial color="#d9e1e8" transparent opacity={0.18} />
+      </lineSegments>
+    </>
+  );
+}
+
+function FloatingSculptures({ scrollRef }) {
+  const groupRef = useRef();
+  const ringPortalRef = useRef();
+
+  const shapes = useMemo(
+    () => [
+      { pos: [-7.4, 3.6, 2], scale: 1.15, type: 'octa', wire: true },
+      { pos: [7.8, -3.2, -5], scale: 1.35, type: 'ico', wire: false },
+      { pos: [-8.2, -2.8, -14], scale: 1.4, type: 'torus', wire: true },
+      { pos: [8.4, 3.4, -22], scale: 1.25, type: 'octa', wire: false },
+      { pos: [-7.2, 2.8, -31], scale: 1.5, type: 'ico', wire: true }
+    ],
+    []
+  );
+
+  useFrame(({ clock }) => {
+    const t = clock.getElapsedTime();
+    if (groupRef.current) {
+      groupRef.current.children.forEach((child, idx) => {
+        child.rotation.x = t * (0.18 + idx * 0.03);
+        child.rotation.y = t * (0.22 - idx * 0.025);
+        child.position.y = shapes[idx].pos[1] + Math.sin(t * 0.65 + idx) * 0.35;
+      });
+    }
+    if (ringPortalRef.current) {
+      const sr = scrollRef.current;
+      const openScale = 0.65 + THREE.MathUtils.smoothstep(sr, 0.72, 1.0) * 0.65;
+      ringPortalRef.current.scale.setScalar(openScale);
+      ringPortalRef.current.rotation.z = t * 0.25;
+    }
+  });
+
+  return (
+    <>
+      <group ref={groupRef}>
+        {shapes.map((s, idx) => (
+          <mesh key={idx} position={s.pos} scale={s.scale}>
+            {s.type === 'octa' && <octahedronGeometry args={[1, 0]} />}
+            {s.type === 'ico' && <icosahedronGeometry args={[1, 0]} />}
+            {s.type === 'torus' && <torusKnotGeometry args={[0.85, 0.2, 64, 10]} />}
+            {s.wire ? (
+              <meshBasicMaterial color={idx % 2 === 0 ? '#8a0c24' : '#d9e1e8'} wireframe transparent opacity={0.32} />
+            ) : (
+              <meshStandardMaterial color="#181016" metalness={0.86} roughness={0.22} />
+            )}
+          </mesh>
+        ))}
+      </group>
+
+      {/* Contact Portal Halo at the end of the Z corridor */}
+      <group ref={ringPortalRef} position={[0, 0, -42.5]}>
+        <mesh>
+          <torusGeometry args={[3.6, 0.055, 16, 96]} />
+          <meshBasicMaterial color="#d9e1e8" transparent opacity={0.62} />
+        </mesh>
+        <mesh rotation={[0.35, 0.2, 0]}>
+          <torusGeometry args={[4.1, 0.045, 16, 96]} />
+          <meshBasicMaterial color="#8a0c24" transparent opacity={0.78} />
+        </mesh>
+      </group>
+    </>
+  );
+}
+
+function ScrollCameraRig({ scrollRef, reducedMotion }) {
+  const { camera, pointer } = useThree();
+
+  useFrame(() => {
+    const sr = scrollRef.current;
+    // Scroll pushes camera smoothly down Z axis from +14 to -34.5 right toward Contact Portal (-42.5)
+    const targetZ = 14 - sr * 48.5;
+    const waveX = reducedMotion ? 0 : Math.sin(sr * Math.PI * 2) * 0.9;
+    const px = reducedMotion ? 0 : pointer.x * 0.85;
+    const py = reducedMotion ? 0 : pointer.y * 0.55;
+
+    camera.position.x += (waveX + px - camera.position.x) * 0.055;
+    camera.position.y += (py - camera.position.y) * 0.055;
+    camera.position.z += (targetZ - camera.position.z) * 0.07;
+    camera.lookAt(camera.position.x * 0.25, camera.position.y * 0.25, camera.position.z - 14);
+  });
+
+  return null;
+}
+
+export default function ThreeSceneCanvas({ scrollRatioRef, isLightweight = false, reducedMotion = false }) {
+  const fallbackRef = useRef(0);
+  const activeScrollRef = scrollRatioRef || fallbackRef;
+
+  return (
+    <div className="three-bg-canvas" aria-hidden="true">
+      <Canvas
+        dpr={isLightweight ? [1, 1.25] : [1, 1.75]}
+        camera={{ position: [0, 0, 14], fov: 50, near: 0.1, far: 90 }}
+        gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
+      >
+        <color attach="background" args={['#0B0709']} />
+        <fog attach="fog" args={['#0B0709', 10, 44]} />
+
+        <ambientLight intensity={0.45} color="#d9e1e8" />
+        <directionalLight position={[8, 10, 12]} intensity={1.8} color="#d9e1e8" />
+        <directionalLight position={[-10, -4, 6]} intensity={1.5} color="#8a0c24" />
+        <pointLight position={[0, 0, -40]} intensity={24} distance={24} color="#8a0c24" />
+
+        <GLSLBackdrop scrollRef={activeScrollRef} />
+        <InstancedConstellation scrollRef={activeScrollRef} count={isLightweight ? 70 : 135} />
+        <FloatingSculptures scrollRef={activeScrollRef} />
+        <ScrollCameraRig scrollRef={activeScrollRef} reducedMotion={reducedMotion} />
+      </Canvas>
+    </div>
+  );
 }

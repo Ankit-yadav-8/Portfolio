@@ -1,4 +1,7 @@
-import React, { Component, useEffect, useState } from 'react';
+import React, { Component, useEffect, useRef, useState } from 'react';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ThreeSceneCanvas from './components/ThreeSceneCanvas';
 import OpeningSequence from './components/OpeningSequence';
 import RightGlassNav from './components/RightGlassNav';
@@ -18,6 +21,8 @@ import {
 } from './components/PortfolioSections';
 import { NAV_SECTIONS } from './data/portfolioData';
 import { audioEngine } from './utils/audioEngine';
+
+gsap.registerPlugin(ScrollTrigger);
 
 class ThreeErrorBoundary extends Component {
   constructor(props) {
@@ -39,6 +44,18 @@ class ThreeErrorBoundary extends Component {
   }
 }
 
+function detectWebGL() {
+  try {
+    const canvas = document.createElement('canvas');
+    return Boolean(
+      window.WebGLRenderingContext &&
+        (canvas.getContext('webgl2') || canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
+    );
+  } catch (_) {
+    return false;
+  }
+}
+
 export default function App() {
   const shouldSkipInitially =
     typeof window !== 'undefined' &&
@@ -51,11 +68,19 @@ export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(audioEngine.enabled);
   const [isLightweight, setIsLightweight] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [webGLSupported, setWebGLSupported] = useState(true);
+  const [transitionActive, setTransitionActive] = useState(false);
+
+  const scrollRatioRef = useRef(0);
+  const lenisRef = useRef(null);
 
   useEffect(() => {
+    setWebGLSupported(detectWebGL());
     const checkPerf = () => {
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const small = window.innerWidth < 768;
+      setReducedMotion(Boolean(reduced));
       setIsLightweight(Boolean(reduced || small));
     };
     checkPerf();
@@ -78,8 +103,12 @@ export default function App() {
     };
   }, []);
 
+  // Initialize Lenis smooth scroll + sync GSAP ScrollTrigger + continuous 3D camera progress
   useEffect(() => {
-    const onScroll = () => {
+    const updateScrollState = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollRatioRef.current = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+
       const mid = window.innerHeight * 0.42;
       let current = 'hero';
       for (const sec of NAV_SECTIONS) {
@@ -93,10 +122,37 @@ export default function App() {
       setActiveSection(current);
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    if (reducedMotion) {
+      window.addEventListener('scroll', updateScrollState, { passive: true });
+      updateScrollState();
+      return () => window.removeEventListener('scroll', updateScrollState);
+    }
+
+    const lenis = new Lenis({
+      duration: 1.18,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+    lenisRef.current = lenis;
+
+    lenis.on('scroll', () => {
+      ScrollTrigger.update();
+      updateScrollState();
+    });
+
+    const tick = (time) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+    updateScrollState();
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, [reducedMotion]);
 
   const handleToggleSound = () => {
     const next = audioEngine.toggle();
@@ -104,8 +160,29 @@ export default function App() {
   };
 
   const handleReplayOpening = () => {
-    window.scrollTo({ top: 0 });
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0 });
+    }
     setIntroOpen(true);
+  };
+
+  // Cinematic 3D Page / Scene Transition when navigating via nav links or hero buttons
+  const handleNavigateSection = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    if (!reducedMotion) {
+      setTransitionActive(true);
+      setTimeout(() => setTransitionActive(false), 380);
+    }
+
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(el, { offset: window.innerWidth <= 860 ? -74 : -24, duration: 1.15 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
@@ -119,11 +196,23 @@ export default function App() {
         </ThreeErrorBoundary>
       )}
 
-      {/* Light Warm Parchment & Ice Silver Atmospheric Backdrop + Subtle Three.js 3D */}
+      {/* Persistent Dark Obsidian & Ice-Silver/Burgundy 3D Universe (with static fallback) */}
       <div className="liquid-glass-backdrop" aria-hidden="true" />
-      <ThreeErrorBoundary>
-        <ThreeSceneCanvas />
-      </ThreeErrorBoundary>
+      {webGLSupported && (
+        <ThreeErrorBoundary>
+          <ThreeSceneCanvas
+            scrollRatioRef={scrollRatioRef}
+            isLightweight={isLightweight}
+            reducedMotion={reducedMotion}
+          />
+        </ThreeErrorBoundary>
+      )}
+
+      {/* Dimensional 3D Horizon Page Transition Veil */}
+      <div
+        className={`scene-transition-veil ${transitionActive ? 'is-sweeping' : ''}`}
+        aria-hidden="true"
+      />
 
       <RightGlassNav
         activeSection={activeSection}
@@ -131,9 +220,10 @@ export default function App() {
         onToggleSound={handleToggleSound}
         onOpenResume={() => setResumeOpen(true)}
         onReplayOpening={handleReplayOpening}
+        onNavigateSection={handleNavigateSection}
       />
 
-      <HeroBurnWindows />
+      <HeroBurnWindows onNavigateSection={handleNavigateSection} />
 
       <main className="page-content-wrapper spatial-series-world" id="spatialWorld">
         <SpatialChapter id="achievements">

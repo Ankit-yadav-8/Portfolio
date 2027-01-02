@@ -7,24 +7,27 @@
 export const PROFILE = {
   name: 'ANKIT KUMAR',
   displayName: 'Ankit Kumar',
+  manifesto: 'I BUILD. I ENGINEER. I CREATE.',
+  shortIdentity: 'Developer | Entrepreneur | IIT Roorkee',
+  subheading: 'Turning ideas into products through technology, engineering and innovation.',
   role: 'Full-Stack Developer | AI-Driven Analytics | Founder & CEO',
   tagline:
     'Full-stack engineer & founder shipping MERN web platforms serving 1,00,000+ users, REST APIs, real-time analytics dashboards & applied computer vision.',
   photo: 'assets/ankit_portrait_cutout.png',
   seriesTag: 'SEASON 02 • ORIGINAL SERIES',
-  location: 'Indian Institute of Technology (IIT) Roorkee • B.Tech EE'
+  location: 'Indian Institute of Technology (IIT) Roorkee • Electrical Engineering'
 };
 
 export const NAV_SECTIONS = [
-  { id: 'hero', label: 'Home', tag: 'Pilot Premiere' },
-  { id: 'achievements', label: 'Accolades', tag: 'Socithon #1 & JEE AIR 4846' },
-  { id: 'projects', label: 'Projects', tag: '6 Hardcover Volumes' },
-  { id: 'experience', label: 'Experience', tag: 'Production Credits' },
-  { id: 'skills', label: 'Skills', tag: 'Technical Arsenal' },
-  { id: 'about', label: 'About', tag: 'Origin Story & IITR' },
-  { id: 'resume', label: 'Resume', tag: 'Curriculum Vitae & PDF' },
-  { id: 'terminal-section', label: 'Console', tag: 'Director Terminal' },
-  { id: 'contact', label: 'Contact', tag: "Let's Talk" }
+  { id: 'hero', label: 'Hero', tag: '01 • Digital Space' },
+  { id: 'achievements', label: 'Accolades', tag: '02 • Honors' },
+  { id: 'projects', label: 'Projects', tag: '03 • Showcases' },
+  { id: 'experience', label: 'Experience', tag: '04 • 3D Timeline' },
+  { id: 'skills', label: 'Skills', tag: '05 • Tech Universe' },
+  { id: 'about', label: 'About', tag: '06 • Mindset & IITR' },
+  { id: 'resume', label: 'Resume', tag: '07 • CV & PDF' },
+  { id: 'terminal-section', label: 'Console', tag: '08 • Terminal' },
+  { id: 'contact', label: 'Contact', tag: '09 • Portal Finale' }
 ];
 
 export const HERO_WINDOWS = [
@@ -530,6 +533,24 @@ export const CORE_STRENGTHS = [
   '📊 Data Pipelines & KPI Dashboards',
   '📈 #1 Google SEO & Product Ownership',
   '👥 IITR Tech & Hostel Leadership'
+];
+
+export const SKILLS_UNIVERSE_NODES = [
+  { id: 'react', label: 'React.js', cluster: 'Frontend', x: -0.58, y: -0.35, z: 0.25, summary: 'Component architecture, hooks, state management, React Three Fiber & performance tuning.' },
+  { id: 'js', label: 'JavaScript ES6+', cluster: 'Frontend', x: -0.78, y: 0.08, z: -0.1, summary: 'Async runtime mechanics, DOM orchestration & full-stack MERN execution.' },
+  { id: 'htmlcss', label: 'HTML5 & CSS3', cluster: 'Frontend', x: -0.45, y: 0.42, z: 0.15, summary: 'HTML5 Canvas pipelines, responsive grid/glass layouts & 3D transforms.' },
+  { id: 'webrtc', label: 'WebRTC & Three.js', cluster: 'Frontend', x: -0.22, y: -0.52, z: -0.25, summary: 'Real-time live camera streams (EcoLoop vision) & interactive WebGL scenes.' },
+
+  { id: 'node', label: 'Node.js', cluster: 'Backend', x: 0.22, y: -0.4, z: 0.3, summary: 'High-concurrency event-driven backends serving 1,00,000+ Cognizance users.' },
+  { id: 'express', label: 'Express & REST APIs', cluster: 'Backend', x: 0.52, y: -0.15, z: -0.2, summary: 'Role-based workflows, modular API routing & automated Postman test suites.' },
+  { id: 'jwt', label: 'JWT Auth & Scaling', cluster: 'Backend', x: 0.36, y: 0.32, z: 0.2, summary: 'Stateless JWT session security, horizontal scaling & load balancing.' },
+
+  { id: 'mongodb', label: 'MongoDB', cluster: 'Database', x: 0.02, y: 0.02, z: 0.42, summary: 'NoSQL schema design powering Campus Point, EcoLoop & 24KMedia analytics.' },
+  { id: 'sql', label: 'MySQL & PostgreSQL', cluster: 'Database', x: -0.1, y: 0.48, z: -0.22, summary: 'Relational data modelling, complex joins, indexing & query optimisation.' },
+
+  { id: 'cpp', label: 'C++ & DSA', cluster: 'Other & Core', x: 0.72, y: 0.22, z: 0.12, summary: 'OOP, algorithmic problem solving, graph/DP optimisation & memory discipline.' },
+  { id: 'python', label: 'Python & AI Data', cluster: 'Other & Core', x: 0.68, y: -0.48, z: -0.15, summary: 'Data pipelines, feature extraction, computer vision & KPI automation.' },
+  { id: 'sys', label: 'Linux, Git & SysDesign', cluster: 'Other & Core', x: 0.12, y: 0.6, z: 0.1, summary: 'Version control workflows, caching architecture, DBMS & SEO engineering.' }
 ];
 
 export const RESUME_DATA = {

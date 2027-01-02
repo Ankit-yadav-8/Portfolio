@@ -1,55 +1,93 @@
 import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
- * 3D Scroll-Inside Spatial Chapter Wrapper
- * As user scrolls toward a section, it dives forward from deep Z-space into crystal focus
+ * Scroll-Controlled 3D Embedded Scene Wrapper
+ * Uses GSAP ScrollTrigger for staggered 3D depth reveals directly over the R3F canvas
+ * (no boxed outer card wrapper).
  */
-export default function SpatialChapter({ id, children }) {
+export default function SpatialChapter({ id, children, className = '' }) {
   const secRef = useRef(null);
-  const frameRef = useRef(null);
+  const stageRef = useRef(null);
   const [inChamber, setInChamber] = useState(false);
 
   useEffect(() => {
-    const updateDepth = () => {
-      const sec = secRef.current;
-      const frame = frameRef.current;
-      if (!sec || !frame) return;
+    const sec = secRef.current;
+    const stage = stageRef.current;
+    if (!sec || !stage) return undefined;
 
-      const rect = sec.getBoundingClientRect();
-      const vh = window.innerHeight || 900;
-      const centerDist = (rect.top + Math.min(rect.height, vh) * 0.38 - vh * 0.5) / vh;
-      const clamped = Math.max(-1.1, Math.min(1.1, centerDist));
-      const absD = Math.abs(clamped);
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const active = absD < 0.58;
-      setInChamber(active);
+    if (reduced) {
+      setInChamber(true);
+      return undefined;
+    }
 
-      const zShift = -Math.min(140, absD * 125);
-      const scaleVal = Math.max(0.92, 1 - absD * 0.065);
-      const rotX = clamped * 4.5;
-      const opacityVal = Math.max(0.45, 1 - absD * 0.48);
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        stage,
+        {
+          y: 44,
+          opacity: 0.25,
+          scale: 0.96,
+          rotateX: 4
+        },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          rotateX: 0,
+          ease: 'power3.out',
+          duration: 0.85,
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 84%',
+            end: 'top 28%',
+            scrub: 0.6,
+            onEnter: () => setInChamber(true),
+            onEnterBack: () => setInChamber(true)
+          }
+        }
+      );
 
-      frame.style.transform = `perspective(1400px) translateZ(${zShift.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) scale(${scaleVal.toFixed(3)})`;
-      frame.style.opacity = opacityVal.toFixed(3);
-    };
+      // Stagger key children for multi-depth typography entrance
+      const reveals = stage.querySelectorAll('.stagger-3d');
+      if (reveals.length > 0) {
+        gsap.fromTo(
+          reveals,
+          { y: 26, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.08,
+            duration: 0.7,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: sec,
+              start: 'top 76%',
+              toggleActions: 'play none none reverse'
+            }
+          }
+        );
+      }
+    }, secRef);
 
-    window.addEventListener('scroll', updateDepth, { passive: true });
-    window.addEventListener('resize', updateDepth);
-    updateDepth();
-
-    return () => {
-      window.removeEventListener('scroll', updateDepth);
-      window.removeEventListener('resize', updateDepth);
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
     <section
       ref={secRef}
-      className={`section-container spatial-chapter ${inChamber ? 'in-chamber' : ''}`}
+      className={`section-container spatial-chapter ${inChamber ? 'in-chamber' : ''} ${className}`}
       id={id}
     >
-      <div ref={frameRef} className="chapter-portal-frame">
+      <div ref={stageRef} className="chapter-embedded-stage">
         {children}
       </div>
     </section>
