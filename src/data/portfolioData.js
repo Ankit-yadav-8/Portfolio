@@ -14,7 +14,7 @@ export const PROFILE = {
   tagline:
     'Full-stack engineer & founder shipping MERN web platforms serving 1,00,000+ users, REST APIs, real-time analytics dashboards & applied computer vision.',
   photo: 'assets/ankit_portrait_cutout.png',
-  seriesTag: 'SEASON 02 • ORIGINAL SERIES',
+  seriesTag: "ANKIT'S JOURNEY OF BECOMING A DEVELOPER",
   location: 'Indian Institute of Technology (IIT) Roorkee • Electrical Engineering'
 };
 
@@ -35,7 +35,7 @@ export const HERO_WINDOWS = [
     id: 0,
     tabIndex: '01',
     tabName: 'Pilot • Ankit',
-    episodeKicker: 'EPISODE 00 • FULL-STACK & AI DEVELOPER',
+    episodeKicker: "ANKIT'S JOURNEY OF BECOMING A DEVELOPER",
     title: 'Ankit Kumar',
     subtitle: 'Indian Institute of Technology (IIT) Roorkee',
     roleLine: 'Full-Stack Developer | AI-Driven Analytics | Founder & CEO, Campus Point',

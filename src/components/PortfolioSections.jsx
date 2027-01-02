@@ -6,6 +6,7 @@ import {
   SKILLS_CATEGORIES
 } from '../data/portfolioData';
 import { audioEngine } from '../utils/audioEngine';
+import WaterText from './WaterText';
 
 export function AchievementsSection() {
   return (
@@ -13,13 +14,13 @@ export function AchievementsSection() {
       <div className="section-header-center">
         <div className="header-pill">
           <span className="pill-ico">🏆</span>
-          <span>SEASON ACCOLADES • CHAPTER 01</span>
+          <span>ANKIT&apos;S JOURNEY • CHAPTER 02 ACCOLADES</span>
         </div>
         <h2 className="section-heading">
-          Major <span className="highlight-burgundy">Achievements</span>
+          <WaterText text="Major" /> <span className="highlight-burgundy"><WaterText text="Achievements" /></span>
         </h2>
         <p className="section-subtext">
-          National hackathon victories, high-concurrency festival leadership, and academic distinction.
+          <WaterText text="National hackathon victories, high-concurrency festival leadership, and academic distinction." />
         </p>
       </div>
 
@@ -135,13 +136,13 @@ export function ExperienceSection() {
       <div className="section-header-center">
         <div className="header-pill">
           <span className="pill-ico">🎬</span>
-          <span>PRODUCTION CREDITS • SEASON ARCS</span>
+          <span>ANKIT&apos;S JOURNEY • CHAPTER 04 CREDITS</span>
         </div>
         <h2 className="section-heading">
-          Leadership &amp; <span className="highlight-burgundy">Experience</span>
+          <WaterText text="Leadership &" /> <span className="highlight-burgundy"><WaterText text="Experience" /></span>
         </h2>
         <p className="section-subtext">
-          Technical ownership, student welfare, and large-scale operations at IIT Roorkee.
+          <WaterText text="Technical ownership, student welfare, and large-scale operations at IIT Roorkee." />
         </p>
       </div>
 
@@ -218,13 +219,13 @@ export function SkillsSection() {
       <div className="section-header-center">
         <div className="header-pill">
           <span className="pill-ico">⚙️</span>
-          <span>TECHNICAL ARSENAL • CHAPTER 04</span>
+          <span>TECHNICAL ARSENAL • CHAPTER 05</span>
         </div>
         <h2 className="section-heading">
-          Skills &amp; <span className="highlight-silver">Competencies</span>
+          <WaterText text="Skills &" /> <span className="highlight-silver"><WaterText text="Competencies" /></span>
         </h2>
         <p className="section-subtext">
-          Embedded 3D interactive skill columns — the core stack powering every product and system.
+          <WaterText text="Embedded 3D interactive skill columns — the core stack powering every product and system." />
         </p>
       </div>
 
@@ -257,13 +258,13 @@ export function AboutSection() {
       <div className="section-header-center">
         <div className="header-pill">
           <span className="pill-ico">🎓</span>
-          <span>ORIGIN STORY • CHAPTER 05</span>
+          <span>ORIGIN STORY • CHAPTER 06</span>
         </div>
         <h2 className="section-heading">
-          About <span className="highlight-burgundy">Ankit Kumar</span>
+          <WaterText text="About" /> <span className="highlight-burgundy"><WaterText text="Ankit Kumar" /></span>
         </h2>
         <p className="section-subtext">
-          Electrical engineering student at IIT Roorkee, systems builder, and technology leader.
+          <WaterText text="Electrical engineering student at IIT Roorkee, systems builder, and technology leader." />
         </p>
       </div>
 
@@ -657,13 +658,13 @@ export function ContactSection({ onReplayOpening }) {
       <div className="section-header-center">
         <div className="header-pill">
           <span className="pill-ico">✉️</span>
-          <span>SEASON FINALE • GET IN TOUCH</span>
+          <span>ANKIT&apos;S JOURNEY • GET IN TOUCH</span>
         </div>
         <h2 className="section-heading">
-          Have an idea? <span className="highlight-burgundy">Let’s build it.</span>
+          <WaterText text="Have an idea?" /> <span className="highlight-burgundy"><WaterText text="Let’s build it." /></span>
         </h2>
         <p className="section-subtext">
-          Open to internships, freelance projects and collaborations in web and backend development.
+          <WaterText text="Open to internships, freelance projects and collaborations in web and backend development." />
         </p>
       </div>
 

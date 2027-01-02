@@ -9,8 +9,8 @@ const SILK_VERTEX = /* glsl */ `
   void main() {
     vUv = uv;
     vec3 pos = position;
-    pos.z += sin(pos.x * 0.28 + uTime * 0.45 + uPage * 0.8) * 0.55;
-    pos.z += cos(pos.y * 0.34 - uTime * 0.38) * 0.42;
+    pos.z += sin(pos.x * 0.28 + uTime * 0.45 + uPage * 0.8) * 0.45;
+    pos.z += cos(pos.y * 0.34 - uTime * 0.38) * 0.35;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
   }
 `;
@@ -24,10 +24,10 @@ const SILK_FRAGMENT = /* glsl */ `
   void main() {
     vec2 uv = vUv - 0.5;
     uv.x *= 1.55;
-    float d = length(uv - uMouse * 0.16);
+    float d = length(uv - uMouse * 0.14);
 
-    float fold1 = sin(uv.x * 4.4 + uTime * 0.38 + uPage * 0.9) * cos(uv.y * 3.6 - uTime * 0.28);
-    float fold2 = sin((uv.x * 0.8 - uv.y * 1.1) * 6.2 + uTime * 0.42);
+    float fold1 = sin(uv.x * 4.2 + uTime * 0.35 + uPage * 0.85) * cos(uv.y * 3.4 - uTime * 0.26);
+    float fold2 = sin((uv.x * 0.8 - uv.y * 1.1) * 5.8 + uTime * 0.38);
     float silkBand = smoothstep(-0.35, 0.85, fold1 * 0.55 + fold2 * 0.35);
 
     vec3 creamBase = vec3(0.980, 0.961, 0.941);   // #FAF5F0 Warm Silk Pearl
@@ -35,8 +35,8 @@ const SILK_FRAGMENT = /* glsl */ `
     vec3 blushRose = vec3(0.902, 0.788, 0.816);   // #E6C9D0 Soft Rose Mist
 
     vec3 col = mix(creamBase, champagne, silkBand);
-    float aura = exp(-d * 2.4) * 0.28;
-    col = mix(col, blushRose, aura + smoothstep(0.65, 1.0, silkBand) * 0.26);
+    float aura = exp(-d * 2.5) * 0.22;
+    col = mix(col, blushRose, aura + smoothstep(0.68, 1.0, silkBand) * 0.2);
 
     gl_FragColor = vec4(col, 0.92);
   }
@@ -83,28 +83,24 @@ function LightSilkBackdrop({ pageProgressRef }) {
 }
 
 /**
- * 3D Buoyant Liquid Glass Bubbles + Translucent Soap-Pearl Spheres
+ * Sparse 3D Rain Droplets Falling Gently Through Warm Silk Mist
+ * Zero large circular rings — only delicate falling crystal rain droplets & calm splashes.
  */
-function LiquidBubblesField({ pageProgressRef, count = 12, reducedMotion = false }) {
+function RainDropletsField({ count = 26, reducedMotion = false }) {
   const groupRef = useRef();
   const { pointer } = useThree();
 
-  const bubbles = useMemo(() => {
+  const drops = useMemo(() => {
     const items = [];
     for (let i = 0; i < count; i++) {
-      const side = i % 2 === 0 ? 1 : -1;
-      const spreadX = side * (4.4 + Math.random() * 6.4);
-      const spreadY = (Math.random() - 0.5) * 11;
-      const spreadZ = -9 + Math.random() * 11;
-      const radius = 0.18 + Math.random() * 0.3;
       items.push({
-        base: [spreadX, spreadY, spreadZ],
-        radius,
-        speed: 0.24 + Math.random() * 0.35,
-        phase: Math.random() * Math.PI * 2,
-        wobbleAmp: 0.22 + Math.random() * 0.32,
-        isTinted: i % 3 === 0,
-        isWireOrb: i % 5 === 0
+        x: (Math.random() - 0.5) * 18,
+        yOffset: Math.random() * 14,
+        z: -6 + Math.random() * 10,
+        speed: 1.55 + Math.random() * 1.45,
+        streakLen: 0.24 + Math.random() * 0.26,
+        radius: 0.012 + Math.random() * 0.012,
+        isRose: i % 4 === 0
       });
     }
     return items;
@@ -113,69 +109,38 @@ function LiquidBubblesField({ pageProgressRef, count = 12, reducedMotion = false
   useFrame(({ clock }) => {
     if (!groupRef.current) return;
     const t = clock.getElapsedTime();
-    const pr = pageProgressRef.current;
+    const windTilt = reducedMotion ? -0.05 : -0.06 + pointer.x * 0.05;
 
     groupRef.current.children.forEach((mesh, idx) => {
-      const b = bubbles[idx];
-      if (!b) return;
+      const d = drops[idx];
+      if (!d) return;
       if (reducedMotion) {
-        mesh.position.set(b.base[0], b.base[1], b.base[2]);
+        mesh.position.set(d.x, (d.yOffset % 10) - 5, d.z);
         return;
       }
 
-      const targetX =
-        b.base[0] +
-        Math.sin(t * b.speed + b.phase) * b.wobbleAmp +
-        pointer.x * (0.4 + b.radius * 0.5) +
-        Math.sin(pr * Math.PI * 2 + idx) * 1.15;
-      const riseOffset = ((t * b.speed * 0.42 + idx * 0.65) % 14) - 7;
-      const targetY =
-        b.base[1] * 0.45 +
-        riseOffset * 0.68 +
-        Math.cos(t * b.speed * 0.9 + b.phase) * 0.22 +
-        pointer.y * 0.35;
+      const fallProgress = (t * d.speed + d.yOffset) % 14;
+      const currentY = 7 - fallProgress;
+      const driftX = d.x + pointer.x * 0.25 + fallProgress * windTilt * 0.4;
 
-      mesh.position.x += (targetX - mesh.position.x) * 0.04;
-      mesh.position.y += (targetY - mesh.position.y) * 0.04;
-      mesh.position.z = b.base[2] + Math.sin(t * 0.3 + pr * 6 + idx) * 0.9;
-
-      const squash = 1 + Math.sin(t * 1.6 + b.phase) * 0.06;
-      mesh.scale.set(squash, 1 / squash, squash);
-      mesh.rotation.x = t * 0.14 + idx;
-      mesh.rotation.y = t * 0.18 + pr * 3;
+      mesh.position.set(driftX, currentY, d.z);
+      mesh.rotation.z = -windTilt;
     });
   });
 
   return (
     <group ref={groupRef}>
-      {bubbles.map((b, idx) => (
-        <mesh key={idx} position={b.base}>
-          <sphereGeometry args={[b.radius, 28, 28]} />
-          {b.isWireOrb ? (
-            <meshPhysicalMaterial
-              color="#f8e6ec"
-              roughness={0.12}
-              metalness={0.1}
-              clearcoat={1}
-              clearcoatRoughness={0.05}
-              transparent
-              opacity={0.38}
-              iridescence={0.85}
-            />
-          ) : (
-            <meshPhysicalMaterial
-              color={b.isTinted ? '#f2d5de' : '#ffffff'}
-              roughness={0.06}
-              metalness={0.04}
-              clearcoat={1}
-              clearcoatRoughness={0.04}
-              reflectivity={0.95}
-              transparent
-              opacity={b.isTinted ? 0.34 : 0.44}
-              iridescence={1}
-              iridescenceIOR={1.35}
-            />
-          )}
+      {drops.map((d, idx) => (
+        <mesh key={idx} position={[d.x, 4 - d.yOffset, d.z]}>
+          <cylinderGeometry args={[d.radius * 0.4, d.radius, d.streakLen, 6]} />
+          <meshPhysicalMaterial
+            color={d.isRose ? '#d88ca1' : '#ffffff'}
+            roughness={0.05}
+            metalness={0.05}
+            clearcoat={1}
+            transparent
+            opacity={d.isRose ? 0.36 : 0.52}
+          />
         </mesh>
       ))}
     </group>
@@ -183,45 +148,45 @@ function LiquidBubblesField({ pageProgressRef, count = 12, reducedMotion = false
 }
 
 /**
- * Floating Pearlescent Silk Torus Rings anchored at subtle perimeter depths
+ * Few Subtle Raindrop Surface Ripples Along the Bottom Horizon Edge
  */
-function OrbitalSilkRings({ pageProgressRef, reducedMotion }) {
-  const ringsRef = useRef();
+function RainSurfaceRipples({ count = 4, reducedMotion = false }) {
+  const groupRef = useRef();
+
+  const splashSpots = useMemo(
+    () =>
+      Array.from({ length: count }, (_, i) => ({
+        x: (i % 2 === 0 ? -1 : 1) * (2.6 + i * 1.4),
+        y: -4.25 - (i % 2) * 0.25,
+        z: -3 - i * 1.2,
+        phase: i * 1.15
+      })),
+    [count]
+  );
 
   useFrame(({ clock }) => {
-    if (!ringsRef.current || reducedMotion) return;
+    if (!groupRef.current || reducedMotion) return;
     const t = clock.getElapsedTime();
-    const pr = pageProgressRef.current;
-
-    ringsRef.current.rotation.z = t * 0.08 + pr * Math.PI * 1.5;
-    ringsRef.current.rotation.x = 0.42 + Math.sin(t * 0.25 + pr * 4) * 0.18;
-    ringsRef.current.rotation.y = Math.cos(t * 0.22) * 0.2 + pr * 1.4;
+    groupRef.current.children.forEach((mesh, idx) => {
+      const s = splashSpots[idx];
+      if (!s) return;
+      const cycle = ((t * 0.45 + s.phase) % 1);
+      const scale = 0.25 + cycle * 1.35;
+      mesh.scale.set(scale, scale, 1);
+      if (mesh.material) {
+        mesh.material.opacity = (1 - cycle) * 0.28;
+      }
+    });
   });
 
   return (
-    <group ref={ringsRef} position={[0, 0, -5]}>
-      <mesh>
-        <torusGeometry args={[6.4, 0.04, 16, 120]} />
-        <meshPhysicalMaterial
-          color="#c41e4a"
-          roughness={0.18}
-          metalness={0.35}
-          clearcoat={1}
-          transparent
-          opacity={0.32}
-        />
-      </mesh>
-      <mesh rotation={[0.6, 0.4, 0]}>
-        <torusGeometry args={[8.1, 0.032, 16, 120]} />
-        <meshPhysicalMaterial
-          color="#ffffff"
-          roughness={0.08}
-          metalness={0.1}
-          clearcoat={1}
-          transparent
-          opacity={0.58}
-        />
-      </mesh>
+    <group ref={groupRef}>
+      {splashSpots.map((s, idx) => (
+        <mesh key={idx} position={[s.x, s.y, s.z]} rotation={[-Math.PI / 2.2, 0, 0]}>
+          <ringGeometry args={[0.32, 0.35, 32]} />
+          <meshBasicMaterial color="#b84a68" transparent opacity={0.2} side={THREE.DoubleSide} />
+        </mesh>
+      ))}
     </group>
   );
 }
@@ -233,9 +198,9 @@ function DeckCameraRig({ pageProgressRef, reducedMotion }) {
     const t = clock.getElapsedTime();
     const pr = pageProgressRef.current;
 
-    const targetX = reducedMotion ? 0 : Math.sin(pr * Math.PI * 2) * 1.4 + pointer.x * 0.7;
-    const targetY = reducedMotion ? 0 : Math.cos(pr * Math.PI) * 0.55 + pointer.y * 0.45;
-    const targetZ = 11.5 - Math.sin(pr * Math.PI) * 2.2 + Math.sin(t * 0.3) * 0.15;
+    const targetX = reducedMotion ? 0 : Math.sin(pr * Math.PI * 2) * 0.95 + pointer.x * 0.55;
+    const targetY = reducedMotion ? 0 : Math.cos(pr * Math.PI) * 0.4 + pointer.y * 0.35;
+    const targetZ = 11.5 - Math.sin(pr * Math.PI) * 1.6 + Math.sin(t * 0.3) * 0.12;
 
     camera.position.x += (targetX - camera.position.x) * 0.05;
     camera.position.y += (targetY - camera.position.y) * 0.05;
@@ -261,17 +226,12 @@ export default function ThreeSceneCanvas({ scrollRatioRef, isLightweight = false
         <fog attach="fog" args={['#F8F3EC', 8, 32]} />
 
         <ambientLight intensity={1.15} color="#fffaf5" />
-        <directionalLight position={[10, 12, 10]} intensity={1.7} color="#ffffff" />
-        <directionalLight position={[-8, -6, 6]} intensity={0.95} color="#f7c6d4" />
-        <pointLight position={[0, 4, 6]} intensity={8} distance={28} color="#fff1e6" />
+        <directionalLight position={[10, 12, 10]} intensity={1.65} color="#ffffff" />
+        <directionalLight position={[-8, -6, 6]} intensity={0.85} color="#f7c6d4" />
 
         <LightSilkBackdrop pageProgressRef={activeProgressRef} />
-        <LiquidBubblesField
-          pageProgressRef={activeProgressRef}
-          count={isLightweight ? 6 : 12}
-          reducedMotion={reducedMotion}
-        />
-        <OrbitalSilkRings pageProgressRef={activeProgressRef} reducedMotion={reducedMotion} />
+        <RainDropletsField count={isLightweight ? 14 : 26} reducedMotion={reducedMotion} />
+        <RainSurfaceRipples count={isLightweight ? 2 : 4} reducedMotion={reducedMotion} />
         <DeckCameraRig pageProgressRef={activeProgressRef} reducedMotion={reducedMotion} />
       </Canvas>
     </div>

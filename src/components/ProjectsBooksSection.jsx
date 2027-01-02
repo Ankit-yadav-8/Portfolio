@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PROJECTS_LIST } from '../data/portfolioData';
 import { audioEngine } from '../utils/audioEngine';
+import WaterText from './WaterText';
 
 /**
  * Projects Showcase — 3D Closed Hardcover Books
@@ -36,13 +37,13 @@ export default function ProjectsBooksSection({ onOpenProject, isLightweight }) {
       <div className="section-header-center">
         <div className="header-pill">
           <span className="pill-ico">📖</span>
-          <span>EPISODE GUIDE • HARDCOVER VOLUMES</span>
+          <span>ANKIT&apos;S JOURNEY • HARDCOVER VOLUMES</span>
         </div>
         <h2 className="section-heading">
-          Featured <span className="highlight-burgundy">Projects</span>
+          <WaterText text="Featured" /> <span className="highlight-burgundy"><WaterText text="Projects" /></span>
         </h2>
         <p className="section-subtext">
-          Click any <strong>Closed Project Book</strong> to open its cover and read its full architecture spread.
+          <WaterText text="Click any Closed Project Book to open its cover and read its full architecture spread." />
         </p>
       </div>
 

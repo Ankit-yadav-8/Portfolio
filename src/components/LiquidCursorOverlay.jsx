@@ -115,6 +115,19 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
       pointer.targetRingR = 16;
     };
 
+    const disturbWaterWord = (target) => {
+      const matchedWord =
+        target && target.closest ? target.closest('.water-word, .water-char') : null;
+      if (matchedWord && !matchedWord.classList.contains('is-water-disturbed')) {
+        matchedWord.classList.add('is-water-disturbed');
+        const wRect = matchedWord.getBoundingClientRect();
+        spawnRipple(wRect.left + wRect.width * 0.5, wRect.top + wRect.height * 0.5, 42);
+        setTimeout(() => {
+          if (matchedWord) matchedWord.classList.remove('is-water-disturbed');
+        }, 650);
+      }
+    };
+
     const onMouseMove = (e) => {
       const dx = e.clientX - pointer.x;
       const dy = e.clientY - pointer.y;
@@ -122,6 +135,8 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
       pointer.active = true;
+
+      disturbWaterWord(e.target);
 
       const matched = e.target && e.target.closest ? e.target.closest(LIQUID_TARGET_SELECTOR) : null;
       if (matched !== activeHoverEl) {
@@ -150,6 +165,8 @@ export default function LiquidCursorOverlay({ reducedMotion = false }) {
       for (let i = 0; i < 4; i++) {
         spawnBubble(e.clientX, e.clientY, (Math.random() - 0.5) * 6, -2, 1.05);
       }
+
+      disturbWaterWord(e.target);
 
       const matched = e.target && e.target.closest ? e.target.closest(LIQUID_TARGET_SELECTOR) : null;
       if (matched) {

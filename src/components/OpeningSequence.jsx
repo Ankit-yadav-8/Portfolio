@@ -4,11 +4,14 @@ import { PROFILE } from '../data/portfolioData';
 import OpeningDoorsScene from './three/OpeningDoorsScene';
 import { audioEngine } from '../utils/audioEngine';
 
+const ENTRANCE_LETTERS = Array.from(PROFILE.name);
+
 /**
- * STAGE 1 — OPENING SEQUENCE (ICE SILVER + DEEP BURGUNDY)
- * 1. Thin loading percentage
- * 2. Minimal Netflix-inspired Premiere Card: ONLY Photo + Name + Play / Skip (bot hidden)
- * 3. On Play: 3D bot enters, walks up to the heavy doors, pushes them open, and walks into light
+ * STAGE 1 — CINEMATIC ENTRANCE
+ * 1. Thin loading bar + percentage with "ANKIT'S JOURNEY OF BECOMING A DEVELOPER"
+ * 2. Minimal Premiere Card: Photo + Name + Play / Skip
+ * 3. On Play: While the 3D bot walks toward and pushes open the heavy doors,
+ *    A N K I T   K U M A R reveals ONE LETTER AT A TIME like Netflix!
  */
 export default function OpeningSequence({ onComplete, isLightweight }) {
   const [step, setStep] = useState('loading'); // 'loading' | 'title' | 'sequence' | 'fading'
@@ -19,6 +22,7 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
   const walkProgressRef = useRef(0);
   const pushProgressRef = useRef(0);
   const completedRef = useRef(false);
+  const marqueeRef = useRef(null);
 
   const finishOpening = () => {
     if (completedRef.current) return;
@@ -38,7 +42,7 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
     const obj = { pct: 0 };
     const tween = gsap.to(obj, {
       pct: 100,
-      duration: isLightweight ? 1.2 : 2.1,
+      duration: isLightweight ? 1.15 : 2.0,
       ease: 'power2.inOut',
       onUpdate: () => setLoadPct(Math.round(obj.pct)),
       onComplete: () => setStep('title')
@@ -46,7 +50,37 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
     return () => tween.kill();
   }, [step, isLightweight]);
 
-  // Step 3-5: Play -> Cinema Entry Sound + Journey Narration -> Bot opens doors -> Walks into light
+  // Animate A N K I T  K U M A R one letter at a time while bot walks toward the doors
+  useEffect(() => {
+    if (step !== 'sequence' || !marqueeRef.current) return undefined;
+    const ctx = gsap.context(() => {
+      const chars = marqueeRef.current.querySelectorAll('.osq-char');
+      const sub = marqueeRef.current.querySelector('.osq-subtitle');
+      gsap.fromTo(
+        chars,
+        { opacity: 0, y: 24, scale: 1.55, filter: 'blur(6px)' },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          filter: 'blur(0px)',
+          duration: 0.42,
+          stagger: 0.19,
+          ease: 'power3.out'
+        }
+      );
+      if (sub) {
+        gsap.fromTo(
+          sub,
+          { opacity: 0, letterSpacing: '0.35em' },
+          { opacity: 0.92, letterSpacing: '0.24em', duration: 1.1, delay: 0.35, ease: 'power2.out' }
+        );
+      }
+    }, marqueeRef);
+    return () => ctx.revert();
+  }, [step]);
+
+  // Step 3-5: Play -> Bot opens doors while letters appear -> Walks into light
   const handlePlay = () => {
     if (step !== 'title') return;
     setStep('sequence');
@@ -56,12 +90,14 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
       doorProgressRef.current = 1;
       walkProgressRef.current = 0.72;
       pushProgressRef.current = 0.5;
-      setBloomOpacity(1);
-      setTimeout(finishOpening, 600);
+      setTimeout(() => {
+        setBloomOpacity(1);
+        setTimeout(finishOpening, 500);
+      }, 1600);
       return;
     }
 
-    const safetyTimer = setTimeout(finishOpening, 5400);
+    const safetyTimer = setTimeout(finishOpening, 5800);
 
     const tl = gsap.timeline({
       onComplete: () => {
@@ -73,7 +109,7 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
     // Beat 1: Walk from z=5.4 right up to the closed doors (wp: 0 -> 0.52)
     tl.to(walkProgressRef, {
       current: 0.52,
-      duration: 1.35,
+      duration: 1.55,
       ease: 'power1.inOut'
     });
 
@@ -82,7 +118,7 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
       pushProgressRef,
       {
         current: 1,
-        duration: 1.2,
+        duration: 1.25,
         ease: 'power2.inOut'
       },
       '-=0.25'
@@ -91,10 +127,10 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
       doorProgressRef,
       {
         current: 1,
-        duration: 1.35,
+        duration: 1.4,
         ease: 'power3.out'
       },
-      '-=0.85'
+      '-=0.9'
     );
 
     // Beat 3: Walk confidently through the open portal while light floods screen
@@ -102,7 +138,7 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
       walkProgressRef,
       {
         current: 1,
-        duration: 1.65,
+        duration: 1.75,
         ease: 'power1.in'
       },
       '-=0.75'
@@ -110,12 +146,12 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
     tl.to(
       {},
       {
-        duration: 0.85,
+        duration: 0.9,
         onUpdate: function onUpd() {
           setBloomOpacity(this.progress());
         }
       },
-      '-=0.75'
+      '-=0.8'
     );
   };
 
@@ -152,7 +188,7 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
         </div>
       )}
 
-      {/* Opaque Netflix-style Reveal Card: ONLY Photo + Name + Play / Skip (bot is hidden until Play) */}
+      {/* Minimal Premiere Card: Photo + Name + Journey Subtitle + Play / Skip */}
       {step === 'title' && (
         <div className="opening-title-hud opening-netflix-solid">
           <div className="ot-glass-card ot-minimal-premiere">
@@ -162,6 +198,7 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
             </div>
 
             <div className="ot-info-col">
+              <span className="ot-journey-tag">{PROFILE.seriesTag}</span>
               <h1 className="ot-name">{PROFILE.name}</h1>
 
               <div className="ot-actions">
@@ -174,6 +211,24 @@ export default function OpeningSequence({ onComplete, isLightweight }) {
               </div>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Netflix-Style Letter-by-Letter Reveal While Bot Walks Toward & Opens Doors */}
+      {step === 'sequence' && (
+        <div ref={marqueeRef} className="opening-sequence-marquee" aria-hidden="true">
+          <div className="osq-letters-row">
+            {ENTRANCE_LETTERS.map((ch, idx) =>
+              ch === ' ' ? (
+                <span key={idx} className="osq-space" />
+              ) : (
+                <span key={idx} className="osq-char">
+                  {ch}
+                </span>
+              )
+            )}
+          </div>
+          <div className="osq-subtitle">{PROFILE.seriesTag}</div>
         </div>
       )}
 

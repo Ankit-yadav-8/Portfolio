@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { HERO_WINDOWS, PROFILE } from '../data/portfolioData';
 import { audioEngine } from '../utils/audioEngine';
+import WaterText from './WaterText';
 
 /**
  * SCENE 1 — EMBEDDED FULL-SCREEN HERO
@@ -33,10 +34,14 @@ export default function HeroBurnWindows({ onNavigateSection }) {
       <div className="hero-embedded-grid">
         <div className="hero-emb-left">
           <div className="ep-kicker">{win.episodeKicker}</div>
-          <div className="hero-manifesto-line">{PROFILE.manifesto}</div>
+          <div className="hero-manifesto-line">
+            <WaterText text={PROFILE.manifesto} />
+          </div>
 
           <h1 className="cinematic-name-title">
-            <span className="name-gradient-text">{win.title}</span>
+            <span className="name-gradient-text">
+              <WaterText text={win.title} mode="char" />
+            </span>
             <svg className="name-dynamic-swoosh" viewBox="0 0 280 24" fill="none">
               <path
                 d="M 6 18 C 80 4, 180 2, 274 14"
@@ -55,13 +60,17 @@ export default function HeroBurnWindows({ onNavigateSection }) {
           </h1>
 
           <div className="cinematic-roles-block">
-            <h2 className="cinematic-student-sub">{PROFILE.shortIdentity}</h2>
+            <h2 className="cinematic-student-sub">
+              <WaterText text={PROFILE.shortIdentity} />
+            </h2>
             <div className="cinematic-role-headline">
-              {PROFILE.subheading}
+              <WaterText text={PROFILE.subheading} />
             </div>
           </div>
 
-          <p className="cinematic-bio-description">{win.description}</p>
+          <p className="cinematic-bio-description">
+            <WaterText text={win.description} />
+          </p>
 
           <div className="cinematic-cta-actions">
             <a
