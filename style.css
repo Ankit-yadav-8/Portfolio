@@ -1438,26 +1438,29 @@ button, a { font-family: inherit; }
   }
 
   .ep-kicker { display: none; }
-  .hero-embedded-stage { min-height: auto; padding: 70px 14px 26px; }
-  .hero-embedded-grid { grid-template-columns: 1fr; gap: 18px; }
-  .hero-manifesto-line { font-size: 15px; letter-spacing: 0.08em; margin-bottom: 2px; }
-  .cinematic-name-title { font-size: clamp(36px, 9.5vw, 48px); line-height: 1.02; margin-top: 2px; margin-bottom: 6px; }
-  .name-dynamic-swoosh { width: 165px; height: 14px; }
-  .cinematic-student-sub { font-size: 14.5px; }
-  .cinematic-role-headline { font-size: 11px; line-height: 1.45; }
-  .cinematic-bio-description { font-size: 12.5px; line-height: 1.55; margin-bottom: 14px; }
-  .cinematic-cta-actions { gap: 10px; margin-bottom: 14px; }
-  .btn-cinematic-primary, .btn-cinematic-glass { padding: 9px 16px; font-size: 12px; }
-  .embedded-tech-ribbon { padding-top: 10px; gap: 5px; }
-  .etr-items { gap: 6px; }
+  .hero-embedded-stage { min-height: auto; padding: 98px 16px 32px; }
+  .hero-embedded-grid { grid-template-columns: 1fr; gap: 14px; text-align: center; }
+  .hero-emb-right { order: -1; }
+  .hero-emb-left { display: flex; flex-direction: column; align-items: center; }
+  .hero-manifesto-line { font-size: 13px; letter-spacing: 0.14em; margin-bottom: 2px; opacity: 0.78; }
+  .cinematic-name-title { font-size: clamp(32px, 8.8vw, 44px); line-height: 1.02; margin-top: 2px; margin-bottom: 6px; }
+  .name-dynamic-swoosh { width: 150px; height: 12px; margin: 2px auto 0; }
+  .cinematic-roles-block { margin-bottom: 8px; }
+  .cinematic-student-sub { font-size: 13.5px; margin-bottom: 2px; }
+  .cinematic-role-headline { font-size: 10.8px; line-height: 1.45; max-width: 320px; }
+  .cinematic-bio-description { font-size: 12px; line-height: 1.52; max-width: 340px; margin: 0 auto 14px; }
+  .cinematic-cta-actions { justify-content: center; gap: 10px; margin-bottom: 14px; }
+  .btn-cinematic-primary, .btn-cinematic-glass { padding: 8px 16px; font-size: 11.5px; }
+  .embedded-tech-ribbon { align-items: center; padding-top: 10px; gap: 6px; width: 100%; }
+  .etr-items { justify-content: center; gap: 6px; }
   .etr-items span { font-size: 10px; padding: 2px 8px; }
-  .hero-scroll-cue { margin-top: 10px; }
+  .hero-scroll-cue { margin-top: 12px; }
 
-  .embedded-portrait-field { max-width: 240px; height: 240px; }
-  .portrait-aura-ring { width: 210px; height: 210px; top: 14px; }
-  .terrain-monolith-rock { width: 76px; height: 42px; bottom: 8px; right: 2px; }
-  .rock-text-iit { font-size: 11.5px; }
-  .rock-text-roorkee { font-size: 8.5px; }
+  .embedded-portrait-field { max-width: 195px; height: 190px; }
+  .portrait-aura-ring { width: 170px; height: 170px; top: 8px; }
+  .terrain-monolith-rock { width: 70px; height: 38px; bottom: 6px; right: 0; }
+  .rock-text-iit { font-size: 10.5px; }
+  .rock-text-roorkee { font-size: 8px; }
 
   .page-content-wrapper { padding: 28px 14px 56px; }
   .section-container.spatial-chapter { margin-bottom: 64px; padding-top: 12px; padding-bottom: 44px; }
